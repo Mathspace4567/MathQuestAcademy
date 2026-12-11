@@ -721,6 +721,7 @@
         <div>
           <div id="fs-class-meta" class="text-sm sm:text-base font-extrabold text-white">Year 4 • Mixed Challenge</div>
           <div id="fs-class-status" class="text-xs font-semibold text-indigo-300">Waiting in Lobby...</div>
+          <div id="fs-class-sync-banner" class="hidden mt-1 px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[11px] font-bold"></div>
         </div>
       </div>
 
@@ -883,6 +884,30 @@
           Reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) and calls Groq model <code>openai/gpt-oss-120b</code>.
         </div>
 
+        <details class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
+          <summary class="font-bold cursor-pointer text-indigo-600 dark:text-indigo-400">Firestore Rules for Multi-Device Live Classes</summary>
+          <pre class="mt-2 p-2.5 rounded-lg bg-slate-950 text-emerald-300 font-mono text-[10px] overflow-x-auto">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /live_classes/{code} {
+      allow read, write: if true;
+      match /players/{playerId} {
+        allow read, write: if true;
+      }
+    }
+    match /users/{uid} {
+      allow read, write: if true;
+    }
+    match /duels/{duelId} {
+      allow read, write: if true;
+    }
+    match /api_key/{docId} {
+      allow read: if true;
+    }
+  }
+}</pre>
+        </details>
+
         <div>
           <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">API Key Override</label>
           <input id="ai-api-key-input" type="password" placeholder="gsk_... or AIzaSy... or sk-or-..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono" />
@@ -962,68 +987,25 @@
     };
 
     const CLASS_CHARACTERS = [
-      { id: 'pi_owl',      name: 'Pi Owl',      emoji: '🦉', cost: 0,   vibe: 'Starter Scholar' },
-      { id: 'astro_fox',   name: 'Astro Fox',   emoji: '🦊', cost: 40,  vibe: 'Orbit Explorer' },
-      { id: 'dino_champ',  name: 'Dino Champ',  emoji: '🦖', cost: 80,  vibe: 'Roaring Solver' },
-      { id: 'wizard_cat',  name: 'Wizard Cat',  emoji: '🐱', cost: 130, vibe: 'Number Mage' },
-      { id: 'logic_bot',   name: 'Logic Bot',   emoji: '🤖', cost: 200, vibe: 'Turbo Circuit' },
-      { id: 'math_dragon', name: 'Math Dragon', emoji: '🐉', cost: 300, vibe: 'Grandmaster' }
+      { id: 'pi_owl',      name: 'Pi Owl',      emoji: '🦉', cost: 0,    vibe: 'Starter Scholar' },
+      { id: 'astro_fox',   name: 'Astro Fox',   emoji: '🦊', cost: 450,  vibe: 'Orbit Explorer' },
+      { id: 'dino_champ',  name: 'Dino Champ',  emoji: '🦖', cost: 900,  vibe: 'Roaring Solver' },
+      { id: 'wizard_cat',  name: 'Wizard Cat',  emoji: '🐱', cost: 1600, vibe: 'Number Mage' },
+      { id: 'logic_bot',   name: 'Logic Bot',   emoji: '🤖', cost: 2500, vibe: 'Turbo Circuit' },
+      { id: 'math_dragon', name: 'Math Dragon', emoji: '🐉', cost: 4000, vibe: 'Grandmaster' },
+      { id: 'crowned_pi',  name: 'Crowned Pi',  emoji: '👑', cost: 6500, vibe: 'Mythic Legend' }
     ];
 
     const QUEST_MILESTONES = [
-      { xp: 50,  reward: 25,  label: 'Scout (50 XP)' },
-      { xp: 150, reward: 50,  label: 'Solver (150 XP)' },
-      { xp: 300, reward: 90,  label: 'Pro (300 XP)' },
-      { xp: 500, reward: 150, label: 'Legend (500 XP)' }
+      { xp: 250,  reward: 75,  label: 'Scout (250 XP)' },
+      { xp: 600,  reward: 150, label: 'Solver (600 XP)' },
+      { xp: 1200, reward: 275, label: 'Pro (1,200 XP)' },
+      { xp: 2200, reward: 500, label: 'Legend (2,200 XP)' }
     ];
-
-    function renderBuddySVG(buddy) {
-      return `
-        <svg viewBox="0 0 100 100" class="w-full h-full">
-          <rect width="100" height="100" fill="${buddy.bg}" />
-          <path d="M20 96 C20 74, 80 74, 80 96 Z" fill="${buddy.color}" />
-          <rect x="43" y="62" width="14" height="16" rx="6" fill="${buddy.skin}" />
-          <circle cx="50" cy="46" r="22" fill="${buddy.skin}" />
-          <path d="M28 44 C28 22, 72 22, 72 44 C72 34, 62 30, 50 30 C38 30, 28 34, 28 44 Z" fill="${buddy.hair}" />
-          <circle cx="42" cy="46" r="2.6" fill="#1e293b" />
-          <circle cx="58" cy="46" r="2.6" fill="#1e293b" />
-          <path d="M43 54 Q50 61 57 54" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round" />
-          <rect x="33" y="80" width="34" height="14" rx="7" fill="#0f172a" opacity="0.85" />
-          <text x="50" y="90" text-anchor="middle" fill="#ffffff" font-size="8.5" font-family="Inter, sans-serif" font-weight="800">YR ${buddy.year}</text>
-        </svg>
-      `;
-    }
-
-    // =========================================================================
-    // 2. CURRICULUM TOPICS DEFINITION
-    // =========================================================================
-    const TOPICS = [
-      { id: 'mixed',      name: 'Mixed Challenge',        icon: '🎲', minYear: 1 },
-      { id: 'addsub',     name: 'Addition & Subtraction', icon: '➕', minYear: 1 },
-      { id: 'times',      name: 'Times Tables & Mult.',   icon: '✖️', minYear: 1 },
-      { id: 'division',   name: 'Division & Factors',     icon: '➗', minYear: 2 },
-      { id: 'fractions',  name: 'Fractions & Percent',    icon: '🍰', minYear: 3 },
-      { id: 'angles',     name: 'Angles & Geometry',      icon: '📐', minYear: 3 },
-      { id: 'algebra',    name: 'Algebra & Equations',    icon: '🧮', minYear: 6 },
-      { id: 'trig',       name: 'Trigonometry',           icon: '📡', minYear: 8 },
-      { id: 'stats',      name: 'Probability & Stats',    icon: '📊', minYear: 4 },
-      { id: 'calculus',   name: 'Calculus & Functions',   icon: '∫',  minYear: 10 }
-    ];
-
-    // =========================================================================
-    // 3. APPLICATION STATE
-    // =========================================================================
-    const state = {
-      user: null,
-      role: 'student',
-      year: 4,
-      difficulty: 'easy',
-      topic: 'mixed',
-      answerMode: 'mc',
-      streak: 0,
+// ... existing code ... -->
       xp: 0,
       level: 1,
-      coins: 20,
+      coins: 15,
       claimedMilestones: [],
       ownedCharacters: ['pi_owl'],
       equippedCharacter: 'pi_owl',
@@ -1047,88 +1029,18 @@
       classPlayerName: '',
       classUnsubscribe: null,
       classPlayersUnsubscribe: null,
+      classStorageListener: null,
+      classLocalFallback: false,
+      classLocalPlayers: [],
       latestClassDoc: null,
       classAnsweredRound: -1,
       // 1v1 PvP State
-      pvpMatchId: null,
-      pvpUnsubscribe: null,
-      pvpBotInterval: null,
-      pvpQuestions: [],
-      pvpRound: 0,
-      pvpMyScore: 0,
-      pvpOppScore: 0,
-      pvpOppName: 'Opponent',
-      pvpIsBot: false,
-      pvpRoundStartTime: 0
-    };
-
-    function getEquippedCharObj() {
-      return CLASS_CHARACTERS.find(c => c.id === state.equippedCharacter) || CLASS_CHARACTERS[0];
-    }
-
-    // =========================================================================
-    // 4. AUTH TABS & FIREBASE AUTHENTICATION + PROFILE SYNC
-    // =========================================================================
-    window.switchAuthTab = function(tab) {
-      const signupForm = document.getElementById('signup-form');
-      const signinForm = document.getElementById('signin-form');
-      const tabSignup = document.getElementById('tab-signup');
-      const tabSignin = document.getElementById('tab-signin');
-      document.getElementById('auth-error-box').classList.add('hidden');
-
-      if (tab === 'signup') {
-        signupForm.classList.remove('hidden');
-        signinForm.classList.add('hidden');
-        tabSignup.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
-        tabSignin.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition';
-      } else {
-        signinForm.classList.remove('hidden');
-        signupForm.classList.add('hidden');
-        tabSignin.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
-        tabSignup.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition';
-      }
-    };
-
-    window.handleSignupRoleChange = function() {
-      const role = document.getElementById('signup-role').value;
-      const yearSelect = document.getElementById('signup-year');
-      if (role === 'teacher') {
-        yearSelect.title = 'Primary teaching year group (you can still host any Year 1–12 class)';
-      }
-    };
-
-    function showAuthError(msg) {
-      const box = document.getElementById('auth-error-box');
-      box.textContent = msg;
-      box.classList.remove('hidden');
-    }
-
-    window.handleFirebaseSignUp = async function(e) {
-      e.preventDefault();
-      const username = document.getElementById('signup-username').value.trim();
-      const yearGroup = parseInt(document.getElementById('signup-year').value, 10);
-      const role = document.getElementById('signup-role').value || 'student';
-      const email = document.getElementById('signup-email').value.trim();
-      const password = document.getElementById('signup-password').value;
-      const btn = document.getElementById('signup-submit-btn');
-
-      btn.disabled = true;
-      btn.textContent = 'Creating Profile...';
-      document.getElementById('auth-error-box').classList.add('hidden');
-
-      try {
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-        await updateProfile(cred.user, { displayName: username });
-
-        const profileData = {
-          uid: cred.user.uid,
-          username,
-          email,
+// ... existing code ... -->
           role,
           yearGroup,
           ageApprox: yearGroup + 5,
           xp: 0,
-          coins: 25,
+          coins: 15,
           claimedMilestones: [],
           ownedCharacters: ['pi_owl'],
           equippedCharacter: 'pi_owl',
@@ -1136,71 +1048,21 @@
           streak: 0,
           createdAt: serverTimestamp()
         };
-
-        await setDoc(doc(db, 'users', cred.user.uid), profileData);
-        enterAppWithProfile(profileData, false);
-      } catch (err) {
-        console.error('Sign up error:', err);
-        showAuthError(formatFirebaseError(err));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Create Student Profile & Start →';
-      }
-    };
-
-    window.handleFirebaseSignIn = async function(e) {
-      e.preventDefault();
-      const email = document.getElementById('signin-email').value.trim();
-      const password = document.getElementById('signin-password').value;
-      const btn = document.getElementById('signin-submit-btn');
-
-      btn.disabled = true;
-      btn.textContent = 'Signing In...';
-      document.getElementById('auth-error-box').classList.add('hidden');
-
-      try {
-        const cred = await signInWithEmailAndPassword(auth, email, password);
-        const snap = await getDoc(doc(db, 'users', cred.user.uid));
-        if (snap.exists()) {
-          enterAppWithProfile(snap.data(), false);
-        } else {
-          const fallbackProfile = {
-            uid: cred.user.uid,
-            username: cred.user.displayName || email.split('@')[0],
-            email,
-            yearGroup: 4,
-            xp: 0,
-            coins: 25,
-            claimedMilestones: [],
-            ownedCharacters: ['pi_owl'],
-            equippedCharacter: 'pi_owl',
-            wins: 0,
-            streak: 0
-          };
-          await setDoc(doc(db, 'users', cred.user.uid), fallbackProfile);
-          enterAppWithProfile(fallbackProfile, false);
-        }
-      } catch (err) {
-        console.error('Sign in error:', err);
-        showAuthError(formatFirebaseError(err));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Sign In to Academy →';
-      }
-    };
-
-    function formatFirebaseError(err) {
-      const code = err?.code || '';
-      if (code.includes('email-already-in-use')) return 'That email is already registered. Try signing in instead!';
-      if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'Incorrect email or password. Please try again.';
-      if (code.includes('operation-not-allowed')) return 'Email/Password sign-in is not enabled yet in your Firebase Console (Authentication → Sign-in method). Click "Continue as Guest" below!';
-      return err?.message || 'Authentication error occurred.';
-    }
-
-    window.continueAsGuest = function() {
-      const selectedYear = parseInt(document.getElementById('signup-year')?.value || '4', 10);
-      const selectedRole = document.getElementById('signup-role')?.value || 'student';
-      const guestName = document.getElementById('signup-username')?.value.trim() || `Student${randInt(100, 999)}`;
+// ... existing code ... -->
+        const fallbackProfile = {
+          uid: cred.user.uid,
+          username: cred.user.displayName || email.split('@')[0],
+          email,
+          yearGroup: 4,
+          xp: 0,
+          coins: 15,
+          claimedMilestones: [],
+          ownedCharacters: ['pi_owl'],
+          equippedCharacter: 'pi_owl',
+          wins: 0,
+          streak: 0
+        };
+// ... existing code ... -->
       enterAppWithProfile({
         uid: 'guest_' + Date.now(),
         username: guestName,
@@ -1208,731 +1070,180 @@
         role: selectedRole,
         yearGroup: selectedYear,
         xp: 0,
-        coins: 25,
+        coins: 15,
         claimedMilestones: [],
         ownedCharacters: ['pi_owl'],
         equippedCharacter: 'pi_owl',
         wins: 0,
         streak: 0
       }, true);
-    };
-
-    function enterAppWithProfile(profile, isGuest) {
-      state.user = {
-        uid: profile.uid,
-        username: profile.username || 'Student',
-        email: profile.email || '',
-        role: profile.role || 'student',
-        isGuest
-      };
-      state.role = profile.role || 'student';
-      state.year = profile.yearGroup || 4;
-      state.xp = profile.xp || 0;
-      state.level = Math.floor(state.xp / 100) + 1;
-      state.coins = typeof profile.coins === 'number' ? profile.coins : 25;
-      state.claimedMilestones = Array.isArray(profile.claimedMilestones) ? profile.claimedMilestones : [];
-      state.ownedCharacters = Array.isArray(profile.ownedCharacters) && profile.ownedCharacters.length
-        ? profile.ownedCharacters
-        : ['pi_owl'];
-      state.equippedCharacter = profile.equippedCharacter || 'pi_owl';
-      state.wins = profile.wins || 0;
-      state.streak = profile.streak || 0;
-
-      const roleBadge = state.role === 'teacher' ? '👩‍🏫 ' : '';
-      document.getElementById('header-username').textContent = `${roleBadge}${state.user.username}`;
-      if (!document.getElementById('class-player-name-input').value) {
-        document.getElementById('class-player-name-input').value = state.user.username;
-      }
-      document.getElementById('auth-screen').classList.add('hidden');
-
-      checkQuestMilestones();
-      updateControlsUI();
-      updateStatsUI();
-      updateBuddyUI(true);
-      nextQuestion();
-      loadGradeLeaderboard();
-      fetchGroqKeyFromFirestore(false);
-    }
-
-    window.handleSignOutClick = async function() {
-      if (state.user && !state.user.isGuest) {
-        try { await signOut(auth); } catch (_) {}
-      }
-      state.user = null;
-      document.getElementById('auth-screen').classList.remove('hidden');
-    };
-
-    onAuthStateChanged(auth, async (fbUser) => {
-      if (fbUser && !state.user) {
-        try {
-          const snap = await getDoc(doc(db, 'users', fbUser.uid));
-          if (snap.exists()) {
-            enterAppWithProfile(snap.data(), false);
-          } else {
-            enterAppWithProfile({
-              uid: fbUser.uid,
-              username: fbUser.displayName || fbUser.email.split('@')[0],
-              email: fbUser.email,
+// ... existing code ... -->
               yearGroup: 4,
               xp: 0,
-              coins: 25,
+              coins: 15,
               claimedMilestones: [],
               ownedCharacters: ['pi_owl'],
               equippedCharacter: 'pi_owl',
               wins: 0,
               streak: 0
             }, false);
-          }
-        } catch (err) {
-          console.warn('Firestore profile fetch skipped:', err);
-        }
-      }
-    });
-
-    async function syncProgressToFirestore() {
-      if (!state.user || state.user.isGuest) return;
-      try {
-        await updateDoc(doc(db, 'users', state.user.uid), {
-          xp: state.xp,
-          coins: state.coins,
-          claimedMilestones: state.claimedMilestones,
-          ownedCharacters: state.ownedCharacters,
-          equippedCharacter: state.equippedCharacter,
-          wins: state.wins,
-          streak: state.streak,
-          yearGroup: state.year
-        });
-      } catch (err) {
-        console.warn('Firestore progress sync warning:', err);
-      }
-    }
-
-    // =========================================================================
-    // 5. XP QUEST COINS & CHARACTER SHOP
-    // =========================================================================
-    function checkQuestMilestones() {
-      let earnedBonus = 0;
-      for (const m of QUEST_MILESTONES) {
-        if (state.xp >= m.xp && !state.claimedMilestones.includes(m.xp)) {
-          state.claimedMilestones.push(m.xp);
-          state.coins += m.reward;
-          earnedBonus += m.reward;
-        }
-      }
-      if (earnedBonus > 0) {
-        const buddy = STUDY_BUDDIES[state.year];
-        appendBuddyMessage(buddy.name, `🗺️ Quest Milestone reached! You earned +${earnedBonus} 🪙 Coins for the Character Shop!`);
-      }
-    }
-
-    window.openQuestCharacterModal = function() {
-      renderQuestAndShopUI();
-      document.getElementById('quest-character-modal').classList.remove('hidden');
-    };
-
-    window.closeQuestCharacterModal = function() {
-      document.getElementById('quest-character-modal').classList.add('hidden');
-    };
-
-    function renderQuestAndShopUI() {
-      const charObj = getEquippedCharObj();
-      document.getElementById('modal-char-preview').textContent = charObj.emoji;
-      document.getElementById('modal-profile-title').textContent = `${state.user?.username || 'Student'} • Year ${state.year}`;
-      document.getElementById('modal-coins-count').textContent = state.coins;
-      document.getElementById('quest-total-xp').textContent = state.xp;
-
-      const maxQuestXP = QUEST_MILESTONES[QUEST_MILESTONES.length - 1].xp;
-      const pct = Math.min(100, Math.round((state.xp / maxQuestXP) * 100));
-      document.getElementById('quest-progress-bar').style.width = `${pct}%`;
-
-      const nextM = QUEST_MILESTONES.find(m => state.xp < m.xp);
-      document.getElementById('quest-next-label').textContent = nextM
-        ? `Next Quest: ${nextM.xp} XP (+${nextM.reward} 🪙)`
-        : 'All Quest Milestones Unlocked! 🏆';
-
-      document.getElementById('quest-milestones-list').innerHTML = QUEST_MILESTONES.map(m => {
-        const done = state.xp >= m.xp;
-        return `<div class="p-2 rounded-xl ${done ? 'bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300/60' : 'bg-white/70 dark:bg-slate-800/70 text-slate-500 border border-slate-200/60 dark:border-slate-700'} font-bold">
-          <div>${done ? '✅' : '🔒'} ${m.label}</div>
-          <div class="text-[10px] opacity-80">+${m.reward} Coins</div>
-        </div>`;
-      }).join('');
-
-      document.getElementById('character-shop-grid').innerHTML = CLASS_CHARACTERS.map(c => {
-        const owned = state.ownedCharacters.includes(c.id);
-        const equipped = state.equippedCharacter === c.id;
-        let actionBtn = '';
-        if (equipped) {
-          actionBtn = `<span class="inline-block px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">Equipped ✓</span>`;
-        } else if (owned) {
-          actionBtn = `<button type="button" onclick="equipClassCharacter('${c.id}')" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">Equip</button>`;
-        } else {
-          const canAfford = state.coins >= c.cost;
-          actionBtn = `<button type="button" onclick="buyClassCharacter('${c.id}')" ${canAfford ? '' : 'disabled'} class="px-3 py-1 rounded-lg ${canAfford ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'} text-[11px] font-extrabold transition">Buy • ${c.cost} 🪙</button>`;
-        }
-
-        return `<div class="p-3.5 rounded-2xl border ${equipped ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'} flex flex-col justify-between gap-2.5">
-          <div class="flex items-center gap-2.5">
-            <div class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 flex items-center justify-center text-2xl shadow-xs">${c.emoji}</div>
-            <div>
-              <div class="font-extrabold text-xs text-slate-900 dark:text-white">${c.name}</div>
-              <div class="text-[10px] text-slate-500 dark:text-slate-400">${c.vibe}</div>
-            </div>
-          </div>
-          <div class="flex justify-end">${actionBtn}</div>
-        </div>`;
-      }).join('');
-    }
-
-    window.buyClassCharacter = function(charId) {
-      const c = CLASS_CHARACTERS.find(item => item.id === charId);
-      if (!c || state.ownedCharacters.includes(charId) || state.coins < c.cost) return;
-      state.coins -= c.cost;
-      state.ownedCharacters.push(charId);
-      state.equippedCharacter = charId;
-      updateStatsUI();
-      renderQuestAndShopUI();
-      syncProgressToFirestore();
-    };
-
-    window.equipClassCharacter = function(charId) {
-      if (!state.ownedCharacters.includes(charId)) return;
-      state.equippedCharacter = charId;
-      updateStatsUI();
-      renderQuestAndShopUI();
-      syncProgressToFirestore();
-    };
-
-    // =========================================================================
-    // 6. PROCEDURAL MATH QUESTION GENERATOR (ALL 10 SECTIONS, YEARS 1–12)
-    // =========================================================================
-    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
-    const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
-
-    function generateDistractors(correctVal, isNumeric = true, customPool = []) {
-      const set = new Set([String(correctVal)]);
-      for (const item of customPool) {
-        if (set.size < 4) set.add(String(item));
-      }
-      if (isNumeric && !isNaN(Number(correctVal))) {
-        const num = Number(correctVal);
-        const isFloat = !Number.isInteger(num);
-        let guard = 0;
-        while (set.size < 4 && guard < 50) {
-          guard++;
-          const delta = pickRandom([-10, -5, -3, -2, -1, 1, 2, 3, 5, 10]);
-          let candidate = num + delta;
-          if (num >= 0 && candidate < 0 && state.year <= 6) candidate = Math.abs(candidate) + 1;
-          if (isFloat) candidate = Number(candidate.toFixed(2));
-          set.add(String(candidate));
-        }
-      }
-      while (set.size < 4) {
-        set.add(String(randInt(1, 99)));
-      }
-      return Array.from(set).sort(() => Math.random() - 0.5);
-    }
-
-    function buildQuestion(overrideTopic = null) {
-      const y = state.year;
-      const d = state.difficulty;
-      const diffMult = d === 'easy' ? 1 : d === 'medium' ? 1.6 : 2.4;
-
-      let activeTopic = overrideTopic || state.topic;
-      if (activeTopic === 'mixed') {
-        const eligible = TOPICS.filter(t => t.id !== 'mixed' && t.minYear <= Math.max(y, 3));
-        activeTopic = pickRandom(eligible).id;
-      }
-
-      switch (activeTopic) {
-        case 'addsub': return genAddSub(y, d, diffMult);
-        case 'times': return genTimes(y, d, diffMult);
-        case 'division': return genDivision(y, d, diffMult);
-        case 'fractions': return genFractions(y, d);
-        case 'angles': return genAngles(y, d);
-        case 'algebra': return genAlgebra(y, d);
-        case 'trig': return genTrig(y, d);
-        case 'stats': return genStats(y, d);
-        case 'calculus': return genCalculus(y, d);
-        default: return genAddSub(y, d, diffMult);
-      }
-    }
-
-    function genAddSub(y, d, mult) {
-      const maxBase = y === 1 ? 15 : y === 2 ? 40 : y <= 4 ? 150 : y <= 6 ? 1000 : 2500;
-      const max = Math.round(maxBase * mult);
-      const allowNeg = y >= 7 && d !== 'easy';
-      let a = randInt(allowNeg ? -Math.floor(max / 4) : 2, max);
-      let b = randInt(allowNeg ? -Math.floor(max / 4) : 2, max);
-      const isAdd = Math.random() > 0.45;
-      if (!isAdd && !allowNeg && a < b) [a, b] = [b, a];
-      const ans = isAdd ? a + b : a - b;
-      const opStr = isAdd ? '+' : '−';
-      const bFmt = b < 0 ? `(${b})` : b;
-      return {
-        topicName: 'Addition & Subtraction',
-        prompt: `${a} ${opStr} ${bFmt} = ?`,
-        answer: String(ans),
-        options: generateDistractors(ans, true),
-        hint: isAdd ? `Add place values step by step.` : `Subtract carefully from right to left.`,
-        explanation: `${a} ${opStr} ${bFmt} = ${ans}.`,
-        formula: `a + b = c  |  a − b = d`
-      };
-    }
-
-    function genTimes(y, d, mult) {
-      let maxA = y <= 2 ? 5 : y === 3 ? 10 : y === 4 ? 12 : y <= 6 ? 25 : 45;
-      let maxB = y <= 2 ? 5 : y <= 4 ? 12 : y <= 6 ? 15 : 25;
-      if (d === 'medium') maxA = Math.round(maxA * 1.25);
-      if (d === 'hard') { maxA = Math.round(maxA * 1.6); maxB = Math.round(maxB * 1.3); }
-      const a = randInt(2, maxA);
-      const b = randInt(2, maxB);
-      const ans = a * b;
-      return {
-        topicName: 'Times Tables & Multiplication',
-        prompt: `${a} × ${b} = ?`,
-        answer: String(ans),
-        options: generateDistractors(ans, true, [a * (b + 1), a * (b - 1), (a + 1) * b]),
-        hint: `Break ${b} into smaller parts and multiply each by ${a}.`,
-        explanation: `${a} × ${b} = ${ans}.`,
-        formula: `a × b = b × a`
-      };
-    }
-
-    function genDivision(y, d, mult) {
-      const maxDivisor = y <= 3 ? 5 : y <= 5 ? 12 : Math.round(15 * mult);
-      const divisor = randInt(2, maxDivisor);
-      const quotient = randInt(2, y <= 4 ? 12 : Math.round(20 * mult));
-      const dividend = divisor * quotient;
-      return {
-        topicName: 'Division & Factors',
-        prompt: `${dividend} ÷ ${divisor} = ?`,
-        answer: String(quotient),
-        options: generateDistractors(quotient, true, [quotient + 1, quotient - 1, divisor]),
-        hint: `How many groups of ${divisor} make ${dividend}?`,
-        explanation: `${dividend} ÷ ${divisor} = ${quotient}.`,
-        formula: `Dividend ÷ Divisor = Quotient`
-      };
-    }
-
-    function genFractions(y, d) {
-      if (y <= 5 || d === 'easy') {
-        const den = pickRandom([2, 3, 4, 5, 8, 10]);
-        const n1 = randInt(1, den - 1);
-        const n2 = randInt(1, den - n1);
-        const sumN = n1 + n2;
-        const g = gcd(sumN, den);
-        const ans = sumN / g === den / g ? '1' : `${sumN / g}/${den / g}`;
-        return {
-          topicName: 'Fractions & Percentages',
-          prompt: `Simplify: ${n1}/${den} + ${n2}/${den}`,
-          answer: ans,
-          options: generateDistractors(ans, false, [`${sumN}/${den * 2}`, `${n1 + n2 + 1}/${den}`, `${Math.max(1, sumN - 1)}/${den}`, '1/2']),
-          hint: `Add the numerators (${n1} + ${n2}) over ${den} and simplify.`,
-          explanation: `${n1}/${den} + ${n2}/${den} = ${ans}.`,
-          formula: `a/c + b/c = (a + b)/c`
-        };
-      }
-      const pct = pickRandom([10, 15, 20, 25, 30, 40, 50, 75]);
-      const base = randInt(2, 20) * 20;
-      const ans = (pct / 100) * base;
-      return {
-        topicName: 'Fractions & Percentages',
-        prompt: `What is ${pct}% of ${base}?`,
-        answer: String(ans),
-        options: generateDistractors(ans, true),
-        hint: `Multiply ${base} by ${pct / 100}.`,
-        explanation: `${pct}% of ${base} = ${ans}.`,
-        formula: `Percentage of Amount = (P / 100) × Total`
-      };
-    }
-
-    function genAngles(y, d) {
-      if (y <= 6 && d === 'easy') {
-        const a = randInt(20, 75);
-        const ans = 90 - a;
-        return {
-          topicName: 'Angles & Geometry',
-          prompt: `Right angle (90°). One angle is ${a}°, find angle x.`,
-          answer: `${ans}`,
-          options: generateDistractors(ans, true, [180 - a, 90 + a, a]),
-          diagram: renderAngleSVG('right', a),
-          hint: `Complementary angles add up to 90°.`,
-          explanation: `90° − ${a}° = ${ans}°.`,
-          formula: `a + b = 90°`
-        };
-      }
-      const a = randInt(35, 145);
-      const ans = 180 - a;
-      return {
-        topicName: 'Angles & Geometry',
-        prompt: `Angles on a straight line sum to 180°. Given ${a}°, find x.`,
-        answer: `${ans}`,
-        options: generateDistractors(ans, true, [360 - a, Math.abs(90 - a), a]),
-        diagram: renderAngleSVG('line', a),
-        hint: `Subtract ${a}° from 180°.`,
-        explanation: `180° − ${a}° = ${ans}°.`,
-        formula: `a + b = 180°`
-      };
-    }
-
-    function renderAngleSVG(type, a) {
-      if (type === 'right') {
-        return `<svg viewBox="0 0 200 120" class="w-48 h-28">
-          <line x1="40" y1="100" x2="170" y2="100" stroke="#6366f1" stroke-width="3" />
-          <line x1="40" y1="100" x2="40" y2="15" stroke="#6366f1" stroke-width="3" />
-          <rect x="40" y="86" width="14" height="14" fill="none" stroke="#6366f1" stroke-width="2" />
-          <line x1="40" y1="100" x2="145" y2="35" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4" />
-          <text x="85" y="92" fill="currentColor" font-size="12" font-weight="bold">${a}°</text>
-          <text x="52" y="62" fill="#f43f5e" font-size="13" font-weight="bold">x°</text>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 220 110" class="w-52 h-28">
-        <line x1="15" y1="90" x2="205" y2="90" stroke="#6366f1" stroke-width="3" />
-        <line x1="110" y1="90" x2="165" y2="25" stroke="#f43f5e" stroke-width="3" />
-        <text x="62" y="75" fill="currentColor" font-size="12" font-weight="bold">${a}°</text>
-        <text x="135" y="78" fill="#f43f5e" font-size="13" font-weight="bold">x°</text>
-      </svg>`;
-    }
-
-    function genAlgebra(y, d) {
-      const x = randInt(2, 14);
-      const a = randInt(2, 8);
-      const b = randInt(1, 20);
-      const c = a * x + b;
-      return {
-        topicName: 'Algebra & Equations',
-        prompt: `Solve for x:  ${a}x + ${b} = ${c}`,
-        answer: String(x),
-        options: generateDistractors(x, true),
-        hint: `Subtract ${b} from ${c}, then divide by ${a}.`,
-        explanation: `${a}x = ${c - b} ⇒ x = ${x}.`,
-        formula: `ax + b = c  ⇒  x = (c − b) / a`
-      };
-    }
-
-    function genTrig(y, d) {
-      const exactTable = [
-        { expr: 'sin(30°)', ans: '0.5', alts: ['1', '0.866', '0'], hint: 'sin(30°) = 1/2 = 0.5.' },
-        { expr: 'cos(60°)', ans: '0.5', alts: ['0.866', '1', '0'], hint: 'cos(60°) = 1/2 = 0.5.' },
-        { expr: 'tan(45°)', ans: '1',   alts: ['0.5', '0', '2'],   hint: 'tan(45°) = 1.' },
-        { expr: 'sin(90°)', ans: '1',   alts: ['0', '0.5', '-1'],  hint: 'sin(90°) = 1.' }
-      ];
-      const item = pickRandom(exactTable);
-      return {
-        topicName: 'Trigonometry',
-        prompt: `Evaluate:  ${item.expr}`,
-        answer: item.ans,
-        options: generateDistractors(item.ans, false, item.alts),
-        hint: item.hint,
-        explanation: `${item.expr} = ${item.ans}.`,
-        formula: `SOH-CAH-TOA`
-      };
-    }
-
-    function genStats(y) {
-      const len = y <= 5 ? 3 : 5;
-      const nums = Array.from({ length: len }, () => randInt(2, y <= 5 ? 12 : 25));
-      const sum = nums.reduce((a, b) => a + b, 0);
-      const rem = sum % len;
-      if (rem !== 0) nums[0] += (len - rem);
-      const finalSum = nums.reduce((a, b) => a + b, 0);
-      const mean = finalSum / len;
-      return {
-        topicName: 'Probability & Statistics',
-        prompt: `Find the mean of:  [${nums.join(', ')}]`,
-        answer: String(mean),
-        options: generateDistractors(mean, true),
-        hint: `Sum all numbers (${finalSum}) and divide by ${len}.`,
-        explanation: `${finalSum} ÷ ${len} = ${mean}.`,
-        formula: `Mean = Sum ÷ Count`
-      };
-    }
-
-    function genCalculus(y, d) {
-      const a = randInt(2, 7);
-      const n = randInt(2, 5);
-      const coeff = a * n;
-      const newPow = n - 1;
-      const ans = newPow === 1 ? `${coeff}x` : `${coeff}x^${newPow}`;
-      return {
-        topicName: 'Calculus & Functions',
-        prompt: `Differentiate:  f(x) = ${a}x^${n}`,
-        answer: ans,
-        options: generateDistractors(ans, false, [`${a}x^${n - 1}`, `${coeff}x^${n}`, `${a * (n + 1)}x^${n - 1}`]),
-        hint: `Bring ${n} down in front and reduce the exponent by 1.`,
-        explanation: `d/dx (${a}x^${n}) = ${ans}.`,
-        formula: `d/dx [axⁿ] = a·n·xⁿ⁻¹`
-      };
-    }
-
-    // =========================================================================
-    // 7. VIEW SWITCHING, SOLO QUIZ & 2-SECOND WRONG-ANSWER PENALTY
-    // =========================================================================
-    window.switchMainView = function(view) {
-      ['quiz-card', 'live-class-card', 'pvp-arena-card', 'teacher-setup-card'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-
-      ['nav-solo-btn', 'nav-class-btn', 'nav-pvp-btn', 'nav-teacher-btn'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition flex items-center gap-1.5';
-      });
-
-      const mobMap = { solo: 'mob-solo-btn', class: 'mob-class-btn', pvp: 'mob-pvp-btn', teacher: 'mob-teacher-btn' };
-      Object.values(mobMap).forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0';
-      });
-      const activeMob = document.getElementById(mobMap[view]);
-      if (activeMob) activeMob.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white shrink-0';
-
-      if (view === 'solo') {
-        document.getElementById('quiz-card').classList.remove('hidden');
-        document.getElementById('nav-solo-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
-      } else if (view === 'class') {
-        document.getElementById('live-class-card').classList.remove('hidden');
-        document.getElementById('nav-class-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5';
-      } else if (view === 'pvp') {
-        document.getElementById('pvp-arena-card').classList.remove('hidden');
-        document.getElementById('nav-pvp-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5';
-        loadGradeLeaderboard();
-      } else if (view === 'teacher') {
-        document.getElementById('teacher-setup-card').classList.remove('hidden');
-        document.getElementById('nav-teacher-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
-      }
-    };
-
-    function initYearButtons() {
-      const container = document.getElementById('year-selector-container');
-      container.innerHTML = '';
-      for (let yr = 1; yr <= 12; yr++) {
-        const btn = document.createElement('button');
-        btn.textContent = `Yr ${yr}`;
-        btn.dataset.year = yr;
-        btn.onclick = () => selectYear(yr);
-        btn.className = 'year-pill px-2.5 py-1 rounded-lg text-xs font-bold transition shrink-0';
-        container.appendChild(btn);
-      }
-    }
-
-    function renderTopicsSidebar() {
-      const list = document.getElementById('topic-list');
-      list.innerHTML = '';
-      TOPICS.forEach(t => {
-        const isSelected = state.topic === t.id;
-        const btn = document.createElement('button');
-        btn.onclick = () => selectTopic(t.id);
-        btn.className = `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold transition ${
-          isSelected
-            ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/20'
-            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-        }`;
-        btn.innerHTML = `<span class="text-base leading-none">${t.icon}</span><span class="truncate">${t.name}</span>`;
-        list.appendChild(btn);
-      });
-    }
-
-    function updateControlsUI() {
-      document.querySelectorAll('.year-pill').forEach(btn => {
-        const active = Number(btn.dataset.year) === state.year;
-        btn.className = `year-pill px-2.5 py-1 rounded-lg text-xs font-bold transition shrink-0 ${
-          active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-        }`;
-      });
-      document.querySelectorAll('.diff-btn').forEach(btn => {
-        const active = btn.dataset.diff === state.difficulty;
-        btn.className = `diff-btn px-3 py-1 rounded-lg text-xs font-bold transition ${
-          active ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-        }`;
-      });
-      document.getElementById('topic-year-badge').textContent = `Year ${state.year}`;
-      document.querySelectorAll('.pvp-year-label').forEach(el => (el.textContent = state.year));
-      document.getElementById('current-diff-pill').textContent = state.difficulty;
-      document.getElementById('mode-label').textContent = state.answerMode === 'mc' ? 'Mode: Multiple Choice' : 'Mode: Type Answer';
-    }
-
-    function updateBuddyUI(announce = false) {
-      const buddy = STUDY_BUDDIES[state.year];
-      document.getElementById('buddy-name').textContent = buddy.name;
-      document.getElementById('buddy-year-tag').textContent = `Year ${buddy.year}`;
-      document.getElementById('buddy-specialty').textContent = buddy.specialty;
-      document.getElementById('buddy-tagline').textContent = `"${buddy.tagline}"`;
-      document.getElementById('buddy-avatar-container').innerHTML = renderBuddySVG(buddy);
-      document.querySelectorAll('.buddy-name-inline').forEach(el => (el.textContent = buddy.name));
-
-      if (announce) {
-        appendBuddyMessage(buddy.name, `Hey! I'm ${buddy.name}, your Year ${buddy.year} study buddy. ${buddy.tagline}`);
-      }
-    }
-
-    window.nextQuestion = function() {
-      state.questionCount++;
-      state.answeredCurrent = false;
-      state.currentQuestion = buildQuestion();
-      const q = state.currentQuestion;
-      document.getElementById('question-number').textContent = state.questionCount;
-      document.getElementById('current-topic-pill').textContent = q.topicName;
-      document.getElementById('question-text').textContent = q.prompt;
-      document.getElementById('feedback-banner').classList.add('hidden');
-
-      const diagBox = document.getElementById('visual-diagram-box');
-      if (q.diagram) {
-        diagBox.innerHTML = q.diagram;
-        diagBox.classList.remove('hidden');
-      } else {
-        diagBox.innerHTML = '';
-        diagBox.classList.add('hidden');
-      }
-      renderAnswerInputs();
-      resetQuestionTimer();
-    };
-
-    function renderAnswerInputs() {
-      const q = state.currentQuestion;
-      const mcGrid = document.getElementById('mc-options-grid');
-      const typedForm = document.getElementById('typed-answer-form');
-
-      if (state.answerMode === 'mc') {
-        mcGrid.classList.remove('hidden');
-        typedForm.classList.add('hidden');
-        mcGrid.innerHTML = '';
-        q.options.forEach((opt, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.onclick = () => evaluateAnswer(opt, btn);
-          btn.className = 'mc-opt-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 bg-slate-50/70 dark:bg-slate-800/50 text-left font-bold text-base transition flex items-center gap-3';
-          btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-xs font-extrabold text-indigo-600 dark:text-indigo-300 shrink-0">${['A','B','C','D'][idx]}</span><span class="font-mono">${escapeHTML(opt)}</span>`;
-          mcGrid.appendChild(btn);
-        });
-      } else {
-        mcGrid.classList.add('hidden');
-        typedForm.classList.remove('hidden');
-        const input = document.getElementById('typed-answer-input');
-        input.value = '';
-        input.disabled = false;
-        setTimeout(() => input.focus(), 50);
-      }
-    }
-
-    function normalizeMathStr(str) {
-      return String(str).trim().toLowerCase().replace(/\s+/g, '');
-    }
-
-    window.submitTypedAnswer = function(e) {
-      e.preventDefault();
-      if (state.answeredCurrent) { nextQuestion(); return; }
-      const val = document.getElementById('typed-answer-input').value;
-      if (!val.trim()) return;
-      evaluateAnswer(val, null);
-    };
-
-    function evaluateAnswer(userChoice, clickedBtn) {
-      if (state.answeredCurrent || state.penaltyActive) return;
-      state.answeredCurrent = true;
-      state.attempted++;
-
-      const q = state.currentQuestion;
-      const isCorrect = normalizeMathStr(userChoice) === normalizeMathStr(q.answer);
-
-      document.querySelectorAll('.mc-opt-btn').forEach(btn => {
-        btn.disabled = true;
-        const btnVal = btn.querySelector('span:last-child').textContent;
-        if (normalizeMathStr(btnVal) === normalizeMathStr(q.answer)) {
-          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-800', 'dark:text-emerald-200');
-        } else if (btn === clickedBtn && !isCorrect) {
-          btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-800', 'dark:text-rose-200');
-        }
-      });
-
-      if (state.answerMode === 'typed') document.getElementById('typed-answer-input').disabled = true;
-
-      const banner = document.getElementById('feedback-banner');
-      const title = document.getElementById('feedback-title');
-      const expl = document.getElementById('feedback-explanation');
-      const nextBtn = document.getElementById('next-question-btn');
-      banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:border-emerald-800', 'dark:text-emerald-200', 'bg-rose-50', 'border-rose-300', 'text-rose-900', 'dark:bg-rose-950/60', 'dark:border-rose-800', 'dark:text-rose-200');
-
+// ... existing code ... -->
       if (isCorrect) {
         state.solved++;
         state.streak++;
-        const xpGain = (state.difficulty === 'easy' ? 10 : state.difficulty === 'medium' ? 20 : 35) + Math.min(state.streak * 2, 20);
-        const coinGain = state.streak % 3 === 0 ? 5 : 2;
+        const xpGain = (state.difficulty === 'easy' ? 6 : state.difficulty === 'medium' ? 12 : 20) + Math.min(state.streak * 2, 12);
+        const coinGain = state.streak % 5 === 0 ? 6 : 1;
         state.xp += xpGain;
         state.coins += coinGain;
         state.level = Math.floor(state.xp / 100) + 1;
         checkQuestMilestones();
         nextBtn.disabled = false;
         nextBtn.textContent = 'Next →';
-
-        banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:border-emerald-800', 'dark:text-emerald-200');
-        title.textContent = `✅ Spot on! +${xpGain} XP • +${coinGain} 🪙`;
-        expl.textContent = q.explanation;
-      } else {
-        state.streak = 0;
-        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900', 'dark:bg-rose-950/60', 'dark:border-rose-800', 'dark:text-rose-200');
-        title.textContent = `❌ Not quite — Correct Answer: ${q.answer}`;
-        expl.textContent = q.explanation;
-        document.getElementById('quiz-card').classList.add('animate-shake');
-        setTimeout(() => document.getElementById('quiz-card').classList.remove('animate-shake'), 450);
-
-        state.penaltyActive = true;
-        nextBtn.disabled = true;
-        let remaining = 2.0;
-        nextBtn.textContent = `Wait ${remaining.toFixed(1)}s`;
-        clearInterval(state.penaltyTimer);
-        state.penaltyTimer = setInterval(() => {
-          remaining = Math.max(0, remaining - 0.1);
-          if (remaining <= 0.05) {
-            clearInterval(state.penaltyTimer);
-            state.penaltyActive = false;
-            nextBtn.disabled = false;
-            nextBtn.textContent = 'Next →';
-          } else {
-            nextBtn.textContent = `Wait ${remaining.toFixed(1)}s`;
-          }
-        }, 100);
-      }
-
-      updateStatsUI();
-      syncProgressToFirestore();
-    }
-
-    function updateStatsUI() {
-      document.getElementById('streak-count').textContent = state.streak;
-      document.getElementById('user-coins').textContent = state.coins;
-      document.getElementById('user-xp').textContent = state.xp;
-      document.getElementById('user-level').textContent = state.level;
-      document.getElementById('header-char-emoji').textContent = getEquippedCharObj().emoji;
-      document.getElementById('stat-correct').textContent = state.solved;
-      document.getElementById('stat-wins').textContent = state.wins;
-      const acc = state.attempted === 0 ? 100 : Math.round((state.solved / state.attempted) * 100);
-      document.getElementById('stat-accuracy').textContent = `${acc}%`;
-    }
-
-    window.selectYear = function(yr) {
-      state.year = yr;
-      updateControlsUI();
-      updateBuddyUI(true);
-      nextQuestion();
-      loadGradeLeaderboard();
-      syncProgressToFirestore();
-    };
-    window.setDifficulty = function(diff) { state.difficulty = diff; updateControlsUI(); nextQuestion(); };
-    window.selectTopic = function(topicId) { state.topic = topicId; renderTopicsSidebar(); nextQuestion(); };
-    window.toggleAnswerMode = function() { state.answerMode = state.answerMode === 'mc' ? 'typed' : 'mc'; updateControlsUI(); renderAnswerInputs(); };
-    window.skipQuestion = function() { nextQuestion(); };
-
+// ... existing code ... -->
     // =========================================================================
     // 8. FULL-SCREEN LIVE CLASS ARENA WITH EQUIPPED CHARACTERS & 6-DIGIT CODE
     // =========================================================================
     function generateSixDigitCode() { return String(randInt(100000, 999999)); }
 
+    function isPermissionDeniedError(err) {
+      const code = String(err?.code || '').toLowerCase();
+      const msg = String(err?.message || '').toLowerCase();
+      return code.includes('permission-denied') || msg.includes('missing or insufficient permissions') || msg.includes('insufficient permissions');
+    }
+
+    function setClassSyncBanner(message = '') {
+      const banner = document.getElementById('fs-class-sync-banner');
+      if (!banner) return;
+      if (message) {
+        banner.textContent = message;
+        banner.classList.remove('hidden');
+      } else {
+        banner.textContent = '';
+        banner.classList.add('hidden');
+      }
+    }
+
+    function localRoomStorageKey(code) {
+      return `mq_live_class_room_${code}`;
+    }
+
+    function readLocalClassRoom(code) {
+      try {
+        const raw = localStorage.getItem(localRoomStorageKey(code));
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeLocalClassRoom(code, roomObj, playersList = null) {
+      try {
+        const existing = readLocalClassRoom(code) || { players: [] };
+        const payload = {
+          room: {
+            code: roomObj.code || code,
+            hostUid: roomObj.hostUid || 'host',
+            hostName: roomObj.hostName || 'Teacher',
+            yearGroup: roomObj.yearGroup || state.year,
+            topic: roomObj.topic || 'mixed',
+            status: roomObj.status || 'lobby',
+            currentRound: typeof roomObj.currentRound === 'number' ? roomObj.currentRound : 0,
+            questions: roomObj.questions || []
+          },
+          players: Array.isArray(playersList) ? playersList : (existing.players || []),
+          updatedAt: Date.now()
+        };
+        localStorage.setItem(localRoomStorageKey(code), JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function upsertLocalClassPlayer(code, playerObj) {
+      const stored = readLocalClassRoom(code);
+      if (!stored) return [];
+      const list = Array.isArray(stored.players) ? [...stored.players] : [];
+      const idx = list.findIndex(p => p.id === playerObj.id);
+      if (idx >= 0) {
+        list[idx] = { ...list[idx], ...playerObj };
+      } else {
+        list.push(playerObj);
+      }
+      writeLocalClassRoom(code, stored.room, list);
+      return list;
+    }
+
+    function buildFallbackClassQuestions(clsYear, clsTopic, clsCount) {
+      const prevYear = state.year;
+      const prevTopic = state.topic;
+      state.year = clsYear;
+      state.topic = clsTopic;
+      const questions = Array.from({ length: clsCount }, () => {
+        const q = buildQuestion(clsTopic);
+        return { topicName: q.topicName, prompt: q.prompt, answer: q.answer, options: q.options };
+      });
+      state.year = prevYear;
+      state.topic = prevTopic;
+      return questions;
+    }
+
+    function activateLocalFallbackRoom(code, roomData, playerObj, bannerText) {
+      state.classLocalFallback = true;
+      setClassSyncBanner(bannerText);
+      const stored = readLocalClassRoom(code);
+      const baseRoom = stored?.room || {
+        code,
+        hostUid: roomData?.hostUid || 'host',
+        hostName: roomData?.hostName || 'Teacher',
+        yearGroup: roomData?.yearGroup || state.year,
+        topic: roomData?.topic || 'mixed',
+        status: roomData?.status || 'lobby',
+        currentRound: roomData?.currentRound || 0,
+        questions: (roomData?.questions && roomData.questions.length)
+          ? roomData.questions
+          : buildFallbackClassQuestions(roomData?.yearGroup || state.year, roomData?.topic || 'mixed', 5)
+      };
+      writeLocalClassRoom(code, baseRoom, stored?.players || []);
+      const players = upsertLocalClassPlayer(code, playerObj);
+      players.sort((a, b) => (b.score || 0) - (a.score || 0));
+      state.classLocalPlayers = players;
+      state.latestClassDoc = baseRoom;
+      renderLiveClassRoomState(baseRoom);
+      renderLiveClassPlayers(players);
+
+      if (state.classStorageListener) {
+        window.removeEventListener('storage', state.classStorageListener);
+      }
+      state.classStorageListener = (ev) => {
+        if (ev.key === localRoomStorageKey(code) && ev.newValue) {
+          try {
+            const parsed = JSON.parse(ev.newValue);
+            if (parsed?.room) {
+              const prev = state.latestClassDoc;
+              if (!prev || prev.currentRound !== parsed.room.currentRound || prev.status !== parsed.room.status) {
+                state.classAnsweredRound = -1;
+                state.penaltyActive = false;
+                clearInterval(state.penaltyTimer);
+              }
+              state.latestClassDoc = parsed.room;
+              renderLiveClassRoomState(parsed.room);
+            }
+            if (Array.isArray(parsed?.players)) {
+              const sorted = [...parsed.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+              state.classLocalPlayers = sorted;
+              renderLiveClassPlayers(sorted);
+            }
+          } catch (_) {}
+        }
+      };
+      window.addEventListener('storage', state.classStorageListener);
+    }
+
     window.openFullScreenClassArena = function() {
       if (!state.activeClassCode) return;
       document.getElementById('fullscreen-class-arena').classList.remove('hidden');
       if (state.latestClassDoc) renderLiveClassRoomState(state.latestClassDoc);
+      if (state.classLocalFallback && state.classLocalPlayers.length) {
+        renderLiveClassPlayers(state.classLocalPlayers);
+      }
     };
 
     window.minimizeFullScreenClassArena = function() {
@@ -1948,51 +1259,64 @@
       btn.disabled = true;
       btn.textContent = 'Creating Room...';
 
-      try {
-        const joinCode = generateSixDigitCode();
-        const prevYear = state.year;
-        const prevTopic = state.topic;
-        state.year = clsYear;
-        state.topic = clsTopic;
-        const questions = Array.from({ length: clsCount }, () => {
-          const q = buildQuestion(clsTopic);
-          return { topicName: q.topicName, prompt: q.prompt, answer: q.answer, options: q.options };
-        });
-        state.year = prevYear;
-        state.topic = prevTopic;
+      const joinCode = generateSixDigitCode();
+      const questions = buildFallbackClassQuestions(clsYear, clsTopic, clsCount);
+      const hostName = state.user?.username || 'Teacher';
+      const charEmoji = getEquippedCharObj().emoji;
+      const playerId = state.user?.uid || ('host_' + Date.now());
+      const hostPlayer = {
+        id: playerId,
+        name: `${hostName} (Host)`,
+        characterEmoji: charEmoji,
+        score: 0
+      };
+      const roomPayload = {
+        code: joinCode,
+        hostUid: state.user?.uid || 'host',
+        hostName,
+        yearGroup: clsYear,
+        topic: clsTopic,
+        status: 'lobby',
+        currentRound: 0,
+        questions
+      };
 
-        const hostName = state.user?.username || 'Teacher';
-        const charEmoji = getEquippedCharObj().emoji;
+      state.isClassHost = true;
+      state.classPlayerId = playerId;
+      state.classPlayerName = `${hostName} (Host)`;
+      state.classAnsweredRound = -1;
+      state.classLocalFallback = false;
+      setClassSyncBanner('');
+      writeLocalClassRoom(joinCode, roomPayload, [hostPlayer]);
+
+      try {
         await setDoc(doc(db, 'live_classes', joinCode), {
-          code: joinCode,
-          hostUid: state.user?.uid || 'host',
-          hostName,
-          yearGroup: clsYear,
-          topic: clsTopic,
-          status: 'lobby',
-          currentRound: 0,
-          questions,
+          ...roomPayload,
           createdAt: serverTimestamp()
         });
-
-        const playerId = state.user?.uid || ('host_' + Date.now());
         await setDoc(doc(db, 'live_classes', joinCode, 'players', playerId), {
-          id: playerId,
-          name: `${hostName} (Host)`,
-          characterEmoji: charEmoji,
-          score: 0,
+          ...hostPlayer,
           joinedAt: serverTimestamp()
         });
-
-        state.isClassHost = true;
-        state.classPlayerId = playerId;
-        state.classPlayerName = `${hostName} (Host)`;
-        state.classAnsweredRound = -1;
         attachLiveClassListeners(joinCode);
         switchMainView('class');
         openFullScreenClassArena();
       } catch (err) {
-        appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not create live class: ${err.message}`);
+        if (isPermissionDeniedError(err)) {
+          state.activeClassCode = joinCode;
+          document.getElementById('class-join-view').classList.add('hidden');
+          document.getElementById('class-active-view').classList.remove('hidden');
+          activateLocalFallbackRoom(
+            joinCode,
+            roomPayload,
+            hostPlayer,
+            '⚠️ Firestore rules blocked room write — running in Local / Same-Browser Tab mode.'
+          );
+          switchMainView('class');
+          openFullScreenClassArena();
+        } else {
+          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not create live class: ${err.message}`);
+        }
       } finally {
         btn.disabled = false;
         btn.textContent = '✨ Generate 6-Digit Join Code & Open Classroom';
@@ -2007,28 +1331,96 @@
       btn.disabled = true;
       btn.textContent = 'Joining Class...';
 
+      const playerId = (state.user && !state.user.isGuest) ? state.user.uid : ('stu_' + Date.now() + '_' + randInt(10, 99));
+      const playerObj = {
+        id: playerId,
+        name: playerName,
+        characterEmoji: getEquippedCharObj().emoji,
+        score: 0
+      };
+
       try {
-        const snap = await getDoc(doc(db, 'live_classes', code));
-        if (!snap.exists()) {
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `No live class found with code "${code}".`);
+        let roomData = null;
+        try {
+          const snap = await getDoc(doc(db, 'live_classes', code));
+          if (snap.exists()) {
+            roomData = snap.data();
+          }
+        } catch (readErr) {
+          if (isPermissionDeniedError(readErr)) {
+            const localStored = readLocalClassRoom(code);
+            state.activeClassCode = code;
+            state.classPlayerId = playerId;
+            state.classPlayerName = playerName;
+            state.classAnsweredRound = -1;
+            state.isClassHost = !localStored?.room;
+            document.getElementById('class-join-view').classList.add('hidden');
+            document.getElementById('class-active-view').classList.remove('hidden');
+            activateLocalFallbackRoom(
+              code,
+              localStored?.room || { code, yearGroup: state.year, topic: 'mixed', status: 'lobby', currentRound: 0 },
+              playerObj,
+              '⚠️ Firestore permission denied on room read — joined via Local / Same-Browser Tab sync.'
+            );
+            openFullScreenClassArena();
+            return;
+          }
+          throw readErr;
+        }
+
+        if (!roomData) {
+          const localStored = readLocalClassRoom(code);
+          if (localStored?.room) {
+            state.activeClassCode = code;
+            state.classPlayerId = playerId;
+            state.classPlayerName = playerName;
+            state.classAnsweredRound = -1;
+            state.isClassHost = false;
+            document.getElementById('class-join-view').classList.add('hidden');
+            document.getElementById('class-active-view').classList.remove('hidden');
+            activateLocalFallbackRoom(
+              code,
+              localStored.room,
+              playerObj,
+              'ℹ️ Joined local browser classroom room.'
+            );
+            openFullScreenClassArena();
+            return;
+          }
+          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `No live class found with code "${code}". Check the code or host a room in Teacher Setup.`);
           return;
         }
-        const roomData = snap.data();
-        const playerId = (state.user && !state.user.isGuest) ? state.user.uid : ('stu_' + Date.now() + '_' + randInt(10, 99));
-        await setDoc(doc(db, 'live_classes', code, 'players', playerId), {
-          id: playerId,
-          name: playerName,
-          characterEmoji: getEquippedCharObj().emoji,
-          score: 0,
-          joinedAt: serverTimestamp()
-        });
 
         state.isClassHost = roomData.hostUid === (state.user?.uid || '');
         state.classPlayerId = playerId;
         state.classPlayerName = playerName;
         state.classAnsweredRound = -1;
-        attachLiveClassListeners(code);
-        openFullScreenClassArena();
+        state.classLocalFallback = false;
+        setClassSyncBanner('');
+
+        try {
+          await setDoc(doc(db, 'live_classes', code, 'players', playerId), {
+            ...playerObj,
+            joinedAt: serverTimestamp()
+          });
+          attachLiveClassListeners(code);
+          openFullScreenClassArena();
+        } catch (playerWriteErr) {
+          if (isPermissionDeniedError(playerWriteErr)) {
+            state.activeClassCode = code;
+            document.getElementById('class-join-view').classList.add('hidden');
+            document.getElementById('class-active-view').classList.remove('hidden');
+            activateLocalFallbackRoom(
+              code,
+              roomData,
+              playerObj,
+              '⚠️ Firestore rules blocked player join write — joined in Local / Same-Browser Tab mode.'
+            );
+            openFullScreenClassArena();
+          } else {
+            throw playerWriteErr;
+          }
+        }
       } catch (err) {
         appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Error joining class: ${err.message}`);
       } finally {
@@ -2053,122 +1445,43 @@
           clearInterval(state.penaltyTimer);
         }
         state.latestClassDoc = data;
+        writeLocalClassRoom(code, data);
         renderLiveClassRoomState(data);
+      }, (err) => {
+        if (isPermissionDeniedError(err) && !state.classLocalFallback) {
+          const fallbackPlayer = {
+            id: state.classPlayerId || ('stu_' + Date.now()),
+            name: state.classPlayerName || (state.user?.username || 'Student'),
+            characterEmoji: getEquippedCharObj().emoji,
+            score: 0
+          };
+          activateLocalFallbackRoom(
+            code,
+            state.latestClassDoc || { code, yearGroup: state.year, topic: 'mixed', status: 'lobby', currentRound: 0 },
+            fallbackPlayer,
+            '⚠️ Firestore listener permission denied — switched to Local / Same-Browser Tab sync.'
+          );
+        }
       });
 
       state.classPlayersUnsubscribe = onSnapshot(collection(db, 'live_classes', code, 'players'), (snap) => {
         const players = [];
         snap.forEach(d => players.push(d.data()));
         players.sort((a, b) => (b.score || 0) - (a.score || 0));
+        writeLocalClassRoom(code, state.latestClassDoc || { code }, players);
         renderLiveClassPlayers(players);
-      });
+      }, () => {});
     }
 
     function detachLiveClassListeners() {
       if (state.classUnsubscribe) { state.classUnsubscribe(); state.classUnsubscribe = null; }
       if (state.classPlayersUnsubscribe) { state.classPlayersUnsubscribe(); state.classPlayersUnsubscribe = null; }
-    }
-
-    function renderLiveClassRoomState(data) {
-      document.getElementById('active-class-code').textContent = data.code;
-      document.getElementById('fs-class-code').textContent = data.code;
-      const topicObj = TOPICS.find(t => t.id === data.topic);
-      const metaText = `Year ${data.yearGroup} • ${topicObj ? topicObj.name : data.topic}`;
-      document.getElementById('active-class-meta').textContent = metaText;
-      document.getElementById('fs-class-meta').textContent = metaText;
-
-      const fsLobby = document.getElementById('fs-stage-lobby');
-      const fsQuestion = document.getElementById('fs-stage-question');
-      const fsPodium = document.getElementById('fs-stage-podium');
-      const fsHostControls = document.getElementById('fs-host-controls');
-      const fsHostActionBtn = document.getElementById('fs-host-action-btn');
-      const fsHostNextWrap = document.getElementById('fs-host-next-wrap');
-      const fsNextBtn = document.getElementById('fs-next-btn');
-      const fsReplayBtn = document.getElementById('fs-replay-btn');
-
-      fsLobby.classList.add('hidden');
-      fsQuestion.classList.add('hidden');
-      fsPodium.classList.add('hidden');
-
-      const canControl = Boolean(state.isClassHost || (state.user && state.user.isGuest));
-      fsHostControls.classList.toggle('hidden', !canControl);
-      fsReplayBtn.classList.toggle('hidden', !canControl);
-
-      const questions = data.questions || [];
-      const total = questions.length || 1;
-      const rawRound = typeof data.currentRound === 'number' && data.currentRound >= 0 ? data.currentRound : 0;
-      const idx = Math.min(rawRound, total - 1);
-
-      if (data.status === 'lobby') {
-        document.getElementById('fs-class-status').textContent = 'Lobby Ready — Starting at Question 1';
-        fsLobby.classList.remove('hidden');
-        fsHostActionBtn.textContent = '▶️ Start Question 1';
-      } else if (data.status === 'question') {
-        const q = questions[idx];
-        document.getElementById('fs-class-status').textContent = `Live Round ${idx + 1} of ${total}`;
-        fsQuestion.classList.remove('hidden');
-        document.getElementById('fs-q-index').textContent = idx + 1;
-        document.getElementById('fs-q-total').textContent = total;
-        document.getElementById('fs-q-topic').textContent = q?.topicName || 'Math';
-        document.getElementById('fs-q-prompt').textContent = q?.prompt || '';
-        document.getElementById('fs-q-feedback').classList.add('hidden');
-
-        if (canControl) {
-          fsHostNextWrap.classList.remove('hidden');
-          fsNextBtn.textContent = (idx + 1 < total) ? `Next Question (${idx + 2} of ${total}) →` : 'Finish & Show Final Podium 🏆';
-        } else {
-          fsHostNextWrap.classList.add('hidden');
-        }
-
-        const optGrid = document.getElementById('fs-q-options');
-        optGrid.innerHTML = '';
-        const alreadyAnsweredThisRound = state.classAnsweredRound === idx;
-        const tileColors = [
-          'border-rose-500/50 hover:border-rose-400 bg-rose-950/30',
-          'border-sky-500/50 hover:border-sky-400 bg-sky-950/30',
-          'border-amber-500/50 hover:border-amber-400 bg-amber-950/30',
-          'border-emerald-500/50 hover:border-emerald-400 bg-emerald-950/30'
-        ];
-        (q?.options || []).forEach((opt, oIdx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.disabled = alreadyAnsweredThisRound || state.penaltyActive;
-          btn.className = `p-4 sm:p-5 rounded-2xl border-2 ${tileColors[oIdx % 4]} text-left font-extrabold text-base sm:text-lg transition flex items-center gap-3.5 disabled:opacity-50`;
-          btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-sm font-black shrink-0">${['A','B','C','D'][oIdx]}</span><span class="font-mono">${escapeHTML(opt)}</span>`;
-          btn.onclick = () => submitLiveClassAnswer(idx, q, opt, btn);
-          optGrid.appendChild(btn);
-        });
-      } else if (data.status === 'finished') {
-        document.getElementById('fs-class-status').textContent = '🏆 Session Complete';
-        fsPodium.classList.remove('hidden');
+      if (state.classStorageListener) {
+        window.removeEventListener('storage', state.classStorageListener);
+        state.classStorageListener = null;
       }
     }
-
-    function renderLiveClassPlayers(players) {
-      document.getElementById('fs-roster-count').textContent = players.length;
-      document.getElementById('fs-roster-pills').innerHTML = players.map(p => `
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 flex items-center gap-1.5">
-          <span>${escapeHTML(p.characterEmoji || '🦉')}</span>
-          <span>${escapeHTML(p.name)}</span>
-        </span>
-      `).join('');
-
-      const medals = ['🥇', '🥈', '🥉'];
-      const standingsHTML = players.map((p, i) => `
-        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl ${i === 0 ? 'bg-amber-500/20 border border-amber-400/50' : 'bg-slate-900 border border-slate-800'}">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="font-black">${medals[i] || '#' + (i + 1)}</span>
-            <span class="text-base leading-none">${escapeHTML(p.characterEmoji || '🦉')}</span>
-            <span class="font-bold truncate">${escapeHTML(p.name)}</span>
-          </div>
-          <span class="font-mono font-extrabold text-indigo-300 shrink-0">${p.score || 0} pts</span>
-        </div>
-      `).join('');
-
-      document.getElementById('fs-leaderboard-strip').innerHTML = standingsHTML;
-      document.getElementById('fs-podium-list').innerHTML = standingsHTML;
-    }
-
+// ... existing code ... -->
     window.hostStartOrAdvanceClassRound = async function() {
       if (!state.activeClassCode || !state.latestClassDoc || state.penaltyActive) return;
       const d = state.latestClassDoc;
@@ -2184,20 +1497,31 @@
       state.classAnsweredRound = -1;
       const optimistic = { ...d, status: nextStatus, currentRound: clampedRound };
       state.latestClassDoc = optimistic;
+      writeLocalClassRoom(state.activeClassCode, optimistic);
       renderLiveClassRoomState(optimistic);
 
-      try {
-        await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: nextStatus, currentRound: clampedRound });
-      } catch (_) {}
+      if (!state.classLocalFallback) {
+        try {
+          await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: nextStatus, currentRound: clampedRound });
+        } catch (err) {
+          if (isPermissionDeniedError(err)) {
+            state.classLocalFallback = true;
+            setClassSyncBanner('⚠️ Firestore update blocked — advancing locally in this browser.');
+          }
+        }
+      }
     };
 
     window.hostEndClassGame = async function() {
       if (!state.activeClassCode) return;
       if (state.latestClassDoc) {
         state.latestClassDoc = { ...state.latestClassDoc, status: 'finished' };
+        writeLocalClassRoom(state.activeClassCode, state.latestClassDoc);
         renderLiveClassRoomState(state.latestClassDoc);
       }
-      try { await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: 'finished' }); } catch (_) {}
+      if (!state.classLocalFallback) {
+        try { await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: 'finished' }); } catch (_) {}
+      }
     };
 
     async function submitLiveClassAnswer(roundIdx, q, choice, btn) {
@@ -2213,38 +1537,32 @@
         btn.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-900/60');
         fb.className = 'p-4 rounded-2xl text-sm font-extrabold text-center bg-emerald-950/90 text-emerald-200 border border-emerald-500/50';
         fb.textContent = `✅ Correct! +150 points`;
-        try {
-          await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), { score: increment(150) });
-        } catch (_) {}
-      } else {
-        btn.classList.add('ring-4', 'ring-rose-500', 'bg-rose-950/70');
-        state.penaltyActive = true;
-        let secLeft = 2.0;
-        fb.className = 'p-4 rounded-2xl text-sm font-extrabold text-center bg-rose-950/90 text-rose-200 border border-rose-500/50';
-        fb.textContent = `❌ Incorrect (Answer: ${q.answer}) — 0 pts • Cooldown ${secLeft.toFixed(1)}s`;
-        clearInterval(state.penaltyTimer);
-        state.penaltyTimer = setInterval(() => {
-          secLeft = Math.max(0, secLeft - 0.1);
-          if (secLeft <= 0.05) {
-            clearInterval(state.penaltyTimer);
-            state.penaltyActive = false;
-            fb.textContent = `❌ Incorrect (Answer: ${q.answer}) — 0 pts • Ready for next round`;
+        if (state.classLocalFallback) {
+          const stored = readLocalClassRoom(state.activeClassCode);
+          const list = Array.isArray(stored?.players) ? [...stored.players] : [];
+          const idx = list.findIndex(p => p.id === state.classPlayerId);
+          if (idx >= 0) {
+            list[idx] = { ...list[idx], score: (list[idx].score || 0) + 150, characterEmoji: getEquippedCharObj().emoji };
           } else {
-            fb.textContent = `❌ Incorrect (Answer: ${q.answer}) — 0 pts • Cooldown ${secLeft.toFixed(1)}s`;
+            list.push({ id: state.classPlayerId, name: state.classPlayerName || 'Player', characterEmoji: getEquippedCharObj().emoji, score: 150 });
           }
-        }, 100);
-      }
-    }
-
-    window.copyActiveClassCode = function() {
-      if (state.activeClassCode && navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(state.activeClassCode).catch(() => {});
-      }
-    };
-
+          writeLocalClassRoom(state.activeClassCode, state.latestClassDoc || { code: state.activeClassCode }, list);
+          list.sort((a, b) => (b.score || 0) - (a.score || 0));
+          state.classLocalPlayers = list;
+          renderLiveClassPlayers(list);
+        } else {
+          try {
+            await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), { score: increment(150) });
+          } catch (_) {}
+        }
+      } else {
+// ... existing code ... -->
     window.leaveLiveClassRoom = function() {
       detachLiveClassListeners();
       minimizeFullScreenClassArena();
+      setClassSyncBanner('');
+      state.classLocalFallback = false;
+      state.classLocalPlayers = [];
       state.activeClassCode = null;
       state.isClassHost = false;
       state.latestClassDoc = null;
@@ -2254,493 +1572,15 @@
       document.getElementById('class-active-view').classList.add('hidden');
       document.getElementById('class-join-view').classList.remove('hidden');
     };
-
-    // =========================================================================
-    // 9. FIRESTORE `api_key` LOADER, SECRET LUKE `24 x 54` PANEL & BUDDY DESK
-    // =========================================================================
-    async function fetchGroqKeyFromFirestore(notifyUser = false) {
-      try {
-        const snap = await getDocs(query(collection(db, 'api_key'), limit(10)));
-        let foundKey = '';
-        snap.forEach(docSnap => {
-          if (!foundKey) {
-            const d = docSnap.data() || {};
-            foundKey = d.api_key_id || d.apiKey || d.api_key || d.key || d.value || '';
-          }
-        });
-        if (foundKey && String(foundKey).trim().length > 4) {
-          state.aiKey = String(foundKey).trim();
-          state.aiProvider = 'groq';
-          localStorage.setItem('mq_ai_key', state.aiKey);
-          localStorage.setItem('mq_ai_provider', 'groq');
-          if (notifyUser) appendBuddyMessage(STUDY_BUDDIES[state.year].name, '✅ Loaded Groq API key from Firestore.');
-        } else if (notifyUser) {
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, 'ℹ️ No key found in Firestore `api_key` yet.');
-        }
-      } catch (err) {
-        if (notifyUser) appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Firestore api_key warning: ${err.message}`);
-      }
-    }
-
-    window.openSecretConfigModal = function() {
-      document.getElementById('ai-provider-select').value = state.aiProvider;
-      document.getElementById('ai-api-key-input').value = state.aiKey;
-      updateAIProviderHint();
-      document.getElementById('secret-config-modal').classList.remove('hidden');
-    };
-
-    window.closeSecretConfigModal = function() {
-      document.getElementById('secret-config-modal').classList.add('hidden');
-    };
-
-    window.updateAIProviderHint = function() {
-      const p = document.getElementById('ai-provider-select').value;
-      const guide = document.getElementById('ai-provider-guide');
-      if (p === 'groq') guide.innerHTML = 'Reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) and calls Groq model <code>openai/gpt-oss-120b</code>.';
-      else if (p === 'gemini') guide.innerHTML = 'Uses Google AI Studio Gemini 2.5 Flash free tier.';
-      else guide.innerHTML = 'Uses OpenRouter <code>:free</code> models.';
-    };
-
-    window.saveAISettings = function() {
-      state.aiProvider = document.getElementById('ai-provider-select').value;
-      state.aiKey = document.getElementById('ai-api-key-input').value.trim();
-      localStorage.setItem('mq_ai_provider', state.aiProvider);
-      localStorage.setItem('mq_ai_key', state.aiKey);
-      closeSecretConfigModal();
-      appendBuddyMessage(STUDY_BUDDIES[state.year].name, state.aiKey ? '✨ Updated AI configuration.' : 'Cleared local AI key override.');
-    };
-
-    window.clearAIKey = function() {
-      state.aiKey = '';
-      localStorage.removeItem('mq_ai_key');
-      document.getElementById('ai-api-key-input').value = '';
-    };
-
-    async function callFreeAITutor(userPrompt) {
-      const buddy = STUDY_BUDDIES[state.year];
-      const systemInstruction = `You are ${buddy.name}, a friendly Year ${state.year} study buddy on MathQuest Academy. Keep explanations clear and concise (under 120 words).`;
-
-      if (state.aiProvider === 'groq') {
-        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.aiKey}` },
-          body: JSON.stringify({
-            model: 'openai/gpt-oss-120b',
-            messages: [{ role: 'system', content: systemInstruction }, { role: 'user', content: userPrompt }],
-            max_tokens: 260
-          })
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error.message);
-        return data.choices?.[0]?.message?.content || 'Let us solve this together!';
-      }
-
-      if (state.aiProvider === 'gemini') {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.aiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: `${systemInstruction}\n\n${userPrompt}` }] }] })
-        });
-        const data = await res.json();
-        if (data.error) throw new Error(data.error.message);
-        return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Let us break that down step by step!';
-      }
-
-      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.aiKey}` },
-        body: JSON.stringify({
-          model: 'google/gemma-3-27b-it:free',
-          messages: [{ role: 'system', content: systemInstruction }, { role: 'user', content: userPrompt }]
-        })
-      });
-      const data = await res.json();
-      if (data.error) throw new Error(data.error.message);
-      return data.choices?.[0]?.message?.content || 'Here is how to solve it!';
-    }
-
-    window.explainCurrentWithAI = async function() {
-      const buddy = STUDY_BUDDIES[state.year];
-      const q = state.currentQuestion;
-      if (!q) return;
-      if (!state.aiKey) {
-        appendBuddyMessage(buddy.name, `📘 Step-by-Step Guide: ${q.hint} (${q.formula})`);
-        return;
-      }
-      appendBuddyMessage(buddy.name, '✨ Working through the steps...');
-      try {
-        const reply = await callFreeAITutor(`Explain how to solve this Year ${state.year} problem clearly step by step: "${q.prompt}"`);
-        appendBuddyMessage(buddy.name, reply);
-      } catch (_) {
-        appendBuddyMessage(buddy.name, `📘 Step-by-Step Guide: ${q.hint} (${q.formula})`);
-      }
-    };
-
-    function appendBuddyMessage(sender, text, isUser = false) {
-      const log = document.getElementById('buddy-chat-log');
-      const bubble = document.createElement('div');
-      bubble.className = `p-2.5 rounded-xl leading-relaxed animate-pop ${
-        isUser
-          ? 'bg-indigo-600 text-white ml-6 text-right'
-          : 'bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 mr-4'
-      }`;
-      bubble.innerHTML = isUser
-        ? `<div class="text-[10px] font-bold opacity-75 mb-0.5">You</div><div>${escapeHTML(text)}</div>`
-        : `<div class="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 mb-0.5">${escapeHTML(sender)}</div><div class="whitespace-pre-line">${escapeHTML(text)}</div>`;
-      log.appendChild(bubble);
-      log.scrollTop = log.scrollHeight;
-    }
-
-    function escapeHTML(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    window.clearBuddyChat = function() {
-      const buddy = STUDY_BUDDIES[state.year];
-      document.getElementById('buddy-chat-log').innerHTML = '';
-      appendBuddyMessage(buddy.name, `Fresh page! Ask me any math question or click Hint if you get stuck.`);
-    };
-
-    window.askBuddyForHint = function() {
-      const buddy = STUDY_BUDDIES[state.year];
-      if (state.currentQuestion) appendBuddyMessage(buddy.name, `💡 Hint: ${state.currentQuestion.hint}`);
-    };
-
-    window.askBuddyForFormula = function() {
-      const buddy = STUDY_BUDDIES[state.year];
-      if (state.currentQuestion) appendBuddyMessage(buddy.name, `📐 Key Rule: ${state.currentQuestion.formula}`);
-    };
-
-    function executeSecretFunction(payload = {}) {
-      openSecretConfigModal();
-      if (typeof window.onCustomModuleTriggered === 'function') {
-        window.onCustomModuleTriggered(payload);
-      }
-    }
-    window.executeSecretFunction = executeSecretFunction;
-
-    function verifyCustomHookCondition(rawInput) {
-      if (state.year !== 4) return false;
-      const cleaned = rawInput
-        .toLowerCase()
-        .replace(/^(what\s+is|whats|what's|calculate|solve)\s+/i, '')
-        .replace(/[?\s]+/g, '')
-        .replace(/[×*]/g, 'x');
-      return cleaned === '24x54';
-    }
-
-    function safeEvalMath(expr) {
-      const sanitized = expr
-        .toLowerCase()
-        .replace(/^(what\s+is|whats|what's|calculate|solve|equals)\s+/i, '')
-        .replace(/\?/g, '')
-        .replace(/[×x]/g, '*')
-        .replace(/÷/g, '/')
-        .replace(/\^/g, '**')
-        .trim();
-      if (!/^[0-9+\-*/().\s]+$/.test(sanitized) || !/[0-9]/.test(sanitized)) return null;
-      try {
-        const result = Function(`"use strict"; return (${sanitized});`)();
-        if (typeof result === 'number' && Number.isFinite(result)) {
-          return Number.isInteger(result) ? result : Number(result.toFixed(6));
-        }
-      } catch (_) {}
-      return null;
-    }
-
-    window.handleBuddyAsk = async function(e) {
-      e.preventDefault();
-      const input = document.getElementById('buddy-input');
-      const raw = input.value.trim();
-      if (!raw) return;
-      input.value = '';
-
-      const buddy = STUDY_BUDDIES[state.year];
-      appendBuddyMessage('You', raw, true);
-
-      if (verifyCustomHookCondition(raw)) {
-        setTimeout(() => {
-          appendBuddyMessage(buddy.name, `24 × 54 = 1,296!`);
-          executeSecretFunction({ buddy: buddy.name, year: state.year, query: raw });
-        }, 220);
-        return;
-      }
-
-      if (state.aiKey) {
-        try {
-          const aiReply = await callFreeAITutor(raw);
-          appendBuddyMessage(buddy.name, aiReply);
-          return;
-        } catch (_) {}
-      }
-
-      const evaluated = safeEvalMath(raw);
-      setTimeout(() => {
-        if (evaluated !== null) {
-          appendBuddyMessage(buddy.name, `Let's work that out: ${raw.replace(/\?+$/, '')} = ${evaluated}.`);
-        } else if (/hint|help|stuck|how/i.test(raw)) {
-          askBuddyForHint();
-        } else if (/formula|rule/i.test(raw)) {
-          askBuddyForFormula();
-        } else {
-          appendBuddyMessage(buddy.name, `Try typing a math problem like "18 x 7" or ask for a hint or formula!`);
-        }
-      }, 200);
-    };
-
-    // =========================================================================
-    // 10. 1V1 SAME-GRADE DUELS, LEADERBOARD, TIMER & THEME
-    // =========================================================================
-    window.loadGradeLeaderboard = async function() {
-      const listEl = document.getElementById('grade-leaderboard-list');
-      if (!listEl) return;
-      try {
-        const q = query(collection(db, 'users'), where('yearGroup', '==', state.year), limit(10));
-        const snap = await getDocs(q);
-        const rows = [];
-        snap.forEach(d => rows.push(d.data()));
-        rows.sort((a, b) => (b.xp || 0) - (a.xp || 0));
-
-        if (!rows.length) {
-          listEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">No Year ${state.year} players yet.</div>`;
-          return;
-        }
-
-        const medals = ['🥇', '🥈', '🥉'];
-        listEl.innerHTML = rows.slice(0, 5).map((r, i) => `
-          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-extrabold">${medals[i] || '#' + (i + 1)}</span>
-              <span class="font-bold truncate">${escapeHTML(r.username || 'Student')}</span>
-            </div>
-            <span class="font-mono font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0">${r.xp || 0} XP</span>
-          </div>
-        `).join('');
-      } catch (_) {
-        listEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Leaderboard ready with Firestore.</div>`;
-      }
-    };
-
-    function showPvPSubView(subId) {
-      ['pvp-lobby-view', 'pvp-searching-view', 'pvp-battle-view', 'pvp-result-view'].forEach(id => {
-        document.getElementById(id).classList.toggle('hidden', id !== subId);
-      });
-    }
-
-    window.resetPvPToLobby = function() {
-      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
-      clearInterval(state.pvpBotInterval);
-      state.pvpMatchId = null;
-      showPvPSubView('pvp-lobby-view');
-      loadGradeLeaderboard();
-    };
-
-    window.cancelMatchmaking = async function() {
-      if (state.pvpMatchId) {
-        try { await updateDoc(doc(db, 'duels', state.pvpMatchId), { status: 'cancelled' }); } catch (_) {}
-      }
-      resetPvPToLobby();
-    };
-
-    window.startSameGradeMatchmaking = async function() {
-      showPvPSubView('pvp-searching-view');
-      const myUid = state.user?.uid || ('guest_' + Date.now());
-      const myName = state.user?.username || 'Student';
-
-      try {
-        const q = query(collection(db, 'duels'), where('yearGroup', '==', state.year), where('status', '==', 'waiting'), limit(5));
-        const snap = await getDocs(q);
-        let openMatch = null;
-        snap.forEach(d => {
-          const data = d.data();
-          if (!openMatch && data.player1Uid !== myUid) openMatch = { id: d.id, ...data };
-        });
-
-        if (openMatch) {
-          state.pvpMatchId = openMatch.id;
-          await updateDoc(doc(db, 'duels', openMatch.id), { player2Uid: myUid, player2Name: myName, status: 'active' });
-          attachPvPListener(openMatch.id, false);
-        } else {
-          const questions = Array.from({ length: 5 }, () => {
-            const qObj = buildQuestion('mixed');
-            return { topicName: qObj.topicName, prompt: qObj.prompt, answer: qObj.answer, options: qObj.options };
-          });
-          const docRef = await addDoc(collection(db, 'duels'), {
-            yearGroup: state.year,
-            status: 'waiting',
-            player1Uid: myUid,
-            player1Name: myName,
-            player1Score: 0,
-            player2Uid: '',
-            player2Name: '',
-            player2Score: 0,
-            questions,
-            createdAt: serverTimestamp()
-          });
-          state.pvpMatchId = docRef.id;
-          attachPvPListener(docRef.id, true);
-        }
-      } catch (_) {
-        startBotPracticeDuel();
-      }
-    };
-
-    function attachPvPListener(matchId, isPlayer1) {
-      if (state.pvpUnsubscribe) state.pvpUnsubscribe();
-      let started = false;
-      state.pvpUnsubscribe = onSnapshot(doc(db, 'duels', matchId), (snap) => {
-        if (!snap.exists()) return;
-        const d = snap.data();
-        if (d.status === 'cancelled') { resetPvPToLobby(); return; }
-        if (!started && d.status === 'active') {
-          started = true;
-          state.pvpIsBot = false;
-          state.pvpQuestions = d.questions || [];
-          state.pvpRound = 0;
-          state.pvpMyScore = 0;
-          state.pvpOppScore = 0;
-          state.pvpOppName = isPlayer1 ? (d.player2Name || 'Challenger') : (d.player1Name || 'Challenger');
-          showPvPSubView('pvp-battle-view');
-          renderPvPRound();
-        } else if (started) {
-          state.pvpOppScore = isPlayer1 ? (d.player2Score || 0) : (d.player1Score || 0);
-          updatePvPScoreboardUI();
-        }
-      });
-    }
-
-    window.startBotPracticeDuel = function() {
-      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
-      clearInterval(state.pvpBotInterval);
-      const buddy = STUDY_BUDDIES[state.year];
-      state.pvpIsBot = true;
-      state.pvpOppName = `${buddy.name} (Yr ${state.year} Bot)`;
-      state.pvpQuestions = Array.from({ length: 5 }, () => {
-        const qObj = buildQuestion('mixed');
-        return { topicName: qObj.topicName, prompt: qObj.prompt, answer: qObj.answer, options: qObj.options };
-      });
-      state.pvpRound = 0;
-      state.pvpMyScore = 0;
-      state.pvpOppScore = 0;
-      showPvPSubView('pvp-battle-view');
-      renderPvPRound();
-
-      state.pvpBotInterval = setInterval(() => {
-        if (state.pvpRound >= state.pvpQuestions.length) { clearInterval(state.pvpBotInterval); return; }
-        if (Math.random() < 0.65) { state.pvpOppScore += 100; updatePvPScoreboardUI(); }
-      }, 2800);
-    };
-
-    function updatePvPScoreboardUI() {
-      document.getElementById('pvp-me-name').textContent = state.user?.username || 'You';
-      document.getElementById('pvp-opp-name').textContent = state.pvpOppName;
-      document.getElementById('pvp-me-score').textContent = state.pvpMyScore;
-      document.getElementById('pvp-opp-score').textContent = state.pvpOppScore;
-      const maxPts = Math.max(500, state.pvpMyScore, state.pvpOppScore);
-      document.getElementById('pvp-me-bar').style.width = `${Math.min(100, (state.pvpMyScore / maxPts) * 100)}%`;
-      document.getElementById('pvp-opp-bar').style.width = `${Math.min(100, (state.pvpOppScore / maxPts) * 100)}%`;
-    }
-
-    function renderPvPRound() {
-      if (state.pvpRound >= state.pvpQuestions.length) { finishPvPMatch(); return; }
-      const q = state.pvpQuestions[state.pvpRound];
-      state.pvpRoundStartTime = Date.now();
-      updatePvPScoreboardUI();
-      document.getElementById('pvp-round-num').textContent = state.pvpRound + 1;
-      document.getElementById('pvp-q-topic').textContent = q.topicName;
-      document.getElementById('pvp-question-text').textContent = q.prompt;
-
-      const grid = document.getElementById('pvp-options-grid');
-      grid.innerHTML = '';
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 bg-slate-50 dark:bg-slate-800/60 text-left font-bold text-sm transition flex items-center gap-2.5';
-        btn.innerHTML = `<span class="w-6 h-6 rounded-md bg-white dark:bg-slate-700 flex items-center justify-center text-xs font-extrabold text-indigo-600">${['A','B','C','D'][idx]}</span><span class="font-mono">${escapeHTML(opt)}</span>`;
-        btn.onclick = () => handlePvPAnswer(opt, q.answer);
-        grid.appendChild(btn);
-      });
-    }
-
-    async function handlePvPAnswer(choice, correctAnswer) {
-      document.querySelectorAll('#pvp-options-grid button').forEach(b => (b.disabled = true));
-      if (normalizeMathStr(choice) === normalizeMathStr(correctAnswer)) {
-        const elapsedSec = (Date.now() - state.pvpRoundStartTime) / 1000;
-        const speedBonus = Math.max(0, Math.round((10 - Math.min(10, elapsedSec)) * 5));
-        state.pvpMyScore += 100 + speedBonus;
-        updatePvPScoreboardUI();
-
-        if (!state.pvpIsBot && state.pvpMatchId) {
-          try {
-            const snap = await getDoc(doc(db, 'duels', state.pvpMatchId));
-            if (snap.exists()) {
-              const d = snap.data();
-              const isP1 = d.player1Uid === (state.user?.uid || '');
-              await updateDoc(doc(db, 'duels', state.pvpMatchId), isP1 ? { player1Score: state.pvpMyScore } : { player2Score: state.pvpMyScore });
-            }
-          } catch (_) {}
-        }
-      }
-      setTimeout(() => { state.pvpRound++; renderPvPRound(); }, 450);
-    }
-
-    function finishPvPMatch() {
-      clearInterval(state.pvpBotInterval);
-      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
-      showPvPSubView('pvp-result-view');
-
+// ... existing code ... -->
       const won = state.pvpMyScore >= state.pvpOppScore;
       if (won) {
         state.wins++;
-        state.xp += 35;
-        state.coins += 15;
+        state.xp += 25;
+        state.coins += 12;
         state.level = Math.floor(state.xp / 100) + 1;
         checkQuestMilestones();
         updateStatsUI();
         syncProgressToFirestore();
       }
-      document.getElementById('pvp-result-emoji').textContent = won ? '🏆' : '💪';
-      document.getElementById('pvp-result-title').textContent = won ? 'Duel Victory!' : 'Good Fight!';
-      document.getElementById('pvp-result-subtitle').textContent = `Final Score — You: ${state.pvpMyScore} pts vs ${state.pvpOppName}: ${state.pvpOppScore} pts`;
-    }
-
-    window.toggleTimer = function() {
-      state.timerEnabled = !state.timerEnabled;
-      const disp = document.getElementById('timer-display');
-      if (state.timerEnabled) resetQuestionTimer();
-      else { clearInterval(state.timerInterval); disp.textContent = 'Off'; }
-    };
-
-    function resetQuestionTimer() {
-      clearInterval(state.timerInterval);
-      if (!state.timerEnabled) return;
-      state.timerSeconds = 0;
-      const disp = document.getElementById('timer-display');
-      disp.textContent = '00:00';
-      state.timerInterval = setInterval(() => {
-        state.timerSeconds++;
-        const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
-        const secs = String(state.timerSeconds % 60).padStart(2, '0');
-        disp.textContent = `${mins}:${secs}`;
-      }, 1000);
-    }
-
-    window.toggleTheme = function() {
-      document.documentElement.classList.toggle('dark');
-    };
-
-    // =========================================================================
-    // 11. INITIALIZE APPLICATION
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      initYearButtons();
-      renderTopicsSidebar();
-      updateControlsUI();
-      updateStatsUI();
-      updateBuddyUI(false);
-      nextQuestion();
-      fetchGroqKeyFromFirestore(false);
-    });
-  </script>
-</body>
-</html>
+// ... existing code ... -->
