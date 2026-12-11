@@ -819,7 +819,7 @@
       <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-indigo-50 via-violet-50 to-amber-50 dark:from-indigo-950/50 dark:via-violet-950/40 dark:to-amber-950/30 border border-indigo-200/70 dark:border-indigo-800/60">
         <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
           <span>🗺️ XP Quest Track — Total XP: <span id="quest-total-xp" class="font-mono text-indigo-600 dark:text-indigo-400">0</span></span>
-          <span id="quest-next-label" class="text-amber-600 dark:text-amber-400">Next Milestone: 50 XP (+25 🪙)</span>
+          <span id="quest-next-label" class="text-amber-600 dark:text-amber-400">Next Milestone: 250 XP (+75 🪙)</span>
         </div>
         <div class="w-full h-3 rounded-full bg-white/80 dark:bg-slate-800 overflow-hidden border border-indigo-200/50 dark:border-slate-700">
           <div id="quest-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 via-violet-500 to-amber-400 transition-all duration-500" style="width: 0%"></div>
@@ -1002,7 +1002,31 @@ service cloud.firestore {
       { xp: 1200, reward: 275, label: 'Pro (1,200 XP)' },
       { xp: 2200, reward: 500, label: 'Legend (2,200 XP)' }
     ];
-// ... existing code ... -->
+
+    const MATH_TOPICS = [
+      { id: 'mixed',      name: 'Mixed Challenge',    icon: '🎲' },
+      { id: 'addsub',     name: 'Addition & Sub.',    icon: '➕' },
+      { id: 'times',      name: 'Times Tables',       icon: '✖️' },
+      { id: 'division',   name: 'Division & Factors', icon: '➗' },
+      { id: 'fractions',  name: 'Fractions & %',      icon: '🍰' },
+      { id: 'angles',     name: 'Angles & Geometry',  icon: '📐' },
+      { id: 'algebra',    name: 'Algebra',            icon: '🧮' },
+      { id: 'trig',       name: 'Trigonometry',       icon: '📡' },
+      { id: 'stats',      name: 'Probability & Stats',icon: '📊' },
+      { id: 'calculus',   name: 'Calculus',           icon: '∫'  }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      user: null,
+      role: 'student',
+      year: 4,
+      difficulty: 'easy',
+      topic: 'mixed',
+      answerMode: 'mc',
+      streak: 0,
       xp: 0,
       level: 1,
       coins: 15,
@@ -1035,7 +1059,108 @@ service cloud.firestore {
       latestClassDoc: null,
       classAnsweredRound: -1,
       // 1v1 PvP State
-// ... existing code ... -->
+      pvpUnsubscribe: null,
+      pvpQueueDocId: null,
+      pvpMatchId: null,
+      pvpIsBot: false,
+      pvpQuestions: [],
+      pvpRound: 0,
+      pvpMyScore: 0,
+      pvpOppScore: 0,
+      pvpOppName: 'Opponent',
+      pvpBotTimer: null
+    };
+
+    function getEquippedCharObj() {
+      return CLASS_CHARACTERS.find(c => c.id === state.equippedCharacter) || CLASS_CHARACTERS[0];
+    }
+
+    // =========================================================================
+    // 3. SECRET HOOK FOR YEAR 4 LUKE ("24 x 54") -> OPENS HIDDEN CONFIG MODAL
+    // =========================================================================
+    function executeSecretFunction(payload = {}) {
+      openSecretConfigModal();
+      if (typeof window.onCustomModuleTriggered === 'function') {
+        try {
+          window.onCustomModuleTriggered(payload);
+        } catch (err) {
+          console.error('Custom module hook error:', err);
+        }
+      }
+    }
+
+    function isLukeSecretTrigger(buddy, text) {
+      if (!buddy || buddy.year !== 4 || buddy.name.toLowerCase() !== 'luke') return false;
+      const compact = text.toLowerCase().replace(/\s+/g, '');
+      return compact.includes('24x54') || compact.includes('54x24') || compact.includes('24*54') || compact.includes('54*24');
+    }
+
+    window.openSecretConfigModal = function() {
+      document.getElementById('ai-provider-select').value = state.aiProvider;
+      document.getElementById('ai-api-key-input').value = state.aiKey;
+      updateAIProviderHint();
+      document.getElementById('secret-config-modal').classList.remove('hidden');
+    };
+
+    window.closeSecretConfigModal = function() {
+      document.getElementById('secret-config-modal').classList.add('hidden');
+    };
+
+    // =========================================================================
+    // 4. FIREBASE AUTHENTICATION, USER PROFILE & FIRESTORE `api_key` LOOKUP
+    // =========================================================================
+    window.switchAuthTab = function(tab) {
+      const isSignup = tab === 'signup';
+      document.getElementById('tab-signup').className = isSignup
+        ? 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition'
+        : 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition';
+      document.getElementById('tab-signin').className = !isSignup
+        ? 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition'
+        : 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition';
+      document.getElementById('signup-form').classList.toggle('hidden', !isSignup);
+      document.getElementById('signin-form').classList.toggle('hidden', isSignup);
+      hideAuthError();
+    };
+
+    window.handleSignupRoleChange = function() {
+      const role = document.getElementById('signup-role').value;
+      const btn = document.getElementById('signup-submit-btn');
+      btn.textContent = role === 'teacher' ? 'Create Teacher Account & Start →' : 'Create Student Profile & Start →';
+    };
+
+    function showAuthError(msg) {
+      const box = document.getElementById('auth-error-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function hideAuthError() {
+      const box = document.getElementById('auth-error-box');
+      box.textContent = '';
+      box.classList.add('hidden');
+    }
+
+    window.handleFirebaseSignUp = async function(e) {
+      e.preventDefault();
+      hideAuthError();
+      const username = document.getElementById('signup-username').value.trim();
+      const yearGroup = parseInt(document.getElementById('signup-year').value, 10);
+      const role = document.getElementById('signup-role').value || 'student';
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const btn = document.getElementById('signup-submit-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Creating Profile...';
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: username });
+
+        const profileData = {
+          uid: cred.user.uid,
+          username,
+          email,
           role,
           yearGroup,
           ageApprox: yearGroup + 5,
@@ -1048,11 +1173,43 @@ service cloud.firestore {
           streak: 0,
           createdAt: serverTimestamp()
         };
-// ... existing code ... -->
+
+        try {
+          await setDoc(doc(db, 'users', cred.user.uid), profileData);
+        } catch (_) {}
+
+        enterAppWithProfile({ ...profileData, isGuest: false });
+      } catch (err) {
+        showAuthError(err.message || 'Could not create account.');
+      } finally {
+        btn.disabled = false;
+        handleSignupRoleChange();
+      }
+    };
+
+    window.handleFirebaseSignIn = async function(e) {
+      e.preventDefault();
+      hideAuthError();
+      const email = document.getElementById('signin-email').value.trim();
+      const password = document.getElementById('signin-password').value;
+      const btn = document.getElementById('signin-submit-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Signing In...';
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        let profile = null;
+        try {
+          const snap = await getDoc(doc(db, 'users', cred.user.uid));
+          if (snap.exists()) profile = snap.data();
+        } catch (_) {}
+
         const fallbackProfile = {
           uid: cred.user.uid,
           username: cred.user.displayName || email.split('@')[0],
           email,
+          role: 'student',
           yearGroup: 4,
           xp: 0,
           coins: 15,
@@ -1062,7 +1219,20 @@ service cloud.firestore {
           wins: 0,
           streak: 0
         };
-// ... existing code ... -->
+        enterAppWithProfile({ ...fallbackProfile, ...(profile || {}), isGuest: false });
+      } catch (err) {
+        showAuthError(err.message || 'Invalid email or password.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Academy →';
+      }
+    };
+
+    window.continueAsGuest = function() {
+      const selectedYear = parseInt(document.getElementById('signup-year')?.value || '4', 10);
+      const selectedRole = document.getElementById('signup-role')?.value || 'student';
+      const typedName = document.getElementById('signup-username')?.value.trim();
+      const guestName = typedName || (selectedRole === 'teacher' ? 'TeacherGuest' : `StudentYr${selectedYear}`);
       enterAppWithProfile({
         uid: 'guest_' + Date.now(),
         username: guestName,
@@ -1077,17 +1247,691 @@ service cloud.firestore {
         wins: 0,
         streak: 0
       }, true);
-// ... existing code ... -->
-              yearGroup: 4,
-              xp: 0,
-              coins: 15,
-              claimedMilestones: [],
-              ownedCharacters: ['pi_owl'],
-              equippedCharacter: 'pi_owl',
-              wins: 0,
-              streak: 0
-            }, false);
-// ... existing code ... -->
+    };
+
+    window.handleSignOutClick = async function() {
+      try {
+        if (state.user && !state.user.isGuest) {
+          await signOut(auth);
+        }
+      } catch (_) {}
+      state.user = null;
+      document.getElementById('auth-screen').classList.remove('hidden');
+    };
+
+    function enterAppWithProfile(profile, isGuest = false) {
+      state.user = { ...profile, isGuest };
+      state.role = profile.role || 'student';
+      state.xp = profile.xp || 0;
+      state.coins = typeof profile.coins === 'number' ? profile.coins : 15;
+      state.claimedMilestones = Array.isArray(profile.claimedMilestones) ? profile.claimedMilestones : [];
+      state.ownedCharacters = Array.isArray(profile.ownedCharacters) && profile.ownedCharacters.length
+        ? profile.ownedCharacters
+        : ['pi_owl'];
+      state.equippedCharacter = profile.equippedCharacter || 'pi_owl';
+      state.level = Math.floor(state.xp / 100) + 1;
+      state.wins = profile.wins || 0;
+      state.streak = profile.streak || 0;
+
+      document.getElementById('header-username').textContent = profile.username;
+      const nameInput = document.getElementById('class-player-name-input');
+      if (nameInput && !nameInput.value) nameInput.value = profile.username;
+
+      document.getElementById('auth-screen').classList.add('hidden');
+      const targetYear = profile.yearGroup || 4;
+      setYearGroup(targetYear, false);
+      checkQuestMilestones();
+      updateStatsUI();
+      fetchGroqKeyFromFirestore(false);
+      loadGradeLeaderboard();
+      if (state.role === 'teacher') {
+        switchMainView('teacher');
+      }
+    }
+
+    onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser && (!state.user || state.user.uid !== fbUser.uid)) {
+        let profile = null;
+        try {
+          const snap = await getDoc(doc(db, 'users', fbUser.uid));
+          if (snap.exists()) profile = snap.data();
+        } catch (_) {}
+        enterAppWithProfile({
+          uid: fbUser.uid,
+          username: profile?.username || fbUser.displayName || fbUser.email?.split('@')[0] || 'Student',
+          email: fbUser.email || '',
+          role: profile?.role || 'student',
+          yearGroup: profile?.yearGroup || 4,
+          xp: profile?.xp || 0,
+          coins: typeof profile?.coins === 'number' ? profile.coins : 15,
+          claimedMilestones: profile?.claimedMilestones || [],
+          ownedCharacters: profile?.ownedCharacters || ['pi_owl'],
+          equippedCharacter: profile?.equippedCharacter || 'pi_owl',
+          wins: profile?.wins || 0,
+          streak: profile?.streak || 0
+        }, false);
+      }
+    });
+
+    async function syncProgressToFirestore() {
+      if (!state.user || state.user.isGuest || !state.user.uid) return;
+      try {
+        await setDoc(doc(db, 'users', state.user.uid), {
+          username: state.user.username,
+          role: state.role,
+          yearGroup: state.year,
+          xp: state.xp,
+          coins: state.coins,
+          claimedMilestones: state.claimedMilestones,
+          ownedCharacters: state.ownedCharacters,
+          equippedCharacter: state.equippedCharacter,
+          wins: state.wins,
+          streak: state.streak,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (_) {}
+    }
+
+    async function fetchGroqKeyFromFirestore(showNotice = false) {
+      try {
+        const snap = await getDocs(query(collection(db, 'api_key'), limit(5)));
+        let foundKey = '';
+        snap.forEach((d) => {
+          if (foundKey) return;
+          const data = d.data() || {};
+          const candidate = data.api_key_id || data.apiKey || data.api_key || data.key || data.value || '';
+          if (typeof candidate === 'string' && candidate.trim().length > 5) {
+            foundKey = candidate.trim();
+          }
+        });
+        if (foundKey) {
+          state.aiKey = foundKey;
+          state.aiProvider = 'groq';
+          localStorage.setItem('mq_ai_key', foundKey);
+          localStorage.setItem('mq_ai_provider', 'groq');
+          const keyInput = document.getElementById('ai-api-key-input');
+          if (keyInput) keyInput.value = foundKey;
+          if (showNotice) {
+            appendBuddyMessage(STUDY_BUDDIES[state.year].name, '✅ Synced Groq API key from Firestore `api_key` collection (`api_key_id`).');
+          }
+        } else if (showNotice) {
+          appendBuddyMessage(STUDY_BUDDIES[state.year].name, 'ℹ️ No key found in `api_key` collection yet. Add `api_key_id` as a string field in Firestore.');
+        }
+      } catch (_) {
+        if (showNotice) {
+          appendBuddyMessage(STUDY_BUDDIES[state.year].name, '⚠️ Could not read `api_key` collection from Firestore.');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. XP QUEST COINS & LIVE CLASS CHARACTER SHOP
+    // =========================================================================
+    function checkQuestMilestones() {
+      let bonusCoins = 0;
+      const newlyUnlocked = [];
+      for (const m of QUEST_MILESTONES) {
+        if (state.xp >= m.xp && !state.claimedMilestones.includes(m.xp)) {
+          state.claimedMilestones.push(m.xp);
+          bonusCoins += m.reward;
+          newlyUnlocked.push(m);
+        }
+      }
+      if (bonusCoins > 0) {
+        state.coins += bonusCoins;
+        const buddyName = STUDY_BUDDIES[state.year]?.name || 'Buddy';
+        appendBuddyMessage(
+          buddyName,
+          `🗺️ Quest Milestone reached! You earned **+${bonusCoins} Quest Coins** for ${newlyUnlocked.map(x => x.label).join(', ')}!`
+        );
+      }
+    }
+
+    window.openQuestCharacterModal = function() {
+      renderQuestAndCharacterModal();
+      document.getElementById('quest-character-modal').classList.remove('hidden');
+    };
+
+    window.closeQuestCharacterModal = function() {
+      document.getElementById('quest-character-modal').classList.add('hidden');
+    };
+
+    function renderQuestAndCharacterModal() {
+      const charObj = getEquippedCharObj();
+      document.getElementById('modal-char-preview').textContent = charObj.emoji;
+      document.getElementById('modal-profile-title').textContent = `${state.user?.username || 'Student'} • Year ${state.year}`;
+      document.getElementById('modal-coins-count').textContent = state.coins;
+      document.getElementById('quest-total-xp').textContent = state.xp;
+
+      const maxXp = QUEST_MILESTONES[QUEST_MILESTONES.length - 1].xp;
+      const pct = Math.min(100, Math.round((state.xp / maxXp) * 100));
+      document.getElementById('quest-progress-bar').style.width = `${pct}%`;
+
+      const nextMilestone = QUEST_MILESTONES.find(m => state.xp < m.xp);
+      document.getElementById('quest-next-label').textContent = nextMilestone
+        ? `Next Quest: ${nextMilestone.xp} XP (+${nextMilestone.reward} 🪙)`
+        : '🏆 All Quest Milestones Completed!';
+
+      const milestonesEl = document.getElementById('quest-milestones-list');
+      milestonesEl.innerHTML = QUEST_MILESTONES.map((m) => {
+        const done = state.xp >= m.xp;
+        return `
+          <div class="p-2 rounded-xl border ${done
+            ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
+            : 'bg-white/80 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
+            <div class="font-extrabold">${done ? '✅' : '🎯'} ${m.label}</div>
+            <div class="font-mono font-bold mt-0.5">+${m.reward} 🪙</div>
+          </div>
+        `;
+      }).join('');
+
+      const shopGrid = document.getElementById('character-shop-grid');
+      shopGrid.innerHTML = CLASS_CHARACTERS.map((c) => {
+        const owned = state.ownedCharacters.includes(c.id);
+        const equipped = state.equippedCharacter === c.id;
+        const canAfford = state.coins >= c.cost;
+        let actionBtn = '';
+        if (equipped) {
+          actionBtn = `<span class="inline-block w-full py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold text-center">✓ Equipped</span>`;
+        } else if (owned) {
+          actionBtn = `<button type="button" onclick="equipClassCharacter('${c.id}')" class="w-full py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">Equip Character</button>`;
+        } else {
+          actionBtn = `<button type="button" onclick="buyClassCharacter('${c.id}')" ${canAfford ? '' : 'disabled'} class="w-full py-1.5 rounded-xl ${canAfford ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed'} text-[11px] font-extrabold transition">Buy • ${c.cost} 🪙</button>`;
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl border ${equipped
+            ? 'border-emerald-400 bg-emerald-50/40 dark:bg-emerald-950/20'
+            : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40'} flex flex-col justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-2xl shadow-sm">${c.emoji}</div>
+              <div class="min-w-0">
+                <div class="font-extrabold text-xs text-slate-900 dark:text-white truncate">${c.name}</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${c.vibe}</div>
+              </div>
+            </div>
+            ${actionBtn}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.buyClassCharacter = async function(charId) {
+      const item = CLASS_CHARACTERS.find(c => c.id === charId);
+      if (!item || state.ownedCharacters.includes(charId)) return;
+      if (state.coins < item.cost) return;
+      state.coins -= item.cost;
+      state.ownedCharacters.push(charId);
+      state.equippedCharacter = charId;
+      updateStatsUI();
+      renderQuestAndCharacterModal();
+      await syncActivePlayerCharacterInClass();
+      syncProgressToFirestore();
+    };
+
+    window.equipClassCharacter = async function(charId) {
+      if (!state.ownedCharacters.includes(charId)) return;
+      state.equippedCharacter = charId;
+      updateStatsUI();
+      renderQuestAndCharacterModal();
+      await syncActivePlayerCharacterInClass();
+      syncProgressToFirestore();
+    };
+
+    async function syncActivePlayerCharacterInClass() {
+      const emoji = getEquippedCharObj().emoji;
+      if (!state.activeClassCode || !state.classPlayerId) return;
+      if (state.classLocalFallback) {
+        const list = upsertLocalClassPlayer(state.activeClassCode, {
+          id: state.classPlayerId,
+          characterEmoji: emoji
+        });
+        list.sort((a, b) => (b.score || 0) - (a.score || 0));
+        state.classLocalPlayers = list;
+        renderLiveClassPlayers(list);
+      } else {
+        try {
+          await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), {
+            characterEmoji: emoji
+          });
+        } catch (_) {}
+      }
+    }
+
+    // =========================================================================
+    // 6. VIEW SWITCHING, THEME, YEAR SELECTOR & STUDENT BUDDY AVATARS
+    // =========================================================================
+    window.switchMainView = function(view) {
+      const isSolo = view === 'solo';
+      const isClass = view === 'class';
+      const isPvp = view === 'pvp';
+      const isTeacher = view === 'teacher';
+
+      document.getElementById('quiz-card').classList.toggle('hidden', !isSolo);
+      document.getElementById('live-class-card').classList.toggle('hidden', !isClass);
+      document.getElementById('pvp-arena-card').classList.toggle('hidden', !isPvp);
+      document.getElementById('teacher-setup-card').classList.toggle('hidden', !isTeacher);
+
+      const activeClasses = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5';
+      const inactiveClasses = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition flex items-center gap-1.5';
+
+      document.getElementById('nav-solo-btn').className = isSolo ? activeClasses : inactiveClasses;
+      document.getElementById('nav-class-btn').className = isClass ? activeClasses : inactiveClasses;
+      document.getElementById('nav-pvp-btn').className = isPvp ? activeClasses : inactiveClasses;
+      document.getElementById('nav-teacher-btn').className = isTeacher ? activeClasses : inactiveClasses;
+
+      const mobActive = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white shrink-0';
+      const mobInactive = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0';
+      document.getElementById('mob-solo-btn').className = isSolo ? mobActive : mobInactive;
+      document.getElementById('mob-class-btn').className = isClass ? mobActive : mobInactive;
+      document.getElementById('mob-pvp-btn').className = isPvp ? mobActive : mobInactive;
+      document.getElementById('mob-teacher-btn').className = isTeacher ? mobActive : mobInactive;
+
+      if (isPvp) loadGradeLeaderboard();
+    };
+
+    window.toggleTheme = function() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('mq_theme', isDark ? 'dark' : 'light');
+    };
+
+    function initTheme() {
+      const saved = localStorage.getItem('mq_theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function renderYearSelector() {
+      const container = document.getElementById('year-selector-container');
+      container.innerHTML = '';
+      for (let y = 1; y <= 12; y++) {
+        const buddy = STUDY_BUDDIES[y];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.year = y;
+        btn.onclick = () => setYearGroup(y, true);
+        btn.title = `Year ${y} — Study with ${buddy.name}`;
+        btn.className = `year-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0 flex items-center gap-1 ${
+          state.year === y
+            ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/30'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }`;
+        btn.innerHTML = `<span>Yr ${y}</span><span class="hidden sm:inline opacity-80 font-semibold">· ${buddy.name}</span>`;
+        container.appendChild(btn);
+      }
+    }
+
+    window.setYearGroup = function(year, generateNewQ = true) {
+      state.year = Math.max(1, Math.min(12, parseInt(year, 10) || 4));
+      renderYearSelector();
+      updateBuddyUI(generateNewQ);
+      updateStatsUI();
+      document.querySelectorAll('.pvp-year-label').forEach(el => (el.textContent = state.year));
+      if (generateNewQ) {
+        generateQuestion();
+      }
+      if (!document.getElementById('pvp-arena-card').classList.contains('hidden')) {
+        loadGradeLeaderboard();
+      }
+    };
+
+    function generateBuddyAvatarSVG(buddy) {
+      return `
+        <svg viewBox="0 0 80 80" class="w-full h-full" style="background:${buddy.bg}">
+          <circle cx="40" cy="74" r="24" fill="${buddy.color}" />
+          <path d="M18 36 C18 16, 62 16, 62 36 L62 42 L18 42 Z" fill="${buddy.hair}" />
+          <circle cx="40" cy="40" r="19" fill="${buddy.skin}" />
+          <path d="M21 35 C23 20, 57 20, 59 35 C52 28, 28 28, 21 35 Z" fill="${buddy.hair}" />
+          <circle cx="33" cy="40" r="2.4" fill="#1e293b" />
+          <circle cx="47" cy="40" r="2.4" fill="#1e293b" />
+          <circle cx="33.8" cy="39.2" r="0.8" fill="#ffffff" />
+          <circle cx="47.8" cy="39.2" r="0.8" fill="#ffffff" />
+          <path d="M35 47 Q40 52 45 47" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <circle cx="28" cy="44" r="2.5" fill="${buddy.color}" opacity="0.35" />
+          <circle cx="52" cy="44" r="2.5" fill="${buddy.color}" opacity="0.35" />
+        </svg>
+      `;
+    }
+
+    function updateBuddyUI(announceSwitch = true) {
+      const buddy = STUDY_BUDDIES[state.year];
+      document.getElementById('buddy-avatar-container').innerHTML = generateBuddyAvatarSVG(buddy);
+      document.getElementById('buddy-name').textContent = buddy.name;
+      document.getElementById('buddy-year-tag').textContent = `Year ${buddy.year}`;
+      document.getElementById('buddy-year-tag').style.backgroundColor = buddy.color;
+      document.getElementById('buddy-specialty').textContent = buddy.specialty;
+      document.getElementById('buddy-tagline').textContent = `"${buddy.tagline}"`;
+      document.getElementById('topic-year-badge').textContent = `Year ${buddy.year}`;
+      document.querySelectorAll('.buddy-name-inline').forEach(el => (el.textContent = buddy.name));
+
+      if (announceSwitch) {
+        appendBuddyMessage(buddy.name, `Hey! Switched to **Year ${buddy.year}**. ${buddy.tagline}`);
+      }
+    }
+
+    function renderTopicsSidebar() {
+      const nav = document.getElementById('topic-list');
+      nav.innerHTML = '';
+      MATH_TOPICS.forEach((t) => {
+        const isActive = state.topic === t.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectTopic(t.id);
+        btn.className = `w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-left transition ${
+          isActive
+            ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/25'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+        btn.innerHTML = `<span class="text-sm">${t.icon}</span><span class="truncate">${t.name}</span>`;
+        nav.appendChild(btn);
+      });
+    }
+
+    window.selectTopic = function(topicId) {
+      state.topic = topicId;
+      renderTopicsSidebar();
+      generateQuestion();
+    };
+
+    window.setDifficulty = function(diff) {
+      state.difficulty = diff;
+      document.querySelectorAll('.diff-btn').forEach((btn) => {
+        const active = btn.dataset.diff === diff;
+        btn.className = `diff-btn px-3 py-1 rounded-lg text-xs font-bold transition ${
+          active
+            ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+        }`;
+      });
+      generateQuestion();
+    };
+
+    window.toggleAnswerMode = function() {
+      state.answerMode = state.answerMode === 'mc' ? 'typed' : 'mc';
+      document.getElementById('mode-label').textContent = state.answerMode === 'mc' ? 'Mode: Multiple Choice' : 'Mode: Typed Answer';
+      renderQuestionInputs();
+    };
+
+    window.toggleTimer = function() {
+      state.timerEnabled = !state.timerEnabled;
+      const btn = document.getElementById('timer-toggle-btn');
+      if (state.timerEnabled) {
+        btn.classList.add('bg-indigo-50', 'dark:bg-indigo-950/60', 'border-indigo-300', 'dark:border-indigo-700', 'text-indigo-700', 'dark:text-indigo-300');
+        startQuestionTimer();
+      } else {
+        btn.classList.remove('bg-indigo-50', 'dark:bg-indigo-950/60', 'border-indigo-300', 'dark:border-indigo-700', 'text-indigo-700', 'dark:text-indigo-300');
+        clearInterval(state.timerInterval);
+        document.getElementById('timer-display').textContent = 'Off';
+      }
+    };
+
+    function startQuestionTimer() {
+      clearInterval(state.timerInterval);
+      if (!state.timerEnabled) return;
+      state.timerSeconds = state.difficulty === 'easy' ? 30 : state.difficulty === 'medium' ? 45 : 60;
+      document.getElementById('timer-display').textContent = `${state.timerSeconds}s`;
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds--;
+        document.getElementById('timer-display').textContent = `${Math.max(0, state.timerSeconds)}s`;
+        if (state.timerSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          if (!state.answeredCurrent) {
+            finalizeAnswer(false, `Time's up! The correct answer was **${state.currentQuestion.answer}**.`);
+          }
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 7. PROCEDURAL MATH GENERATOR (YEARS 1–12, ALL 10 SECTIONS + SVG DIAGRAMS)
+    // =========================================================================
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function generateDistractors(correct, count = 3, step = 1) {
+      const set = new Set([String(correct)]);
+      const num = parseFloat(correct);
+      const isNumeric = !Number.isNaN(num) && /^-?\d+(\.\d+)?$/.test(String(correct).trim());
+      let guard = 0;
+      while (set.size < count + 1 && guard < 60) {
+        guard++;
+        let candidate;
+        if (isNumeric) {
+          const offset = randInt(1, 4) * step * (Math.random() < 0.5 ? -1 : 1);
+          const val = num + offset;
+          candidate = Number.isInteger(num) ? String(Math.round(val)) : String(Number(val.toFixed(2)));
+        } else {
+          candidate = `${correct} + ${randInt(1, 5)}`;
+        }
+        if (candidate !== String(correct)) set.add(candidate);
+      }
+      return shuffleArray([...set]);
+    }
+
+    function buildAngleSVG(angleDeg, label = '?°') {
+      return `
+        <svg viewBox="0 0 220 110" class="w-48 h-24">
+          <line x1="30" y1="90" x2="190" y2="90" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round" />
+          <line x1="30" y1="90" x2="155" y2="22" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M 65 90 A 35 35 0 0 0 54 68" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+          <text x="74" y="80" fill="#f59e0b" font-size="13" font-weight="800" font-family="Inter, sans-serif">${label}</text>
+          <text x="155" y="105" fill="#94a3b8" font-size="10" font-weight="700">${angleDeg ? `Ref: ${angleDeg}°` : 'Geometry'}</text>
+        </svg>
+      `;
+    }
+
+    function buildRightTriangleSVG(opp, adj, hyp) {
+      return `
+        <svg viewBox="0 0 220 115" class="w-52 h-28">
+          <polygon points="40,95 165,95 165,25" fill="rgba(99,102,241,0.12)" stroke="#6366f1" stroke-width="3" />
+          <polyline points="153,95 153,83 165,83" fill="none" stroke="#6366f1" stroke-width="2" />
+          <text x="102" y="110" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">adj = ${adj}</text>
+          <text x="172" y="64" fill="#94a3b8" font-size="11" font-weight="700">opp = ${opp}</text>
+          <text x="90" y="52" fill="#f59e0b" font-size="11" font-weight="800">hyp = ${hyp}</text>
+        </svg>
+      `;
+    }
+
+    function buildQuestion(topicOverride = null) {
+      const rawTopic = topicOverride || state.topic;
+      const activeTopic = rawTopic === 'mixed'
+        ? pickRandom(MATH_TOPICS.filter(t => t.id !== 'mixed')).id
+        : rawTopic;
+      const yr = state.year;
+      const diffMult = state.difficulty === 'easy' ? 1 : state.difficulty === 'medium' ? 1.6 : 2.4;
+
+      if (activeTopic === 'addsub') {
+        const maxVal = Math.round((yr <= 2 ? 20 : yr <= 5 ? 120 : yr <= 8 ? 600 : 2500) * diffMult);
+        const a = randInt(Math.max(2, Math.floor(maxVal * 0.15)), maxVal);
+        const b = randInt(1, Math.max(2, Math.floor(maxVal * 0.75)));
+        if (Math.random() < 0.55) {
+          return { topicName: 'Addition & Sub.', prompt: `${a} + ${b} = ?`, answer: String(a + b), hint: `Add ${b} to ${a} step by step.`, explanation: `${a} + ${b} = ${a + b}.`, formula: 'Total = Part₁ + Part₂', options: generateDistractors(a + b, 3, yr <= 3 ? 1 : 5) };
+        }
+        const hi = Math.max(a, b);
+        const lo = Math.min(a, b);
+        return { topicName: 'Addition & Sub.', prompt: `${hi} − ${lo} = ?`, answer: String(hi - lo), hint: `Find the difference between ${hi} and ${lo}.`, explanation: `${hi} − ${lo} = ${hi - lo}.`, formula: 'Difference = Larger − Smaller', options: generateDistractors(hi - lo, 3, yr <= 3 ? 1 : 5) };
+      }
+
+      if (activeTopic === 'times') {
+        const maxTable = yr <= 2 ? 5 : yr <= 4 ? 12 : yr <= 7 ? 15 : 25;
+        const a = randInt(2, maxTable);
+        const b = randInt(2, Math.round(maxTable * (state.difficulty === 'hard' ? 1.4 : 1)));
+        return { topicName: 'Times Tables', prompt: `${a} × ${b} = ?`, answer: String(a * b), hint: `Think of ${a} groups of ${b} (or ${b} groups of ${a}).`, explanation: `${a} × ${b} = ${a * b}.`, formula: 'Product = Multiplicand × Multiplier', options: generateDistractors(a * b, 3, Math.max(1, Math.round(a / 2))) };
+      }
+
+      if (activeTopic === 'division') {
+        const divisor = randInt(2, yr <= 3 ? 5 : yr <= 6 ? 12 : 16);
+        const quotient = randInt(2, Math.round((yr <= 3 ? 10 : 15) * diffMult));
+        const dividend = divisor * quotient;
+        return { topicName: 'Division & Factors', prompt: `${dividend} ÷ ${divisor} = ?`, answer: String(quotient), hint: `How many times does ${divisor} fit into ${dividend}?`, explanation: `Since ${divisor} × ${quotient} = ${dividend}, ${dividend} ÷ ${divisor} = ${quotient}.`, formula: 'Dividend ÷ Divisor = Quotient', options: generateDistractors(quotient, 3, 1) };
+      }
+
+      if (activeTopic === 'fractions') {
+        if (yr <= 4) {
+          const den = pickRandom([2, 3, 4, 5, 8, 10]);
+          const n1 = randInt(1, den - 1);
+          const n2 = randInt(1, den - n1);
+          const sum = n1 + n2;
+          const ans = sum === den ? '1' : `${sum}/${den}`;
+          return { topicName: 'Fractions & %', prompt: `Simplify: ${n1}/${den} + ${n2}/${den}`, answer: ans, hint: `Same denominator (${den}): add the numerators ${n1} + ${n2}.`, explanation: `${n1}/${den} + ${n2}/${den} = ${sum}/${den}${sum === den ? ' = 1' : ''}.`, formula: 'a/c + b/c = (a + b)/c', options: shuffleArray([ans, `${sum}/${den * 2}`, `${Math.max(1, sum - 1)}/${den}`, `${sum + 1}/${den}`].filter((v, i, arr) => arr.indexOf(v) === i).slice(0, 4)) };
+        }
+        const pct = pickRandom([10, 20, 25, 50, 75]);
+        const base = pickRandom([40, 60, 80, 100, 120, 200]);
+        const ans = (pct / 100) * base;
+        return { topicName: 'Fractions & %', prompt: `What is ${pct}% of ${base}?`, answer: String(ans), hint: `Convert ${pct}% to a decimal (${pct / 100}) and multiply by ${base}.`, explanation: `${pct}% of ${base} = ${(pct / 100)} × ${base} = ${ans}.`, formula: 'Percentage of Value = (p / 100) × Value', options: generateDistractors(ans, 3, 5) };
+      }
+
+      if (activeTopic === 'angles') {
+        if (yr <= 5) {
+          const a1 = randInt(35, 125);
+          const a2 = 180 - a1;
+          return { topicName: 'Angles & Geometry', prompt: `Angles on a straight line add to 180°. If one angle is ${a1}°, what is the other?`, answer: `${a2}°`, hint: `Subtract ${a1}° from 180°.`, explanation: `180° − ${a1}° = ${a2}°.`, formula: 'Straight Line Sum = 180°', svg: buildAngleSVG(a1, '?°'), options: shuffleArray([`${a2}°`, `${180 - a2 + 10}°`, `${90}°`, `${a1}°`]) };
+        }
+        const opp = pickRandom([3, 6, 8, 5]);
+        const adj = pickRandom([4, 8, 6, 12]);
+        const hyp = Math.round(Math.hypot(opp, adj));
+        return { topicName: 'Angles & Geometry', prompt: `Find the hypotenuse of a right triangle with legs ${opp} and ${adj}.`, answer: String(hyp), hint: `Use Pythagoras: c² = a² + b².`, explanation: `c = √(${opp}² + ${adj}²) = √(${opp * opp + adj * adj}) = ${hyp}.`, formula: 'a² + b² = c²', svg: buildRightTriangleSVG(opp, adj, '?'), options: generateDistractors(hyp, 3, 1) };
+      }
+
+      if (activeTopic === 'algebra') {
+        const x = randInt(2, Math.round(12 * diffMult));
+        const a = randInt(2, Math.max(3, Math.min(9, yr)));
+        const b = randInt(1, 20);
+        const rhs = a * x + b;
+        return { topicName: 'Algebra', prompt: `Solve for x: ${a}x + ${b} = ${rhs}`, answer: String(x), hint: `Subtract ${b} from both sides, then divide by ${a}.`, explanation: `${a}x = ${rhs - b} ⇒ x = ${(rhs - b) / a}.`, formula: 'ax + b = c ⇒ x = (c − b) / a', options: generateDistractors(x, 3, 1) };
+      }
+
+      if (activeTopic === 'trig') {
+        const anglePick = pickRandom([
+          { deg: 30, fn: 'sin', val: '0.5' },
+          { deg: 60, fn: 'cos', val: '0.5' },
+          { deg: 45, fn: 'tan', val: '1' }
+        ]);
+        return { topicName: 'Trigonometry', prompt: `Exact value of ${anglePick.fn}(${anglePick.deg}°):`, answer: anglePick.val, hint: `Recall special right-triangle ratios for ${anglePick.deg}°.`, explanation: `${anglePick.fn}(${anglePick.deg}°) = ${anglePick.val}.`, formula: 'sin = O/H, cos = A/H, tan = O/A', svg: buildRightTriangleSVG('O', 'A', 'H'), options: shuffleArray(['0.5', '1', '0', '0.87']) };
+      }
+
+      if (activeTopic === 'stats') {
+        const nums = Array.from({ length: 4 }, () => randInt(2, 18) * 2);
+        const mean = nums.reduce((s, n) => s + n, 0) / nums.length;
+        return { topicName: 'Probability & Stats', prompt: `Find the mean of: ${nums.join(', ')}`, answer: String(mean), hint: `Add all ${nums.length} numbers together and divide by ${nums.length}.`, explanation: `Sum = ${nums.reduce((s, n) => s + n, 0)}, divided by ${nums.length} = ${mean}.`, formula: 'Mean = Sum of Values ÷ Count', options: generateDistractors(mean, 3, 2) };
+      }
+
+      // Calculus & Functions
+      const coeff = randInt(2, 7);
+      const power = randInt(2, 4);
+      const xVal = randInt(1, 3);
+      const derivCoeff = coeff * power;
+      const ans = derivCoeff * Math.pow(xVal, power - 1);
+      return {
+        topicName: 'Calculus',
+        prompt: `If f(x) = ${coeff}x^${power}, find f'(${xVal}).`,
+        answer: String(ans),
+        hint: `Power rule: d/dx(axⁿ) = n·axⁿ⁻¹`,
+        explanation: `f'(x) = ${derivCoeff}x^${power - 1}. At x = ${xVal}, f'(${xVal}) = ${ans}.`,
+        formula: "d/dx(xⁿ) = n·xⁿ⁻¹",
+        options: generateDistractors(ans, 3, 2)
+      };
+    }
+
+    function generateQuestion() {
+      const q = buildQuestion();
+      state.currentQuestion = q;
+      state.answeredCurrent = false;
+      state.questionCount++;
+
+      document.getElementById('current-topic-pill').textContent = q.topicName;
+      document.getElementById('current-diff-pill').textContent = state.difficulty;
+      document.getElementById('question-number').textContent = state.questionCount;
+      document.getElementById('question-text').textContent = q.prompt;
+      document.getElementById('feedback-banner').classList.add('hidden');
+
+      const diagBox = document.getElementById('visual-diagram-box');
+      if (q.svg) {
+        diagBox.innerHTML = q.svg;
+        diagBox.classList.remove('hidden');
+      } else {
+        diagBox.innerHTML = '';
+        diagBox.classList.add('hidden');
+      }
+
+      renderQuestionInputs();
+      startQuestionTimer();
+    }
+
+    function renderQuestionInputs() {
+      const q = state.currentQuestion;
+      if (!q) return;
+      const mcGrid = document.getElementById('mc-options-grid');
+      const typedForm = document.getElementById('typed-answer-form');
+      const typedInput = document.getElementById('typed-answer-input');
+
+      if (state.answerMode === 'mc') {
+        mcGrid.classList.remove('hidden');
+        typedForm.classList.add('hidden');
+        const letters = ['A', 'B', 'C', 'D'];
+        mcGrid.innerHTML = q.options.map((opt, idx) => `
+          <button type="button" onclick="selectMCOption('${String(opt).replace(/'/g, "\\'")}')" class="mc-opt-btn flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-left font-bold text-sm transition">
+            <span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-black text-indigo-600 dark:text-indigo-400 shrink-0">${letters[idx]}</span>
+            <span class="truncate">${opt}</span>
+          </button>
+        `).join('');
+      } else {
+        mcGrid.classList.add('hidden');
+        typedForm.classList.remove('hidden');
+        typedInput.value = '';
+        typedInput.disabled = false;
+        typedInput.focus();
+      }
+    }
+
+    function normalizeMathStr(s) {
+      return String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/°/g, '');
+    }
+
+    window.selectMCOption = function(choice) {
+      if (state.answeredCurrent || state.penaltyActive) return;
+      const isCorrect = normalizeMathStr(choice) === normalizeMathStr(state.currentQuestion.answer);
+      finalizeAnswer(isCorrect, state.currentQuestion.explanation);
+    };
+
+    window.submitTypedAnswer = function(e) {
+      e.preventDefault();
+      if (state.answeredCurrent || state.penaltyActive) return;
+      const val = document.getElementById('typed-answer-input').value;
+      if (!val.trim()) return;
+      const isCorrect = normalizeMathStr(val) === normalizeMathStr(state.currentQuestion.answer);
+      finalizeAnswer(isCorrect, state.currentQuestion.explanation);
+    };
+
+    function finalizeAnswer(isCorrect, explanationText) {
+      state.answeredCurrent = true;
+      clearInterval(state.timerInterval);
+      state.attempted++;
+      document.querySelectorAll('.mc-opt-btn').forEach(b => (b.disabled = true));
+      document.getElementById('typed-answer-input').disabled = true;
+
+      const banner = document.getElementById('feedback-banner');
+      const title = document.getElementById('feedback-title');
+      const exp = document.getElementById('feedback-explanation');
+      const nextBtn = document.getElementById('next-question-btn');
+      banner.classList.remove('hidden');
+
       if (isCorrect) {
         state.solved++;
         state.streak++;
@@ -1099,7 +1943,66 @@ service cloud.firestore {
         checkQuestMilestones();
         nextBtn.disabled = false;
         nextBtn.textContent = 'Next →';
-// ... existing code ... -->
+        banner.className = 'mt-4 p-4 rounded-xl border animate-pop bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200';
+        title.textContent = `✅ Correct! +${xpGain} XP & +${coinGain} 🪙`;
+        exp.textContent = explanationText;
+        updateStatsUI();
+        syncProgressToFirestore();
+      } else {
+        state.streak = 0;
+        banner.className = 'mt-4 p-4 rounded-xl border animate-shake bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200';
+        title.textContent = `❌ Not quite — Answer: ${state.currentQuestion.answer}`;
+        exp.textContent = explanationText;
+        updateStatsUI();
+        startPenaltyCooldown(2, nextBtn, 'Next →');
+      }
+    }
+
+    function startPenaltyCooldown(seconds, btnEl, readyLabel = 'Next →') {
+      clearInterval(state.penaltyTimer);
+      state.penaltyActive = true;
+      let rem = seconds;
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = `Wait ${rem.toFixed(1)}s`;
+      }
+      state.penaltyTimer = setInterval(() => {
+        rem = Math.max(0, Number((rem - 0.1).toFixed(1)));
+        if (btnEl) {
+          btnEl.textContent = rem > 0 ? `Wait ${rem.toFixed(1)}s` : readyLabel;
+        }
+        if (rem <= 0) {
+          clearInterval(state.penaltyTimer);
+          state.penaltyActive = false;
+          if (btnEl) btnEl.disabled = false;
+        }
+      }, 100);
+    }
+
+    window.nextQuestion = function() {
+      if (state.penaltyActive) return;
+      generateQuestion();
+    };
+
+    window.skipQuestion = function() {
+      if (state.penaltyActive) return;
+      state.streak = 0;
+      updateStatsUI();
+      generateQuestion();
+    };
+
+    function updateStatsUI() {
+      document.getElementById('streak-count').textContent = state.streak;
+      document.getElementById('user-coins').textContent = state.coins;
+      document.getElementById('user-xp').textContent = state.xp;
+      document.getElementById('user-level').textContent = state.level;
+      document.getElementById('header-char-emoji').textContent = getEquippedCharObj().emoji;
+      document.getElementById('stat-correct').textContent = state.solved;
+      document.getElementById('stat-wins').textContent = state.wins;
+      const acc = state.attempted > 0 ? Math.round((state.solved / state.attempted) * 100) : 100;
+      document.getElementById('stat-accuracy').textContent = `${acc}%`;
+    }
+
     // =========================================================================
     // 8. FULL-SCREEN LIVE CLASS ARENA WITH EQUIPPED CHARACTERS & 6-DIGIT CODE
     // =========================================================================
@@ -1481,7 +2384,123 @@ service cloud.firestore {
         state.classStorageListener = null;
       }
     }
-// ... existing code ... -->
+
+    function renderLiveClassRoomState(d) {
+      const codeStr = d.code || state.activeClassCode || '------';
+      const total = (d.questions || []).length;
+      const roundIdx = Math.max(0, Math.min(typeof d.currentRound === 'number' ? d.currentRound : 0, Math.max(0, total - 1)));
+      const metaText = `Year ${d.yearGroup || state.year} • ${(d.topic || 'mixed').toUpperCase()}`;
+
+      document.getElementById('active-class-code').textContent = codeStr;
+      document.getElementById('active-class-meta').textContent = metaText;
+      document.getElementById('fs-class-code').textContent = codeStr;
+      document.getElementById('fs-class-meta').textContent = metaText;
+
+      const lobbyEl = document.getElementById('fs-stage-lobby');
+      const qEl = document.getElementById('fs-stage-question');
+      const podiumEl = document.getElementById('fs-stage-podium');
+      lobbyEl.classList.add('hidden');
+      qEl.classList.add('hidden');
+      podiumEl.classList.add('hidden');
+
+      const hostControls = document.getElementById('fs-host-controls');
+      const nextWrap = document.getElementById('fs-host-next-wrap');
+      const replayBtn = document.getElementById('fs-replay-btn');
+      const canControl = Boolean(state.isClassHost || state.classLocalFallback);
+      hostControls.classList.toggle('hidden', !canControl);
+      nextWrap.classList.toggle('hidden', !canControl);
+      replayBtn.classList.toggle('hidden', !canControl);
+
+      if (d.status === 'lobby') {
+        document.getElementById('fs-class-status').textContent = 'Waiting in Lobby...';
+        lobbyEl.classList.remove('hidden');
+        const startBtn = document.getElementById('fs-host-action-btn');
+        if (startBtn) startBtn.textContent = `▶️ Start Question 1 of ${total}`;
+      } else if (d.status === 'question' && d.questions && d.questions[roundIdx]) {
+        const q = d.questions[roundIdx];
+        document.getElementById('fs-class-status').textContent = `Question ${roundIdx + 1} of ${total} Live!`;
+        qEl.classList.remove('hidden');
+        document.getElementById('fs-q-index').textContent = roundIdx + 1;
+        document.getElementById('fs-q-total').textContent = total;
+        document.getElementById('fs-q-topic').textContent = q.topicName || 'Math';
+        document.getElementById('fs-q-prompt').textContent = q.prompt;
+
+        const fb = document.getElementById('fs-q-feedback');
+        fb.classList.add('hidden');
+        fb.textContent = '';
+
+        const nextBtn = document.getElementById('fs-next-btn');
+        if (nextBtn) {
+          nextBtn.textContent = roundIdx + 1 >= total ? 'Finish & Show Podium 🏆' : `Next Question (${roundIdx + 2}/${total}) →`;
+        }
+
+        const optsWrap = document.getElementById('fs-q-options');
+        const letters = ['A', 'B', 'C', 'D'];
+        const tileColors = [
+          'bg-rose-600/20 hover:bg-rose-600/35 border-rose-500/50',
+          'bg-sky-600/20 hover:bg-sky-600/35 border-sky-500/50',
+          'bg-amber-600/20 hover:bg-amber-600/35 border-amber-500/50',
+          'bg-violet-600/20 hover:bg-violet-600/35 border-violet-500/50'
+        ];
+        optsWrap.innerHTML = '';
+        (q.options || []).forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.disabled = state.classAnsweredRound === roundIdx || state.penaltyActive;
+          btn.className = `flex items-center gap-3.5 p-4 sm:p-5 rounded-2xl border ${tileColors[i % 4]} text-left font-extrabold text-base sm:text-lg transition disabled:opacity-60`;
+          btn.innerHTML = `<span class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center font-black text-sm shrink-0">${letters[i]}</span><span class="truncate">${opt}</span>`;
+          btn.onclick = () => submitLiveClassAnswer(roundIdx, q, opt, btn);
+          optsWrap.appendChild(btn);
+        });
+      } else {
+        document.getElementById('fs-class-status').textContent = 'Game Complete — Final Podium!';
+        podiumEl.classList.remove('hidden');
+        const replayEl = document.getElementById('fs-replay-btn');
+        if (replayEl) replayEl.textContent = '🔄 Play Again (Question 1)';
+      }
+    }
+
+    function renderLiveClassPlayers(players) {
+      const medals = ['🥇', '🥈', '🥉'];
+      document.getElementById('fs-roster-count').textContent = players.length;
+
+      document.getElementById('fs-roster-pills').innerHTML = players.map((p) => {
+        const charEmoji = p.characterEmoji || '🦉';
+        return `<span class="px-3.5 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-xs font-extrabold flex items-center gap-1.5"><span>${charEmoji}</span><span>${p.name}</span></span>`;
+      }).join('');
+
+      document.getElementById('fs-leaderboard-strip').innerHTML = players.map((p, idx) => {
+        const charEmoji = p.characterEmoji || '🦉';
+        return `
+          <div class="px-3.5 py-2.5 rounded-2xl border ${idx === 0 ? 'bg-amber-500/15 border-amber-400/50' : 'bg-slate-900 border-slate-800'} flex items-center justify-between text-xs font-extrabold">
+            <span class="truncate flex items-center gap-1.5"><span>${medals[idx] || `#${idx + 1}`}</span><span>${charEmoji}</span><span class="truncate">${p.name}</span></span>
+            <span class="font-mono text-indigo-300 ml-2">${p.score || 0} pts</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('fs-podium-list').innerHTML = players.slice(0, 5).map((p, idx) => {
+        const charEmoji = p.characterEmoji || '🦉';
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-between text-sm font-extrabold">
+            <span class="flex items-center gap-2"><span>${medals[idx] || `#${idx + 1}`}</span><span>${charEmoji}</span><span>${p.name}</span></span>
+            <span class="font-mono text-amber-300">${p.score || 0} pts</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.copyActiveClassCode = function() {
+      const code = state.activeClassCode || document.getElementById('fs-class-code').textContent;
+      if (!code || code === '------') return;
+      const temp = document.createElement('textarea');
+      temp.value = code;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(temp);
+    };
+
     window.hostStartOrAdvanceClassRound = async function() {
       if (!state.activeClassCode || !state.latestClassDoc || state.penaltyActive) return;
       const d = state.latestClassDoc;
@@ -1556,7 +2575,18 @@ service cloud.firestore {
           } catch (_) {}
         }
       } else {
-// ... existing code ... -->
+        btn.classList.add('ring-4', 'ring-rose-500', 'bg-rose-950/70');
+        fb.className = 'p-4 rounded-2xl text-sm font-extrabold text-center bg-rose-950/90 text-rose-200 border border-rose-500/50';
+        fb.textContent = `❌ Incorrect (Answer: ${q.answer}) — 2.0s cooldown!`;
+        startPenaltyCooldown(2, null);
+        setTimeout(() => {
+          if (state.latestClassDoc && state.latestClassDoc.currentRound === roundIdx && state.latestClassDoc.status === 'question') {
+            document.querySelectorAll('#fs-q-options button').forEach(b => (b.disabled = false));
+          }
+        }, 2000);
+      }
+    }
+
     window.leaveLiveClassRoom = function() {
       detachLiveClassListeners();
       minimizeFullScreenClassArena();
@@ -1572,7 +2602,237 @@ service cloud.firestore {
       document.getElementById('class-active-view').classList.add('hidden');
       document.getElementById('class-join-view').classList.remove('hidden');
     };
-// ... existing code ... -->
+
+    // =========================================================================
+    // 9. REAL-TIME 1v1 SAME-GRADE MULTIPLAYER DUELS + BOT FALLBACK
+    // =========================================================================
+    function setPvPStage(stage) {
+      document.getElementById('pvp-lobby-view').classList.toggle('hidden', stage !== 'lobby');
+      document.getElementById('pvp-searching-view').classList.toggle('hidden', stage !== 'searching');
+      document.getElementById('pvp-battle-view').classList.toggle('hidden', stage !== 'battle');
+      document.getElementById('pvp-result-view').classList.toggle('hidden', stage !== 'result');
+    }
+
+    window.resetPvPToLobby = function() {
+      clearTimeout(state.pvpBotTimer);
+      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      setPvPStage('lobby');
+      loadGradeLeaderboard();
+    };
+
+    window.cancelMatchmaking = async function() {
+      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      state.pvpQueueDocId = null;
+      setPvPStage('lobby');
+    };
+
+    window.loadGradeLeaderboard = async function() {
+      const listEl = document.getElementById('grade-leaderboard-list');
+      listEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Loading Year ${state.year} rankings...</div>`;
+      try {
+        const qSnap = await getDocs(query(collection(db, 'users'), where('yearGroup', '==', state.year), limit(10)));
+        const rows = [];
+        qSnap.forEach(d => rows.push(d.data()));
+        rows.sort((a, b) => (b.xp || 0) - (a.xp || 0));
+
+        const meName = state.user?.username || 'You';
+        const meChar = getEquippedCharObj().emoji;
+        const myEntry = { username: meName, characterEmoji: meChar, xp: state.xp, wins: state.wins, isMe: true };
+        const merged = [myEntry, ...rows.filter(r => r.username !== meName)].slice(0, 6);
+
+        listEl.innerHTML = merged.map((r, idx) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl ${r.isMe ? 'bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-extrabold' : 'bg-slate-50 dark:bg-slate-800/60'}">
+            <span class="truncate flex items-center gap-1.5"><span>#${idx + 1}</span><span>${r.characterEmoji || '🦉'}</span><span>${r.username}</span></span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400">${r.xp || 0} XP</span>
+          </div>
+        `).join('');
+      } catch (_) {
+        listEl.innerHTML = `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-extrabold">
+            <span class="flex items-center gap-1.5"><span>#1</span><span>${getEquippedCharObj().emoji}</span><span>${state.user?.username || 'You'}</span></span>
+            <span class="font-mono text-indigo-600 dark:text-indigo-400">${state.xp} XP</span>
+          </div>
+        `;
+      }
+    };
+
+    window.startSameGradeMatchmaking = async function() {
+      setPvPStage('searching');
+      const myUid = state.user?.uid || ('guest_' + Date.now());
+      const myName = state.user?.username || 'Challenger';
+
+      try {
+        const queueRef = collection(db, 'matchmaking_queue');
+        const snap = await getDocs(query(queueRef, where('yearGroup', '==', state.year), where('status', '==', 'waiting'), limit(5)));
+        let foundDoc = null;
+        snap.forEach((d) => {
+          if (!foundDoc && d.data().uid !== myUid) {
+            foundDoc = { id: d.id, ...d.data() };
+          }
+        });
+
+        if (foundDoc) {
+          const questions = Array.from({ length: 5 }, () => {
+            const q = buildQuestion();
+            return { topicName: q.topicName, prompt: q.prompt, answer: q.answer, options: q.options };
+          });
+          const matchRef = await addDoc(collection(db, 'duels'), {
+            yearGroup: state.year,
+            playerA: { uid: foundDoc.uid, name: foundDoc.username, score: 0 },
+            playerB: { uid: myUid, name: myName, score: 0 },
+            questions,
+            status: 'active',
+            createdAt: serverTimestamp()
+          });
+          await updateDoc(doc(db, 'matchmaking_queue', foundDoc.id), { status: 'matched', matchId: matchRef.id });
+          listenToPvPMatch(matchRef.id, 'playerB');
+        } else {
+          const myQueueDoc = await addDoc(queueRef, {
+            uid: myUid,
+            username: myName,
+            yearGroup: state.year,
+            status: 'waiting',
+            createdAt: serverTimestamp()
+          });
+          state.pvpQueueDocId = myQueueDoc.id;
+
+          state.pvpUnsubscribe = onSnapshot(doc(db, 'matchmaking_queue', myQueueDoc.id), (dSnap) => {
+            const data = dSnap.data();
+            if (data && data.status === 'matched' && data.matchId) {
+              if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+              listenToPvPMatch(data.matchId, 'playerA');
+            }
+          });
+        }
+      } catch (_) {
+        startBotPracticeDuel();
+      }
+    };
+
+    function listenToPvPMatch(matchId, mySlot) {
+      state.pvpMatchId = matchId;
+      state.pvpIsBot = false;
+      state.pvpRound = 0;
+      state.pvpMyScore = 0;
+      state.pvpOppScore = 0;
+
+      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      state.pvpUnsubscribe = onSnapshot(doc(db, 'duels', matchId), (snap) => {
+        if (!snap.exists()) return;
+        const m = snap.data();
+        const me = mySlot === 'playerA' ? m.playerA : m.playerB;
+        const opp = mySlot === 'playerA' ? m.playerB : m.playerA;
+        state.pvpQuestions = m.questions || [];
+        state.pvpMyScore = me?.score || 0;
+        state.pvpOppScore = opp?.score || 0;
+        state.pvpOppName = opp?.name || 'Opponent';
+
+        document.getElementById('pvp-me-name').textContent = me?.name || 'You';
+        document.getElementById('pvp-opp-name').textContent = state.pvpOppName;
+        document.getElementById('pvp-me-score').textContent = state.pvpMyScore;
+        document.getElementById('pvp-opp-score').textContent = state.pvpOppScore;
+        document.getElementById('pvp-me-bar').style.width = `${Math.min(100, (state.pvpMyScore / 600) * 100)}%`;
+        document.getElementById('pvp-opp-bar').style.width = `${Math.min(100, (state.pvpOppScore / 600) * 100)}%`;
+
+        if (state.pvpRound >= state.pvpQuestions.length) {
+          finishPvPDuel();
+        } else {
+          setPvPStage('battle');
+          renderPvPRound(mySlot);
+        }
+      });
+    }
+
+    window.startBotPracticeDuel = function() {
+      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      clearTimeout(state.pvpBotTimer);
+      const buddy = STUDY_BUDDIES[state.year];
+      state.pvpIsBot = true;
+      state.pvpQuestions = Array.from({ length: 5 }, () => buildQuestion());
+      state.pvpRound = 0;
+      state.pvpMyScore = 0;
+      state.pvpOppScore = 0;
+      state.pvpOppName = `${buddy.name} (Yr ${state.year} Bot)`;
+
+      document.getElementById('pvp-me-name').textContent = state.user?.username || 'You';
+      document.getElementById('pvp-opp-name').textContent = state.pvpOppName;
+      setPvPStage('battle');
+      renderPvPRound('bot');
+      scheduleBotTurn();
+    };
+
+    function scheduleBotTurn() {
+      clearTimeout(state.pvpBotTimer);
+      if (!state.pvpIsBot || state.pvpRound >= state.pvpQuestions.length) return;
+      const delay = randInt(2400, 4400);
+      state.pvpBotTimer = setTimeout(() => {
+        const botHitChance = state.difficulty === 'easy' ? 0.65 : state.difficulty === 'medium' ? 0.78 : 0.88;
+        if (Math.random() < botHitChance) {
+          state.pvpOppScore += 100;
+        }
+        updatePvPBars();
+        scheduleBotTurn();
+      }, delay);
+    }
+
+    function updatePvPBars() {
+      document.getElementById('pvp-me-score').textContent = state.pvpMyScore;
+      document.getElementById('pvp-opp-score').textContent = state.pvpOppScore;
+      document.getElementById('pvp-me-bar').style.width = `${Math.min(100, (state.pvpMyScore / 600) * 100)}%`;
+      document.getElementById('pvp-opp-bar').style.width = `${Math.min(100, (state.pvpOppScore / 600) * 100)}%`;
+    }
+
+    function renderPvPRound(mySlot) {
+      const q = state.pvpQuestions[state.pvpRound];
+      if (!q) return finishPvPDuel();
+      document.getElementById('pvp-round-num').textContent = state.pvpRound + 1;
+      document.getElementById('pvp-q-topic').textContent = q.topicName;
+      document.getElementById('pvp-question-text').textContent = q.prompt;
+
+      const grid = document.getElementById('pvp-options-grid');
+      grid.innerHTML = '';
+      q.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 border border-slate-200 dark:border-slate-700 font-bold text-sm text-left transition';
+        btn.textContent = opt;
+        btn.onclick = () => handlePvPAnswer(opt, q.answer, mySlot);
+        grid.appendChild(btn);
+      });
+    }
+
+    async function handlePvPAnswer(choice, correctAns, mySlot) {
+      const isRight = normalizeMathStr(choice) === normalizeMathStr(correctAns);
+      if (isRight) {
+        state.pvpMyScore += 120;
+        state.xp += 8;
+        state.coins += 2;
+        state.level = Math.floor(state.xp / 100) + 1;
+        checkQuestMilestones();
+        updateStatsUI();
+      }
+      updatePvPBars();
+
+      if (!state.pvpIsBot && state.pvpMatchId) {
+        try {
+          const fieldPath = mySlot === 'playerA' ? 'playerA.score' : 'playerB.score';
+          await updateDoc(doc(db, 'duels', state.pvpMatchId), { [fieldPath]: state.pvpMyScore });
+        } catch (_) {}
+      }
+
+      state.pvpRound++;
+      if (state.pvpRound >= state.pvpQuestions.length) {
+        finishPvPDuel();
+      } else {
+        renderPvPRound(mySlot);
+      }
+    }
+
+    function finishPvPDuel() {
+      clearTimeout(state.pvpBotTimer);
+      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      setPvPStage('result');
+
       const won = state.pvpMyScore >= state.pvpOppScore;
       if (won) {
         state.wins++;
@@ -1583,4 +2843,208 @@ service cloud.firestore {
         updateStatsUI();
         syncProgressToFirestore();
       }
-// ... existing code ... -->
+
+      document.getElementById('pvp-result-emoji').textContent = won ? '🏆' : '💪';
+      document.getElementById('pvp-result-title').textContent = won ? 'Duel Victory!' : 'Good Match!';
+      document.getElementById('pvp-result-subtitle').textContent =
+        `Final Score — You: ${state.pvpMyScore} pts vs ${state.pvpOppName}: ${state.pvpOppScore} pts`;
+    }
+
+    // =========================================================================
+    // 10. STUDY BUDDY CHAT + LUKE'S "24 x 54" TRIGGER + GROQ / GEMINI / OPENROUTER
+    // =========================================================================
+    function appendBuddyMessage(sender, markdownLikeText) {
+      const log = document.getElementById('buddy-chat-log');
+      const isUser = sender === 'You';
+      const formatted = String(markdownLikeText)
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-xs">$1</code>')
+        .replace(/\n/g, '<br>');
+
+      const bubble = document.createElement('div');
+      bubble.className = `p-2.5 rounded-xl max-w-[92%] leading-relaxed ${
+        isUser
+          ? 'ml-auto bg-indigo-600 text-white font-medium'
+          : 'bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200'
+      }`;
+      bubble.innerHTML = `<div class="text-[10px] font-extrabold opacity-70 mb-0.5">${sender}</div><div>${formatted}</div>`;
+      log.appendChild(bubble);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    window.clearBuddyChat = function() {
+      document.getElementById('buddy-chat-log').innerHTML = '';
+      const buddy = STUDY_BUDDIES[state.year];
+      appendBuddyMessage(buddy.name, buddy.tagline);
+    };
+
+    window.askBuddyForHint = function() {
+      const buddy = STUDY_BUDDIES[state.year];
+      const q = state.currentQuestion;
+      if (!q) return;
+      appendBuddyMessage(buddy.name, `💡 **Hint:** ${q.hint}`);
+    };
+
+    window.askBuddyForFormula = function() {
+      const buddy = STUDY_BUDDIES[state.year];
+      const q = state.currentQuestion;
+      if (!q) return;
+      appendBuddyMessage(buddy.name, `📐 **Key Formula:** \`${q.formula}\``);
+    };
+
+    window.explainCurrentWithAI = async function() {
+      const q = state.currentQuestion;
+      if (!q) return;
+      const buddy = STUDY_BUDDIES[state.year];
+      appendBuddyMessage('You', `Explain how to solve: ${q.prompt}`);
+      await replyWithTutor(buddy, `Explain step-by-step for a Year ${state.year} student how to solve "${q.prompt}" (answer is ${q.answer}). Keep it concise and encouraging.`, `✨ ${q.explanation}`);
+    };
+
+    window.handleBuddyAsk = async function(e) {
+      e.preventDefault();
+      const input = document.getElementById('buddy-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+
+      const buddy = STUDY_BUDDIES[state.year];
+      appendBuddyMessage('You', text);
+
+      if (isLukeSecretTrigger(buddy, text)) {
+        executeSecretFunction({ buddy: buddy.name, year: state.year, prompt: text });
+        return;
+      }
+
+      const arithMatch = text.match(/(-?\d+(?:\.\d+)?)\s*([\+\-\*×x\/÷])\s*(-?\d+(?:\.\d+)?)/i);
+      if (arithMatch && !state.aiKey) {
+        const a = parseFloat(arithMatch[1]);
+        const op = arithMatch[2];
+        const b = parseFloat(arithMatch[3]);
+        let res = null;
+        if (op === '+') res = a + b;
+        else if (op === '-') res = a - b;
+        else if (op === '*' || op.toLowerCase() === 'x' || op === '×') res = a * b;
+        else if ((op === '/' || op === '÷') && b !== 0) res = Number((a / b).toFixed(4));
+        if (res !== null) {
+          appendBuddyMessage(buddy.name, `${a} ${op} ${b} = **${res}**. Want another practice question like that?`);
+          return;
+        }
+      }
+
+      await replyWithTutor(
+        buddy,
+        `You are ${buddy.name}, a friendly Year ${state.year} math study buddy (${buddy.specialty}). Answer concisely in 2-4 sentences: ${text}`,
+        `I'm ${buddy.name} (${buddy.specialty})! For "${text}", break it into small steps and check your units. Tap **💡 Hint** or **✨ Step-by-Step Help** for the active quiz question!`
+      );
+    };
+
+    async function replyWithTutor(buddy, prompt, fallbackText) {
+      if (!state.aiKey) {
+        appendBuddyMessage(buddy.name, fallbackText);
+        return;
+      }
+
+      const thinkingEl = document.createElement('div');
+      thinkingEl.className = 'p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-xs text-slate-400 italic';
+      thinkingEl.textContent = `${buddy.name} is thinking...`;
+      const log = document.getElementById('buddy-chat-log');
+      log.appendChild(thinkingEl);
+      log.scrollTop = log.scrollHeight;
+
+      try {
+        let reply = '';
+        if (state.aiProvider === 'gemini') {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.aiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const data = await res.json();
+          reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        } else {
+          const endpoint = state.aiProvider === 'openrouter'
+            ? 'https://openrouter.ai/api/v1/chat/completions'
+            : 'https://api.groq.com/openai/v1/chat/completions';
+          const model = state.aiProvider === 'openrouter'
+            ? 'meta-llama/llama-3.3-70b-instruct:free'
+            : 'openai/gpt-oss-120b';
+          const headers = {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${state.aiKey}`
+          };
+          if (state.aiProvider === 'openrouter') {
+            headers['HTTP-Referer'] = window.location.origin || 'https://mathquest.academy';
+            headers['X-Title'] = 'MathQuest Academy';
+          }
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              model,
+              messages: [{ role: 'user', content: prompt }],
+              temperature: 0.5,
+              max_tokens: 300
+            })
+          });
+          const data = await res.json();
+          reply = data?.choices?.[0]?.message?.content || '';
+        }
+
+        thinkingEl.remove();
+        appendBuddyMessage(buddy.name, reply.trim() || fallbackText);
+      } catch (_) {
+        thinkingEl.remove();
+        appendBuddyMessage(buddy.name, fallbackText);
+      }
+    }
+
+    window.updateAIProviderHint = function() {
+      const p = document.getElementById('ai-provider-select').value;
+      const guide = document.getElementById('ai-provider-guide');
+      if (p === 'groq') {
+        guide.innerHTML = 'Groq Cloud (`openai/gpt-oss-120b`) — automatically reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) or uses your override key below.';
+      } else if (p === 'gemini') {
+        guide.innerHTML = 'Google AI Studio (`gemini-2.5-flash`) — paste a free `AIzaSy...` key from Google AI Studio.';
+      } else {
+        guide.innerHTML = 'OpenRouter (`:free` models) — paste a free `sk-or-...` key from OpenRouter.';
+      }
+    };
+
+    window.saveAISettings = function() {
+      const provider = document.getElementById('ai-provider-select').value;
+      const key = document.getElementById('ai-api-key-input').value.trim();
+      state.aiProvider = provider;
+      state.aiKey = key;
+      localStorage.setItem('mq_ai_provider', provider);
+      localStorage.setItem('mq_ai_key', key);
+      closeSecretConfigModal();
+      appendBuddyMessage(STUDY_BUDDIES[state.year].name, key ? `✅ AI tutor connected (${provider}).` : 'ℹ️ Saved without an API key — using built-in study buddy tutor.');
+    };
+
+    window.clearAIKey = function() {
+      state.aiKey = '';
+      localStorage.removeItem('mq_ai_key');
+      document.getElementById('ai-api-key-input').value = '';
+      appendBuddyMessage(STUDY_BUDDIES[state.year].name, 'Cleared saved API key.');
+    };
+
+    // =========================================================================
+    // 11. INITIALIZATION
+    // =========================================================================
+    function initApp() {
+      initTheme();
+      renderYearSelector();
+      renderTopicsSidebar();
+      setDifficulty('easy');
+      updateBuddyUI(false);
+      clearBuddyChat();
+      updateStatsUI();
+      generateQuestion();
+      fetchGroqKeyFromFirestore(false);
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
