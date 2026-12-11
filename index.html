@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathQuest Academy | Year 1–12 AI & Multiplayer Math Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'bounce-slow': 'bounce 3s infinite',
+            'pop': 'pop 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
+            'shake': 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+            'pulse-ring': 'pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            pop: {
+              '0%': { transform: 'scale(0.92)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            shake: {
+              '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+              '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+              '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+              '40%, 60%': { transform: 'translate3d(4px, 0, 0)' },
+            },
+            pulseRing: {
+              '0%, 100%': { transform: 'scale(1)', opacity: '0.85' },
+              '50%': { transform: 'scale(1.08)', opacity: '0.35' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar & smooth transitions */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
+    .math-fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      font-size: 0.9em;
+    }
+    .math-fraction > span:first-child {
+      border-bottom: 2px solid currentColor;
+      padding: 0 4px 1px;
+    }
+    .math-fraction > span:last-child {
+      padding: 1px 4px 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
+
+  <!-- ======================================================================= -->
+  <!-- AUTHENTICATION GATEWAY (FIREBASE SIGN IN / SIGN UP + GUEST FALLBACK)    -->
+  <!-- ======================================================================= -->
+  <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 overflow-y-auto flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-pop">
+      
+      <!-- Left Brand Showcase Panel -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-8 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-amber-300/15 blur-xl pointer-events-none"></div>
+
+        <div>
+          <!-- Cute Owl Mascot Emblem -->
+          <div class="w-20 h-20 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-2 shadow-xl mb-6 flex items-center justify-center">
+            <svg viewBox="0 0 120 120" class="w-full h-full">
+              <!-- Graduation Cap -->
+              <polygon points="60,8 106,26 60,42 14,26" fill="#1e1b4b" />
+              <rect x="42" y="32" width="36" height="10" rx="4" fill="#312e81" />
+              <line x1="96" y1="29" x2="102" y2="48" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+              <circle cx="102" cy="50" r="3.5" fill="#fbbf24" />
+              <!-- Owl Body & Ears -->
+              <path d="M28 45 L22 30 L40 38 Z" fill="#6366f1" />
+              <path d="M92 45 L98 30 L80 38 Z" fill="#6366f1" />
+              <ellipse cx="60" cy="72" rx="36" ry="38" fill="#818cf8" />
+              <ellipse cx="60" cy="78" rx="24" ry="26" fill="#e0e7ff" />
+              <!-- Belly Pi Symbol -->
+              <text x="60" y="92" text-anchor="middle" fill="#4338ca" font-size="22" font-weight="900" font-family="Georgia, serif">π</text>
+              <!-- Big Cute Eyes + Glasses -->
+              <circle cx="44" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
+              <circle cx="76" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
+              <line x1="58" y1="58" x2="62" y2="58" stroke="#1e1b4b" stroke-width="3.5" />
+              <circle cx="46" cy="58" r="6.5" fill="#0f172a" />
+              <circle cx="74" cy="58" r="6.5" fill="#0f172a" />
+              <circle cx="48" cy="55" r="2.2" fill="#ffffff" />
+              <circle cx="76" cy="55" r="2.2" fill="#ffffff" />
+              <!-- Beak & Feet -->
+              <polygon points="55,66 65,66 60,75" fill="#f59e0b" />
+              <ellipse cx="45" cy="109" rx="8" ry="4" fill="#f59e0b" />
+              <ellipse cx="75" cy="109" rx="8" ry="4" fill="#f59e0b" />
+            </svg>
+          </div>
+
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide uppercase mb-3">100% Free & Unlimited</span>
+          <h1 class="text-3xl font-extrabold tracking-tight leading-tight">MathQuest Academy</h1>
+          <p class="text-indigo-100 text-sm mt-3 leading-relaxed">
+            Master Year 1–12 math with dedicated student study buddies, real-time 1v1 same-grade duels, and optional free AI tutoring.
+          </p>
+        </div>
+
+        <div class="mt-8 space-y-2.5 text-xs text-indigo-100">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">⚔️</span>
+            <span>Real-time 1v1 duels matched by your exact grade</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">🦉</span>
+            <span>12 Year-Group Study Buddies + Free AI Tutor</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">♾️</span>
+            <span>Zero daily caps, zero paywalls, unlimited practice</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Panel -->
+      <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+        <!-- Mode Switcher Tabs -->
+        <div class="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 mb-6">
+          <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
+            Create Account
+          </button>
+          <button type="button" id="tab-signin" onclick="switchAuthTab('signin')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition">
+            Sign In
+          </button>
+        </div>
+
+        <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" onsubmit="handleFirebaseSignUp(event)" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Username</label>
+              <input id="signup-username" type="text" required minlength="2" maxlength="20" placeholder="e.g. MathWizard99" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Age & Year Group</label>
+              <select id="signup-year" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold">
+                <option value="1">Age 6–7 • Year 1 (Buddy: Maddy)</option>
+                <option value="2">Age 7–8 • Year 2 (Buddy: Lucas)</option>
+                <option value="3">Age 8–9 • Year 3 (Buddy: Sofia)</option>
+                <option value="4" selected>Age 9–10 • Year 4 (Buddy: Luke)</option>
+                <option value="5">Age 10–11 • Year 5 (Buddy: Chloe)</option>
+                <option value="6">Age 11–12 • Year 6 (Buddy: Ethan)</option>
+                <option value="7">Age 12–13 • Year 7 (Buddy: Maya)</option>
+                <option value="8">Age 13–14 • Year 8 (Buddy: Noah)</option>
+                <option value="9">Age 14–15 • Year 9 (Buddy: Ava)</option>
+                <option value="10">Age 15–16 • Year 10 (Buddy: Liam)</option>
+                <option value="11">Age 16–17 • Year 11 (Buddy: Zara)</option>
+                <option value="12">Age 17–18 • Year 12 (Buddy: Leo)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Email Address</label>
+            <input id="signup-email" type="email" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Password (min 6 characters)</label>
+            <input id="signup-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+          </div>
+
+          <button type="submit" id="signup-submit-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
+            Create Student Profile & Start →
+          </button>
+        </form>
+
+        <!-- Sign In Form -->
+        <form id="signin-form" onsubmit="handleFirebaseSignIn(event)" class="hidden space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Email Address</label>
+            <input id="signin-email" type="email" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Password</label>
+            <input id="signin-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+          </div>
+
+          <button type="submit" id="signin-submit-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
+            Sign In to Academy →
+          </button>
+        </form>
+
+        <!-- Instant Guest Fallback -->
+        <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="text-xs text-slate-400">Want to jump straight in?</span>
+          <button type="button" onclick="continueAsGuest()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Continue as Guest (Instant Access) →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Brand with Cute Pi Owl Mascot Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-600 p-1 flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <polygon points="60,8 106,26 60,42 14,26" fill="#1e1b4b" />
+            <rect x="42" y="32" width="36" height="9" rx="4" fill="#312e81" />
+            <line x1="96" y1="29" x2="102" y2="47" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="102" cy="49" r="3.5" fill="#fbbf24" />
+            <ellipse cx="60" cy="72" rx="36" ry="38" fill="#a5b4fc" />
+            <ellipse cx="60" cy="79" rx="23" ry="25" fill="#eef2ff" />
+            <text x="60" y="92" text-anchor="middle" fill="#4338ca" font-size="21" font-weight="900" font-family="Georgia, serif">π</text>
+            <circle cx="44" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
+            <circle cx="76" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
+            <line x1="58" y1="58" x2="62" y2="58" stroke="#1e1b4b" stroke-width="3.5" />
+            <circle cx="46" cy="58" r="6.5" fill="#0f172a" />
+            <circle cx="74" cy="58" r="6.5" fill="#0f172a" />
+            <circle cx="48" cy="55" r="2.2" fill="#ffffff" />
+            <circle cx="76" cy="55" r="2.2" fill="#ffffff" />
+            <polygon points="55,66 65,66 60,75" fill="#f59e0b" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-xl tracking-tight leading-none">MathQuest <span class="text-indigo-600 dark:text-indigo-400">Academy</span></h1>
+            <span class="hidden xl:inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">UNLIMITED</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium hidden sm:block">Year 1–12 Adaptive Curriculum, 1v1 Duels & AI Study</p>
+        </div>
+      </div>
+
+      <!-- Mode Navigation Switcher (Solo Practice vs 1v1 Grade Duel) -->
+      <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+        <button id="nav-solo-btn" onclick="switchMainView('solo')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
+          📚 Solo Study
+        </button>
+        <button id="nav-pvp-btn" onclick="switchMainView('pvp')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition flex items-center gap-1.5">
+          <span>⚔️ 1v1 Grade Duel</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        </button>
+      </div>
+
+      <!-- Progress / AI Settings / User Account Bar -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
+        <!-- Free AI Key Button -->
+        <button onclick="openAISettingsModal()" id="ai-status-btn" class="px-2.5 py-1.5 rounded-xl bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800/70 text-violet-700 dark:text-violet-300 text-xs font-bold hover:bg-violet-100 dark:hover:bg-violet-900/60 transition flex items-center gap-1.5" title="Configure Free AI API Key (Gemini / Groq / OpenRouter)">
+          <span>✨</span>
+          <span id="ai-btn-label" class="hidden sm:inline">Free AI Setup</span>
+        </button>
+
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold" title="Current Correct Streak">
+          <span>🔥</span>
+          <span id="streak-count">0</span>
+        </div>
+
+        <!-- XP & Level -->
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
+          <span>⭐ Lvl <span id="user-level">1</span></span>
+          <span class="text-indigo-400">|</span>
+          <span class="font-mono"><span id="user-xp">0</span> XP</span>
+        </div>
+
+        <!-- User Profile Pill & Sign Out -->
+        <button onclick="handleSignOutClick()" id="user-profile-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-1.5 transition" title="Account & Sign Out">
+          <span class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-extrabold" id="user-avatar-initial">G</span>
+          <span id="header-username" class="max-w-[80px] truncate hidden sm:inline">Guest</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" aria-label="Toggle Dark Mode">
+          <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile View Switcher Bar -->
+    <div class="flex md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-4 py-1.5 gap-2">
+      <button id="mob-solo-btn" onclick="switchMainView('solo')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-600 text-white">
+        📚 Solo Study
+      </button>
+      <button id="mob-pvp-btn" onclick="switchMainView('pvp')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+        ⚔️ 1v1 Grade Duel
+      </button>
+    </div>
+  </header>
+
+  <!-- Year Group & Difficulty Selector Strip -->
+  <section class="bg-white dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 py-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <!-- Year Group Pills (1 to 12) -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Year Group:</span>
+        <div id="year-selector-container" class="flex items-center gap-1.5">
+          <!-- Dynamically populated Year 1 - Year 12 buttons -->
+        </div>
+      </div>
+
+      <!-- Difficulty & Input Mode Controls -->
+      <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
+        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200/70 dark:border-slate-700/70">
+          <button onclick="setDifficulty('easy')" data-diff="easy" class="diff-btn px-3 py-1 rounded-lg text-xs font-bold transition">Easy</button>
+          <button onclick="setDifficulty('medium')" data-diff="medium" class="diff-btn px-3 py-1 rounded-lg text-xs font-bold transition">Medium</button>
+          <button onclick="setDifficulty('hard')" data-diff="hard" class="diff-btn px-3 py-1 rounded-lg text-xs font-bold transition">Hard</button>
+        </div>
+
+        <button id="mode-toggle-btn" onclick="toggleAnswerMode()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="Switch between Multiple Choice and Type Answer">
+          <span id="mode-label">Mode: Multiple Choice</span>
+        </button>
+
+        <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition flex items-center gap-1 text-xs font-semibold" title="Toggle Challenge Timer">
+          <span>⏱️</span>
+          <span id="timer-display" class="font-mono">Off</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Grid -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left Column: Math Topics Sidebar (3 cols on lg) -->
+    <aside class="lg:col-span-3 flex flex-col gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Math Sections</h2>
+          <span id="topic-year-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Year 1</span>
+        </div>
+        <nav id="topic-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
+          <!-- Populated dynamically -->
+        </nav>
+      </div>
+
+      <!-- Quick Accuracy & PvP Record Card -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Student Stats</h3>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/50">
+            <div id="stat-correct" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-[10px] font-semibold text-emerald-700/80 dark:text-emerald-300/80">Solved</div>
+          </div>
+          <div class="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/60 dark:border-indigo-800/50">
+            <div id="stat-wins" class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400">0</div>
+            <div class="text-[10px] font-semibold text-indigo-700/80 dark:text-indigo-300/80">1v1 Wins</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/50">
+            <div id="stat-accuracy" class="text-lg font-extrabold text-slate-700 dark:text-slate-200">100%</div>
+            <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Accuracy</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Column: Active Quiz Arena OR 1v1 Multiplayer Arena (5 cols on lg) -->
+    <section class="lg:col-span-5 flex flex-col gap-4">
+      
+      <!-- VIEW A: SOLO PRACTICE QUIZ CARD -->
+      <div id="quiz-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-1 flex flex-col justify-between relative overflow-hidden">
+        <!-- Top Metadata Bar -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span id="current-topic-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">
+                Addition & Subtraction
+              </span>
+              <span id="current-diff-pill" class="px-2.5 py-1 rounded-full text-xs font-bold capitalize bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+                Easy
+              </span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">Q#<span id="question-number">1</span></span>
+          </div>
+
+          <!-- Visual Diagram Area (Used for Angles, Geometry, Trig triangles, Fractions) -->
+          <div id="visual-diagram-box" class="hidden mb-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex items-center justify-center">
+            <!-- Dynamic SVG diagrams injected here -->
+          </div>
+
+          <!-- Question Prompt -->
+          <div class="my-4">
+            <p id="question-subtext" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Solve the problem below:</p>
+            <div id="question-text" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
+              Loading question...
+            </div>
+          </div>
+        </div>
+
+        <!-- Answer Area -->
+        <div class="mt-4">
+          <!-- Multiple Choice Grid -->
+          <div id="mc-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 4 options injected here -->
+          </div>
+
+          <!-- Direct Input Form -->
+          <form id="typed-answer-form" onsubmit="submitTypedAnswer(event)" class="hidden flex flex-col sm:flex-row gap-2.5">
+            <input id="typed-answer-input" type="text" autocomplete="off" placeholder="Enter your answer..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-base font-bold" />
+            <button type="submit" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition">
+              Check Answer
+            </button>
+          </form>
+
+          <!-- Feedback Banner -->
+          <div id="feedback-banner" class="hidden mt-4 p-4 rounded-xl border animate-pop">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h4 id="feedback-title" class="font-extrabold text-sm"></h4>
+                <p id="feedback-explanation" class="text-xs sm:text-sm mt-1 opacity-90 leading-relaxed"></p>
+              </div>
+              <button id="next-question-btn" onclick="nextQuestion()" class="shrink-0 px-4 py-2 rounded-xl font-bold text-xs bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition shadow-sm">
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Strip -->
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-3">
+            <button onclick="askBuddyForHint()" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
+              <span>💡</span> Hint
+            </button>
+            <button onclick="explainCurrentWithAI()" class="inline-flex items-center gap-1 font-bold text-violet-600 dark:text-violet-400 hover:underline">
+              <span>✨</span> Step-by-Step AI Explain
+            </button>
+          </div>
+          <button onclick="skipQuestion()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-semibold transition">
+            Skip ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW B: 1v1 SAME-GRADE MULTIPLAYER ARENA -->
+      <div id="pvp-arena-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-1 flex flex-col justify-between">
+        <!-- PvP Lobby State -->
+        <div id="pvp-lobby-view" class="space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 uppercase">Year <span class="pvp-year-label">4</span> Division</span>
+              <h2 class="text-xl font-extrabold mt-1">1v1 Same-Grade Math Duel</h2>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl">⚔️</div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Race another student in <strong>Year <span class="pvp-year-label">4</span></strong> across 5 synchronized math challenges! Faster answers earn bonus points. Unlimited matches!
+          </p>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-3">
+            <button onclick="startSameGradeMatchmaking()" id="find-match-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
+              🔍 Find Year <span class="pvp-year-label">4</span> Opponent
+            </button>
+            <button onclick="startBotPracticeDuel()" class="w-full py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold transition">
+              🤖 Instant Duel vs. Year <span class="pvp-year-label">4</span> Study Bot
+            </button>
+          </div>
+
+          <!-- Same-Grade Live Leaderboard -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">🏆 Year <span class="pvp-year-label">4</span> Top Students</h3>
+              <button onclick="loadGradeLeaderboard()" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Refresh</button>
+            </div>
+            <div id="grade-leaderboard-list" class="space-y-1.5 max-h-44 overflow-y-auto text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Loading Year leaderboard...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PvP Searching Radar State -->
+        <div id="pvp-searching-view" class="hidden py-10 text-center space-y-4">
+          <div class="w-20 h-20 mx-auto rounded-full bg-indigo-600/15 border-2 border-indigo-500 flex items-center justify-center text-3xl animate-pulse-ring">
+            📡
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold">Searching Year <span class="pvp-year-label">4</span> Lobby...</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Waiting for another Year <span class="pvp-year-label">4</span> challenger to join...</p>
+          </div>
+          <div class="flex flex-col sm:flex-row justify-center gap-2 pt-2">
+            <button onclick="startBotPracticeDuel()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">
+              🤖 Play Year <span class="pvp-year-label">4</span> Bot Instead
+            </button>
+            <button onclick="cancelMatchmaking()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-80 transition">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <!-- PvP Active Battle State -->
+        <div id="pvp-battle-view" class="hidden flex-1 flex flex-col justify-between space-y-4">
+          <!-- Scoreboard Header -->
+          <div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+            <div>
+              <div class="flex items-center justify-between text-xs font-extrabold">
+                <span class="text-indigo-600 dark:text-indigo-400 truncate" id="pvp-me-name">You</span>
+                <span class="font-mono" id="pvp-me-score">0</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 mt-1.5 overflow-hidden">
+                <div id="pvp-me-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-xs font-extrabold">
+                <span class="text-rose-600 dark:text-rose-400 truncate" id="pvp-opp-name">Opponent</span>
+                <span class="font-mono" id="pvp-opp-score">0</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 mt-1.5 overflow-hidden">
+                <div id="pvp-opp-bar" class="h-full bg-rose-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Battle Question -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
+              <span>DUEL ROUND <span id="pvp-round-num">1</span> / 5</span>
+              <span id="pvp-q-topic" class="text-indigo-500">Math</span>
+            </div>
+            <div id="pvp-question-text" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white my-3">
+              Loading duel question...
+            </div>
+          </div>
+
+          <!-- Battle Options -->
+          <div id="pvp-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- PvP Match Summary State -->
+        <div id="pvp-result-view" class="hidden py-6 text-center space-y-4">
+          <div id="pvp-result-emoji" class="text-5xl">🏆</div>
+          <h3 id="pvp-result-title" class="text-2xl font-extrabold">Victory!</h3>
+          <p id="pvp-result-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+          <div class="flex justify-center gap-3 pt-2">
+            <button onclick="resetPvPToLobby()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
+              Play Again
+            </button>
+            <button onclick="switchMainView('solo')" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold transition">
+              Back to Solo Study
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Column: Student Study Companion & Free AI Tutor Panel (4 cols on lg) -->
+    <section class="lg:col-span-4 flex flex-col gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex-1 flex flex-col justify-between">
+        <div>
+          <!-- Study Buddy Profile Card -->
+          <div id="buddy-header-card" class="p-4 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-purple-500/10 to-pink-500/10 dark:from-indigo-500/20 dark:via-purple-500/15 dark:to-pink-500/10 border border-indigo-200/60 dark:border-indigo-700/40 flex items-center gap-4">
+            <div id="buddy-avatar-container" class="w-16 h-16 rounded-2xl shrink-0 shadow-md overflow-hidden bg-white dark:bg-slate-800 flex items-center justify-center border-2 border-white dark:border-slate-700">
+              <!-- Dynamic SVG Student Portrait -->
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 id="buddy-name" class="font-extrabold text-lg text-slate-900 dark:text-white truncate">Maddy</h2>
+                <span id="buddy-year-tag" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white shrink-0">Year 1</span>
+              </div>
+              <p id="buddy-specialty" class="text-xs font-semibold text-indigo-600 dark:text-indigo-300 mt-0.5">Counting & Number Bonds Pro</p>
+              <p id="buddy-tagline" class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">"Let's count step by step—you've got this!"</p>
+            </div>
+          </div>
+
+          <!-- Interactive Study Feed / Chat Log -->
+          <div class="mt-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Study Desk with <span class="buddy-name-inline">Maddy</span></span>
+              <div class="flex items-center gap-2">
+                <span id="ai-mode-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Built-in Tutor</span>
+                <button onclick="clearBuddyChat()" class="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">Clear</button>
+              </div>
+            </div>
+            <div id="buddy-chat-log" class="h-60 sm:h-64 overflow-y-auto space-y-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm">
+              <!-- Messages appear here -->
+            </div>
+          </div>
+
+          <!-- Quick Study Prompts -->
+          <div class="mt-3 flex flex-wrap gap-1.5">
+            <button onclick="askBuddyForHint()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-semibold transition border border-slate-200/70 dark:border-slate-700/70">
+              💡 Hint
+            </button>
+            <button onclick="askBuddyForFormula()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-semibold transition border border-slate-200/70 dark:border-slate-700/70">
+              📐 Formula
+            </button>
+            <button onclick="explainCurrentWithAI()" class="px-2.5 py-1 rounded-lg bg-violet-50 dark:bg-violet-950/50 hover:bg-violet-100 dark:hover:bg-violet-900/60 text-violet-700 dark:text-violet-300 text-xs font-semibold transition border border-violet-200/70 dark:border-violet-800/60">
+              ✨ AI Explain
+            </button>
+          </div>
+        </div>
+
+        <!-- Study Helper Input Box -->
+        <form id="buddy-ask-form" onsubmit="handleBuddyAsk(event)" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
+          <label for="buddy-input" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+            Ask <span class="buddy-name-inline">Maddy</span> a math problem or question
+          </label>
+          <div class="flex gap-2">
+            <input
+              id="buddy-input"
+              type="text"
+              autocomplete="off"
+              placeholder="e.g. 12 x 8, explain fractions, or ask AI..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs sm:text-sm"
+            />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition shadow-sm shrink-0">
+              Ask
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- FREE AI API KEY CONFIGURATION MODAL (GEMINI / GROQ / OPENROUTER)        -->
+  <!-- ======================================================================= -->
+  <div id="ai-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-violet-600/15 text-violet-600 dark:text-violet-400 flex items-center justify-center text-lg">✨</span>
+          <div>
+            <h3 class="font-extrabold text-base">Connect a 100% Free AI API Key</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">No credit card needed — use free-tier AI models for step-by-step tutoring</p>
+          </div>
+        </div>
+        <button onclick="closeAISettingsModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">1. Choose a Free AI Provider</label>
+          <select id="ai-provider-select" onchange="updateAIProviderHint()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold">
+            <option value="gemini">Google AI Studio — Gemini 2.5 Flash (Free Tier, No Card)</option>
+            <option value="groq">Groq Cloud — Llama 3.3 70B (Ultra-Fast Free Tier)</option>
+            <option value="openrouter">OpenRouter — Free Community Models (:free)</option>
+          </select>
+        </div>
+
+        <div id="ai-provider-guide" class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-slate-700 dark:text-slate-300 leading-relaxed">
+          Get a free key in 10 seconds at <strong>aistudio.google.com</strong> → "Get API Key". Stored locally in your browser only.
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">2. Paste Your Free API Key</label>
+          <input id="ai-api-key-input" type="password" placeholder="AIzaSy... or gsk_... or sk-or-..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono" />
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" onclick="clearAIKey()" class="text-rose-500 hover:underline font-bold">Remove Key</button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeAISettingsModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Cancel</button>
+            <button type="button" onclick="saveAISettings()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm">Save & Activate</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Extension Container (Hidden by default, invoked cleanly when triggered) -->
+  <div id="custom-extension-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-indigo-500/40 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-pop">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+          <h3 class="font-extrabold text-base text-slate-900 dark:text-white">Special Module Activated</h3>
+        </div>
+        <button onclick="closeCustomModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg font-bold leading-none">&times;</button>
+      </div>
+      <div id="custom-extension-body" class="text-sm text-slate-600 dark:text-slate-300 space-y-3">
+        <p>Luke's custom hook has been triggered! Ready for your custom module or feature payload.</p>
+      </div>
+      <div class="mt-5 flex justify-end">
+        <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- FIREBASE SDK + APPLICATION LOGIC (ES MODULE)                            -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      updateDoc,
+      collection,
+      addDoc,
+      query,
+      where,
+      limit,
+      getDocs,
+      onSnapshot,
+      serverTimestamp,
+      increment
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    // User's Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyCy6XCLvdZwV6M8iOhUh_vXTkPbNYTzVTc",
+      authDomain: "mathsquestacademy.firebaseapp.com",
+      projectId: "mathsquestacademy",
+      storageBucket: "mathsquestacademy.firebasestorage.app",
+      messagingSenderId: "210065050150",
+      appId: "1:210065050150:web:83c006002595e1ea2ff4e7",
+      measurementId: "G-39JG979TTY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // =========================================================================
+    // 1. STUDENT STUDY BUDDIES (YEAR 1 TO YEAR 12)
+    // =========================================================================
+    const STUDY_BUDDIES = {
+      1:  { name: 'Maddy',  year: 1,  color: '#f43f5e', bg: '#ffe4e6', hair: '#92400e', skin: '#fde68a', specialty: 'Counting & Number Bonds', tagline: "Hi! I'm Maddy! Let's count and add numbers together!" },
+      2:  { name: 'Lucas',  year: 2,  color: '#3b82f6', bg: '#dbeafe', hair: '#1e293b', skin: '#fed7aa', specialty: 'Skip Counting & Early Tables', tagline: "Hey! I'm Lucas. Ready to conquer 2s, 5s, and 10s?" },
+      3:  { name: 'Sofia',  year: 3,  color: '#a855f7', bg: '#f3e8ff', hair: '#581c87', skin: '#fbcfe8', specialty: 'Times Tables & Fractions', tagline: "Hola! I'm Sofia—let's master multiplication and fractions!" },
+      4:  { name: 'Luke',   year: 4,  color: '#10b981', bg: '#d1fae5', hair: '#b45309', skin: '#fde68a', specialty: 'Multi-Digit Math & Angles', tagline: "What's up! I'm Luke. Ask me any math problem while we study!" },
+      5:  { name: 'Chloe',  year: 5,  color: '#ec4899', bg: '#fce7f3', hair: '#ca8a04', skin: '#ffedd5', specialty: 'Decimals, Percentages & Area', tagline: "Hi there! I'm Chloe. Let's turn tricky decimals into easy wins." },
+      6:  { name: 'Ethan',  year: 6,  color: '#0ea5e9', bg: '#e0f2fe', hair: '#0f172a', skin: '#fed7aa', specialty: 'Ratios, Order of Operations & Angles', tagline: "Hey! I'm Ethan. Remember PEMDAS/BODMAS and we can't lose!" },
+      7:  { name: 'Maya',   year: 7,  color: '#8b5cf6', bg: '#ede9fe', hair: '#312e81', skin: '#e0c3fc', specialty: 'Pre-Algebra & Negative Numbers', tagline: "Welcome to high school math! I'm Maya—let's decode variables." },
+      8:  { name: 'Noah',   year: 8,  color: '#14b8a6', bg: '#ccfbf1', hair: '#3f2e21', skin: '#fde68a', specialty: 'Linear Equations & Pythagoras', tagline: "Hey, I'm Noah. Right triangles and linear graphs are my jam." },
+      9:  { name: 'Ava',    year: 9,  color: '#f97316', bg: '#ffedd5', hair: '#7c2d12', skin: '#fed7aa', specialty: 'Trigonometry & Index Laws', tagline: "Hi! I'm Ava. SOH-CAH-TOA makes right-angled triangles super simple." },
+      10: { name: 'Liam',   year: 10, color: '#6366f1', bg: '#e0e7ff', hair: '#1e1b4b', skin: '#ffedd5', specialty: 'Quadratics & Circle Theorems', tagline: "Yo! I'm Liam. Let's factorise quadratics and ace geometry proofs." },
+      11: { name: 'Zara',   year: 11, color: '#d946ef', bg: '#fae8ff', hair: '#4a044e', skin: '#f5d0fe', specialty: 'Functions, Logs & Unit Circle', tagline: "Hey! I'm Zara. Let's sharpen your algebra and trig identities." },
+      12: { name: 'Leo',    year: 12, color: '#eab308', bg: '#fef9c3', hair: '#1f2937', skin: '#fde68a', specialty: 'Calculus, Vectors & Integration', tagline: "Final year! I'm Leo—let's tackle derivatives, integrals, and exam prep." }
+    };
+
+    function renderBuddySVG(buddy) {
+      return `
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="${buddy.bg}" />
+          <path d="M20 96 C20 74, 80 74, 80 96 Z" fill="${buddy.color}" />
+          <rect x="43" y="62" width="14" height="16" rx="6" fill="${buddy.skin}" />
+          <circle cx="50" cy="46" r="22" fill="${buddy.skin}" />
+          <path d="M28 44 C28 22, 72 22, 72 44 C72 34, 62 30, 50 30 C38 30, 28 34, 28 44 Z" fill="${buddy.hair}" />
+          <circle cx="42" cy="46" r="2.6" fill="#1e293b" />
+          <circle cx="58" cy="46" r="2.6" fill="#1e293b" />
+          <path d="M43 54 Q50 61 57 54" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <rect x="33" y="80" width="34" height="14" rx="7" fill="#0f172a" opacity="0.85" />
+          <text x="50" y="90" text-anchor="middle" fill="#ffffff" font-size="8.5" font-family="Inter, sans-serif" font-weight="800">YR ${buddy.year}</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 2. CURRICULUM TOPICS DEFINITION
+    // =========================================================================
+    const TOPICS = [
+      { id: 'mixed',      name: 'Mixed Challenge',       icon: '🎲', minYear: 1 },
+      { id: 'addsub',     name: 'Addition & Subtraction',icon: '➕', minYear: 1 },
+      { id: 'times',      name: 'Times Tables & Mult.',  icon: '✖️', minYear: 1 },
+      { id: 'division',   name: 'Division & Factors',    icon: '➗', minYear: 2 },
+      { id: 'fractions',  name: 'Fractions & Percent',   icon: '🍰', minYear: 3 },
+      { id: 'angles',     name: 'Angles & Geometry',     icon: '📐', minYear: 3 },
+      { id: 'algebra',    name: 'Algebra & Equations',   icon: '🧮', minYear: 6 },
+      { id: 'trig',       name: 'Trigonometry',          icon: '📡', minYear: 8 },
+      { id: 'stats',      name: 'Probability & Stats',   icon: '📊', minYear: 4 },
+      { id: 'calculus',   name: 'Calculus & Functions',  icon: '∫',  minYear: 10 }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      user: null, // { uid, username, email, isGuest }
+      year: 4,
+      difficulty: 'easy',
+      topic: 'mixed',
+      answerMode: 'mc',
+      streak: 0,
+      xp: 0,
+      level: 1,
+      wins: 0,
+      solved: 0,
+      attempted: 0,
+      questionCount: 0,
+      currentQuestion: null,
+      answeredCurrent: false,
+      timerEnabled: false,
+      timerSeconds: 0,
+      timerInterval: null,
+      // AI Config
+      aiProvider: localStorage.getItem('mq_ai_provider') || 'gemini',
+      aiKey: localStorage.getItem('mq_ai_key') || '',
+      // PvP Multiplayer State
+      pvpMatchId: null,
+      pvpUnsubscribe: null,
+      pvpBotInterval: null,
+      pvpQuestions: [],
+      pvpRound: 0,
+      pvpMyScore: 0,
+      pvpOppScore: 0,
+      pvpOppName: 'Opponent',
+      pvpIsBot: false,
+      pvpRoundStartTime: 0
+    };
+
+    // =========================================================================
+    // 4. FIREBASE AUTHENTICATION & USER PROFILE SYNC
+    // =========================================================================
+    window.switchAuthTab = function(tab) {
+      const signupForm = document.getElementById('signup-form');
+      const signinForm = document.getElementById('signin-form');
+      const tabSignup = document.getElementById('tab-signup');
+      const tabSignin = document.getElementById('tab-signin');
+      document.getElementById('auth-error-box').classList.add('hidden');
+
+      if (tab === 'signup') {
+        signupForm.classList.remove('hidden');
+        signinForm.classList.add('hidden');
+        tabSignup.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+        tabSignin.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition';
+      } else {
+        signupForm.classList.add('hidden');
+        signinForm.classList.remove('hidden');
+        tabSignin.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+        tabSignup.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition';
+      }
+    };
+
+    function showAuthError(msg) {
+      const box = document.getElementById('auth-error-box');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    window.handleFirebaseSignUp = async function(e) {
+      e.preventDefault();
+      const username = document.getElementById('signup-username').value.trim();
+      const yearGroup = parseInt(document.getElementById('signup-year').value, 10);
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const btn = document.getElementById('signup-submit-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Creating Profile...';
+      document.getElementById('auth-error-box').classList.add('hidden');
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: username });
+
+        const profileData = {
+          uid: cred.user.uid,
+          username,
+          email,
+          yearGroup,
+          ageApprox: yearGroup + 5,
+          xp: 0,
+          wins: 0,
+          streak: 0,
+          createdAt: serverTimestamp()
+        };
+
+        await setDoc(doc(db, 'users', cred.user.uid), profileData);
+        enterAppWithProfile(profileData, false);
+      } catch (err) {
+        console.error('Sign up error:', err);
+        showAuthError(formatFirebaseError(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Student Profile & Start →';
+      }
+    };
+
+    window.handleFirebaseSignIn = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('signin-email').value.trim();
+      const password = document.getElementById('signin-password').value;
+      const btn = document.getElementById('signin-submit-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Signing In...';
+      document.getElementById('auth-error-box').classList.add('hidden');
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        const snap = await getDoc(doc(db, 'users', cred.user.uid));
+        if (snap.exists()) {
+          enterAppWithProfile(snap.data(), false);
+        } else {
+          const fallbackProfile = {
+            uid: cred.user.uid,
+            username: cred.user.displayName || email.split('@')[0],
+            email,
+            yearGroup: 4,
+            xp: 0,
+            wins: 0,
+            streak: 0
+          };
+          await setDoc(doc(db, 'users', cred.user.uid), fallbackProfile);
+          enterAppWithProfile(fallbackProfile, false);
+        }
+      } catch (err) {
+        console.error('Sign in error:', err);
+        showAuthError(formatFirebaseError(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Academy →';
+      }
+    };
+
+    function formatFirebaseError(err) {
+      const code = err?.code || '';
+      if (code.includes('email-already-in-use')) return 'That email is already registered. Try signing in instead!';
+      if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'Incorrect email or password. Please try again.';
+      if (code.includes('operation-not-allowed')) return 'Email/Password sign-in is not enabled yet in your Firebase Console (Authentication → Sign-in method). You can click "Continue as Guest" below in the meantime!';
+      return err?.message || 'Authentication error occurred.';
+    }
+
+    window.continueAsGuest = function() {
+      const selectedYear = parseInt(document.getElementById('signup-year')?.value || '4', 10);
+      const guestName = document.getElementById('signup-username')?.value.trim() || `Student${randInt(100, 999)}`;
+      enterAppWithProfile({
+        uid: 'guest_' + Date.now(),
+        username: guestName,
+        email: '',
+        yearGroup: selectedYear,
+        xp: 0,
+        wins: 0,
+        streak: 0
+      }, true);
+    };
+
+    function enterAppWithProfile(profile, isGuest) {
+      state.user = {
+        uid: profile.uid,
+        username: profile.username || 'Student',
+        email: profile.email || '',
+        isGuest
+      };
+      state.year = profile.yearGroup || 4;
+      state.xp = profile.xp || 0;
+      state.level = Math.floor(state.xp / 100) + 1;
+      state.wins = profile.wins || 0;
+      state.streak = profile.streak || 0;
+
+      document.getElementById('header-username').textContent = state.user.username;
+      document.getElementById('user-avatar-initial').textContent = state.user.username.charAt(0).toUpperCase();
+      document.getElementById('auth-screen').classList.add('hidden');
+
+      updateControlsUI();
+      updateStatsUI();
+      updateBuddyUI(true);
+      nextQuestion();
+      loadGradeLeaderboard();
+    }
+
+    window.handleSignOutClick = async function() {
+      if (state.user && !state.user.isGuest) {
+        try { await signOut(auth); } catch (_) {}
+      }
+      state.user = null;
+      document.getElementById('auth-screen').classList.remove('hidden');
+    };
+
+    onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser && !state.user) {
+        try {
+          const snap = await getDoc(doc(db, 'users', fbUser.uid));
+          if (snap.exists()) {
+            enterAppWithProfile(snap.data(), false);
+          } else {
+            enterAppWithProfile({
+              uid: fbUser.uid,
+              username: fbUser.displayName || fbUser.email.split('@')[0],
+              email: fbUser.email,
+              yearGroup: 4,
+              xp: 0,
+              wins: 0,
+              streak: 0
+            }, false);
+          }
+        } catch (err) {
+          console.warn('Firestore profile fetch skipped:', err);
+        }
+      }
+    });
+
+    async function syncProgressToFirestore() {
+      if (!state.user || state.user.isGuest) return;
+      try {
+        await updateDoc(doc(db, 'users', state.user.uid), {
+          xp: state.xp,
+          wins: state.wins,
+          streak: state.streak,
+          yearGroup: state.year
+        });
+      } catch (err) {
+        console.warn('Firestore progress sync warning:', err);
+      }
+    }
+
+    // =========================================================================
+    // 5. PROCEDURAL MATH QUESTION GENERATOR (SCALES YEAR 1 - 12 & DIFFICULTY)
+    // =========================================================================
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const gcd = (a, b) => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+
+    function generateDistractors(correctVal, isNumeric = true, customPool = []) {
+      const set = new Set([String(correctVal)]);
+      for (const item of customPool) {
+        if (set.size < 4) set.add(String(item));
+      }
+      if (isNumeric && !isNaN(Number(correctVal))) {
+        const num = Number(correctVal);
+        const isFloat = !Number.isInteger(num);
+        let guard = 0;
+        while (set.size < 4 && guard < 50) {
+          guard++;
+          const delta = pickRandom([-10, -5, -3, -2, -1, 1, 2, 3, 5, 10]);
+          let candidate = num + delta;
+          if (num >= 0 && candidate < 0 && state.year <= 6) candidate = Math.abs(candidate) + 1;
+          if (isFloat) candidate = Number(candidate.toFixed(2));
+          set.add(String(candidate));
+        }
+      }
+      while (set.size < 4) {
+        set.add(String(randInt(1, 99)));
+      }
+      return Array.from(set).sort(() => Math.random() - 0.5);
+    }
+
+    function buildQuestion(overrideTopic = null) {
+      const y = state.year;
+      const d = state.difficulty;
+      const diffMult = d === 'easy' ? 1 : d === 'medium' ? 1.6 : 2.4;
+
+      let activeTopic = overrideTopic || state.topic;
+      if (activeTopic === 'mixed') {
+        const eligible = TOPICS.filter(t => t.id !== 'mixed' && t.minYear <= Math.max(y, 3));
+        activeTopic = pickRandom(eligible).id;
+      }
+
+      switch (activeTopic) {
+        case 'addsub': return genAddSub(y, d, diffMult);
+        case 'times': return genTimes(y, d, diffMult);
+        case 'division': return genDivision(y, d, diffMult);
+        case 'fractions': return genFractions(y, d);
+        case 'angles': return genAngles(y, d);
+        case 'algebra': return genAlgebra(y, d);
+        case 'trig': return genTrig(y, d);
+        case 'stats': return genStats(y, d);
+        case 'calculus': return genCalculus(y, d);
+        default: return genAddSub(y, d, diffMult);
+      }
+    }
+
+    function genAddSub(y, d, mult) {
+      const maxBase = y === 1 ? 15 : y === 2 ? 40 : y <= 4 ? 150 : y <= 6 ? 1000 : 2500;
+      const max = Math.round(maxBase * mult);
+      const allowNeg = y >= 7 && d !== 'easy';
+      let a = randInt(allowNeg ? -Math.floor(max / 4) : 2, max);
+      let b = randInt(allowNeg ? -Math.floor(max / 4) : 2, max);
+      const isAdd = Math.random() > 0.45;
+      if (!isAdd && !allowNeg && a < b) [a, b] = [b, a];
+
+      const ans = isAdd ? a + b : a - b;
+      const opStr = isAdd ? '+' : '−';
+      const bFmt = b < 0 ? `(${b})` : b;
+      return {
+        topicName: 'Addition & Subtraction',
+        prompt: `${a} ${opStr} ${bFmt} = ?`,
+        answer: String(ans),
+        options: generateDistractors(ans, true),
+        hint: isAdd
+          ? `Break the numbers into place values (hundreds, tens, ones) and add them step by step.`
+          : `Count up from ${bFmt} to ${a}, or subtract place values from right to left.`,
+        explanation: `${a} ${opStr} ${bFmt} = ${ans}.`,
+        formula: `a + b = c  |  a − b = d`
+      };
+    }
+
+    function genTimes(y, d, mult) {
+      let maxA = y <= 2 ? 5 : y === 3 ? 10 : y === 4 ? 12 : y <= 6 ? 25 : 45;
+      let maxB = y <= 2 ? 5 : y <= 4 ? 12 : y <= 6 ? 15 : 25;
+      if (d === 'medium') { maxA = Math.round(maxA * 1.25); }
+      if (d === 'hard') { maxA = Math.round(maxA * 1.6); maxB = Math.round(maxB * 1.3); }
+
+      const a = randInt(2, maxA);
+      const b = randInt(2, maxB);
+      const ans = a * b;
+      return {
+        topicName: 'Times Tables & Multiplication',
+        prompt: `${a} × ${b} = ?`,
+        answer: String(ans),
+        options: generateDistractors(ans, true, [a * (b + 1), a * (b - 1), (a + 1) * b]),
+        hint: `Split ${b} into friendlier parts! For example, ${a} × ${Math.floor(b / 2)} + ${a} × ${b - Math.floor(b / 2)}.`,
+        explanation: `${a} groups of ${b} equals ${ans}.`,
+        formula: `a × b = b × a (Commutative Property)`
+      };
+    }
+
+    function genDivision(y, d, mult) {
+      const maxDivisor = y <= 3 ? 5 : y <= 5 ? 12 : Math.round(15 * mult);
+      const divisor = randInt(2, maxDivisor);
+      const quotient = randInt(2, y <= 4 ? 12 : Math.round(20 * mult));
+      const dividend = divisor * quotient;
+      return {
+        topicName: 'Division & Factors',
+        prompt: `${dividend} ÷ ${divisor} = ?`,
+        answer: String(quotient),
+        options: generateDistractors(quotient, true, [quotient + 1, quotient - 1, divisor]),
+        hint: `Ask yourself: "${divisor} multiplied by what number gives ${dividend}?"`,
+        explanation: `Since ${divisor} × ${quotient} = ${dividend}, ${dividend} ÷ ${divisor} = ${quotient}.`,
+        formula: `Dividend ÷ Divisor = Quotient`
+      };
+    }
+
+    function genFractions(y, d) {
+      if (y <= 5 || d === 'easy') {
+        const den = pickRandom([2, 3, 4, 5, 8, 10]);
+        const n1 = randInt(1, den - 1);
+        const n2 = randInt(1, den - n1);
+        const sumN = n1 + n2;
+        const g = gcd(sumN, den);
+        const ans = sumN / g === den / g ? '1' : `${sumN / g}/${den / g}`;
+        return {
+          topicName: 'Fractions & Percentages',
+          prompt: `Simplify: ${n1}/${den} + ${n2}/${den}`,
+          answer: ans,
+          options: generateDistractors(ans, false, [`${sumN}/${den * 2}`, `${n1 + n2 + 1}/${den}`, `${Math.max(1, sumN - 1)}/${den}`, '1/2']),
+          hint: `The denominators are already the same (${den}), so add the numerators (${n1} + ${n2}) and simplify if possible.`,
+          explanation: `${n1}/${den} + ${n2}/${den} = ${sumN}/${den}${g > 1 ? ` = ${ans}` : ''}.`,
+          formula: `a/c + b/c = (a + b)/c`
+        };
+      } else {
+        const pct = pickRandom([10, 15, 20, 25, 30, 40, 50, 75]);
+        const base = randInt(2, 20) * 20;
+        const ans = (pct / 100) * base;
+        return {
+          topicName: 'Fractions & Percentages',
+          prompt: `What is ${pct}% of ${base}?`,
+          answer: String(ans),
+          options: generateDistractors(ans, true),
+          hint: `Convert ${pct}% to a decimal (${pct / 100}) and multiply by ${base}, or find 10% (${base / 10}) first!`,
+          explanation: `${pct}% of ${base} = (${pct} ÷ 100) × ${base} = ${ans}.`,
+          formula: `Percentage of Amount = (P / 100) × Total`
+        };
+      }
+    }
+
+    function genAngles(y, d) {
+      if (y <= 6 && d === 'easy') {
+        const a = randInt(20, 75);
+        const ans = 90 - a;
+        return {
+          topicName: 'Angles & Geometry',
+          prompt: `Two angles form a right angle (90°). If one angle is ${a}°, what is the missing angle x?`,
+          answer: `${ans}`,
+          options: generateDistractors(ans, true, [180 - a, 90 + a, a]),
+          diagram: renderAngleSVG('right', a),
+          hint: `A right angle measures 90° in total. Subtract ${a}° from 90°.`,
+          explanation: `Complementary angles add to 90°: 90° − ${a}° = ${ans}°.`,
+          formula: `Complementary Angles: a + b = 90°`
+        };
+      } else if (y <= 8 || d === 'medium') {
+        const a = randInt(35, 145);
+        const ans = 180 - a;
+        return {
+          topicName: 'Angles & Geometry',
+          prompt: `Angles on a straight line add up to 180°. If one angle is ${a}°, find angle x.`,
+          answer: `${ans}`,
+          options: generateDistractors(ans, true, [360 - a, Math.abs(90 - a), a]),
+          diagram: renderAngleSVG('line', a),
+          hint: `A straight line is a half-turn of 180°. Compute 180° − ${a}°.`,
+          explanation: `Supplementary angles on a straight line sum to 180°: 180° − ${a}° = ${ans}°.`,
+          formula: `Straight Line Angles: a + b = 180°`
+        };
+      } else {
+        const a = randInt(35, 80);
+        const b = randInt(35, 80);
+        const ans = 180 - a - b;
+        return {
+          topicName: 'Angles & Geometry',
+          prompt: `A triangle has interior angles of ${a}° and ${b}°. Calculate the third angle x.`,
+          answer: `${ans}`,
+          options: generateDistractors(ans, true, [360 - a - b, a + b, 180 - a]),
+          diagram: renderAngleSVG('triangle', a, b),
+          hint: `The interior angles of every triangle always add up to 180°.`,
+          explanation: `180° − (${a}° + ${b}°) = 180° − ${a + b}° = ${ans}°.`,
+          formula: `Triangle Angle Sum: A + B + C = 180°`
+        };
+      }
+    }
+
+    function renderAngleSVG(type, a, b = 0) {
+      if (type === 'right') {
+        return `<svg viewBox="0 0 200 120" class="w-48 h-28">
+          <line x1="40" y1="100" x2="170" y2="100" stroke="#6366f1" stroke-width="3" />
+          <line x1="40" y1="100" x2="40" y2="15" stroke="#6366f1" stroke-width="3" />
+          <rect x="40" y="86" width="14" height="14" fill="none" stroke="#6366f1" stroke-width="2" />
+          <line x1="40" y1="100" x2="145" y2="35" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4" />
+          <text x="85" y="92" fill="currentColor" font-size="12" font-weight="bold">${a}°</text>
+          <text x="52" y="62" fill="#f43f5e" font-size="13" font-weight="bold">x°</text>
+        </svg>`;
+      }
+      if (type === 'line') {
+        return `<svg viewBox="0 0 220 110" class="w-52 h-28">
+          <line x1="15" y1="90" x2="205" y2="90" stroke="#6366f1" stroke-width="3" />
+          <line x1="110" y1="90" x2="165" y2="25" stroke="#f43f5e" stroke-width="3" />
+          <path d="M 85 90 A 25 25 0 0 1 126 71" fill="none" stroke="#10b981" stroke-width="2" />
+          <text x="62" y="75" fill="currentColor" font-size="12" font-weight="bold">${a}°</text>
+          <text x="135" y="78" fill="#f43f5e" font-size="13" font-weight="bold">x°</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 220 120" class="w-52 h-28">
+        <polygon points="30,100 190,100 115,20" fill="rgba(99,102,241,0.12)" stroke="#6366f1" stroke-width="3" />
+        <text x="52" y="92" fill="currentColor" font-size="11" font-weight="bold">${a}°</text>
+        <text x="148" y="92" fill="currentColor" font-size="11" font-weight="bold">${b}°</text>
+        <text x="108" y="45" fill="#f43f5e" font-size="13" font-weight="bold">x°</text>
+      </svg>`;
+    }
+
+    function genAlgebra(y, d) {
+      if (y <= 7 || d === 'easy') {
+        const x = randInt(2, 14);
+        const a = randInt(2, 8);
+        const b = randInt(1, 20);
+        const c = a * x + b;
+        return {
+          topicName: 'Algebra & Equations',
+          prompt: `Solve for x:  ${a}x + ${b} = ${c}`,
+          answer: String(x),
+          options: generateDistractors(x, true),
+          hint: `First subtract ${b} from both sides (${c} − ${b} = ${c - b}), then divide by ${a}.`,
+          explanation: `${a}x = ${c} − ${b} → ${a}x = ${c - b} → x = ${c - b} ÷ ${a} = ${x}.`,
+          formula: `ax + b = c  ⇒  x = (c − b) / a`
+        };
+      } else if (y <= 9 || d === 'medium') {
+        const x = randInt(2, 10);
+        const a = randInt(4, 9);
+        const c = randInt(1, a - 1);
+        const b = randInt(2, 15);
+        const rhs = (a - c) * x + b;
+        return {
+          topicName: 'Algebra & Equations',
+          prompt: `Solve for x:  ${a}x + ${b} = ${c}x + ${rhs}`,
+          answer: String(x),
+          options: generateDistractors(x, true),
+          hint: `Collect x terms on the left by subtracting ${c}x from both sides, then subtract ${b}.`,
+          explanation: `(${a} − ${c})x = ${rhs} − ${b} → ${a - c}x = ${rhs - b} → x = ${x}.`,
+          formula: `Collect like terms on opposite sides of '='`
+        };
+      } else {
+        const r1 = randInt(1, 7);
+        const r2 = randInt(1, 7);
+        const b = -(r1 + r2);
+        const c = r1 * r2;
+        const ans = r1 === r2 ? `${r1}` : `${Math.min(r1, r2)}, ${Math.max(r1, r2)}`;
+        return {
+          topicName: 'Algebra & Equations',
+          prompt: `Find the roots of:  x² ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)}x + ${c} = 0`,
+          answer: ans,
+          options: generateDistractors(ans, false, [`${-r1}, ${-r2}`, `${r1 + 1}, ${r2}`, `${r1}, ${r2 + 2}`, `0, ${c}`]),
+          hint: `Find two numbers that multiply to ${c} and add up to ${b}.`,
+          explanation: `Factorising gives (x − ${r1})(x − ${r2}) = 0, so the roots are ${ans}.`,
+          formula: `x² − (r₁ + r₂)x + r₁r₂ = 0`
+        };
+      }
+    }
+
+    function genTrig(y, d) {
+      const exactTable = [
+        { expr: 'sin(30°)', ans: '0.5', alts: ['1', '0.866', '0'], hint: 'In a 30-60-90 triangle, opposite/hypotenuse = 1/2.' },
+        { expr: 'cos(60°)', ans: '0.5', alts: ['0.866', '1', '0'], hint: 'cos(60°) equals sin(30°) = 1/2.' },
+        { expr: 'tan(45°)', ans: '1',   alts: ['0.5', '0', '2'],   hint: 'In an isosceles right triangle (45°), opposite = adjacent.' },
+        { expr: 'sin(90°)', ans: '1',   alts: ['0', '0.5', '-1'],  hint: 'At 90° on the unit circle, the y-coordinate is at its peak (1).' },
+        { expr: 'cos(0°)',  ans: '1',   alts: ['0', '0.5', '-1'],  hint: 'At 0° on the unit circle, the x-coordinate is 1.' }
+      ];
+
+      if (d === 'easy' || y <= 9) {
+        const item = pickRandom(exactTable);
+        return {
+          topicName: 'Trigonometry',
+          prompt: `Evaluate:  ${item.expr}`,
+          answer: item.ans,
+          options: generateDistractors(item.ans, false, item.alts),
+          hint: item.hint,
+          explanation: `${item.expr} = ${item.ans}.`,
+          formula: `SOH: sin θ = O/H | CAH: cos θ = A/H | TOA: tan θ = O/A`
+        };
+      } else {
+        const triples = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]];
+        const [opp, adj, hyp] = pickRandom(triples);
+        return {
+          topicName: 'Trigonometry',
+          prompt: `In a right triangle, opposite = ${opp} and hypotenuse = ${hyp}. What is sin(θ) as a simplified fraction?`,
+          answer: `${opp}/${hyp}`,
+          options: generateDistractors(`${opp}/${hyp}`, false, [`${adj}/${hyp}`, `${opp}/${adj}`, `${hyp}/${opp}`]),
+          hint: `Use SOH-CAH-TOA: Sine is Opposite divided by Hypotenuse.`,
+          explanation: `sin(θ) = Opposite / Hypotenuse = ${opp}/${hyp}.`,
+          formula: `sin(θ) = Opposite / Hypotenuse`
+        };
+      }
+    }
+
+    function genStats(y, d) {
+      const len = y <= 5 ? 3 : 5;
+      const nums = Array.from({ length: len }, () => randInt(2, y <= 5 ? 12 : 25));
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const rem = sum % len;
+      if (rem !== 0) nums[0] += (len - rem);
+      const finalSum = nums.reduce((a, b) => a + b, 0);
+      const mean = finalSum / len;
+
+      return {
+        topicName: 'Probability & Statistics',
+        prompt: `Find the mean (average) of:  [${nums.join(', ')}]`,
+        answer: String(mean),
+        options: generateDistractors(mean, true),
+        hint: `Add all ${len} numbers together (${finalSum}), then divide by ${len}.`,
+        explanation: `Sum = ${finalSum}. Divide by ${len} values: ${finalSum} ÷ ${len} = ${mean}.`,
+        formula: `Mean = (Sum of all values) ÷ (Number of values)`
+      };
+    }
+
+    function genCalculus(y, d) {
+      const a = randInt(2, 7);
+      const n = randInt(2, 5);
+      if (d === 'easy' || Math.random() > 0.45) {
+        const coeff = a * n;
+        const newPow = n - 1;
+        const ans = newPow === 1 ? `${coeff}x` : `${coeff}x^${newPow}`;
+        return {
+          topicName: 'Calculus & Functions',
+          prompt: `Differentiate with respect to x:  f(x) = ${a}x^${n}`,
+          answer: ans,
+          options: generateDistractors(ans, false, [`${a}x^${n - 1}`, `${coeff}x^${n}`, `${a * (n + 1)}x^${n - 1}`]),
+          hint: `Apply the Power Rule: bring the exponent ${n} down in front to multiply ${a}, and reduce the power by 1.`,
+          explanation: `d/dx (${a}x^${n}) = (${a} × ${n})x^(${n}−1) = ${ans}.`,
+          formula: `Power Rule: d/dx [axⁿ] = a·n·xⁿ⁻¹`
+        };
+      } else {
+        const newPow = n + 1;
+        const mult = randInt(1, 4);
+        const coeff = mult * newPow;
+        const ans = `${mult}x^${newPow} + C`;
+        return {
+          topicName: 'Calculus & Functions',
+          prompt: `Find the indefinite integral:  ∫ ${coeff}x^${n} dx`,
+          answer: ans,
+          options: generateDistractors(ans, false, [`${coeff * n}x^${n - 1} + C`, `${mult}x^${n} + C`, `${coeff}x^${newPow} + C`]),
+          hint: `Increase the exponent by 1 (to ${newPow}), divide ${coeff} by ${newPow}, and don't forget + C!`,
+          explanation: `∫ ${coeff}x^${n} dx = (${coeff}/${newPow})x^${newPow} + C = ${ans}.`,
+          formula: `∫ axⁿ dx = [a / (n + 1)]xⁿ⁺¹ + C`
+        };
+      }
+    }
+
+    // =========================================================================
+    // 6. VIEW SWITCHING & SOLO QUIZ RENDERING
+    // =========================================================================
+    window.switchMainView = function(view) {
+      const quizCard = document.getElementById('quiz-card');
+      const pvpCard = document.getElementById('pvp-arena-card');
+      const navSolo = document.getElementById('nav-solo-btn');
+      const navPvp = document.getElementById('nav-pvp-btn');
+      const mobSolo = document.getElementById('mob-solo-btn');
+      const mobPvp = document.getElementById('mob-pvp-btn');
+
+      if (view === 'solo') {
+        quizCard.classList.remove('hidden');
+        pvpCard.classList.add('hidden');
+        navSolo.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+        navPvp.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition flex items-center gap-1.5';
+        mobSolo.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-600 text-white';
+        mobPvp.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700';
+      } else {
+        quizCard.classList.add('hidden');
+        pvpCard.classList.remove('hidden');
+        navPvp.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5';
+        navSolo.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition';
+        mobPvp.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-indigo-600 text-white';
+        mobSolo.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700';
+        loadGradeLeaderboard();
+      }
+    };
+
+    function initYearButtons() {
+      const container = document.getElementById('year-selector-container');
+      container.innerHTML = '';
+      for (let yr = 1; yr <= 12; yr++) {
+        const btn = document.createElement('button');
+        btn.textContent = `Yr ${yr}`;
+        btn.dataset.year = yr;
+        btn.onclick = () => selectYear(yr);
+        btn.className = 'year-pill px-2.5 py-1 rounded-lg text-xs font-bold transition shrink-0';
+        container.appendChild(btn);
+      }
+    }
+
+    function renderTopicsSidebar() {
+      const list = document.getElementById('topic-list');
+      list.innerHTML = '';
+      TOPICS.forEach(t => {
+        const isSelected = state.topic === t.id;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectTopic(t.id);
+        btn.className = `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs sm:text-sm font-semibold transition ${
+          isSelected
+            ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/20'
+            : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+        btn.innerHTML = `<span class="text-base leading-none">${t.icon}</span><span class="truncate">${t.name}</span>`;
+        list.appendChild(btn);
+      });
+    }
+
+    function updateControlsUI() {
+      document.querySelectorAll('.year-pill').forEach(btn => {
+        const active = Number(btn.dataset.year) === state.year;
+        btn.className = `year-pill px-2.5 py-1 rounded-lg text-xs font-bold transition shrink-0 ${
+          active
+            ? 'bg-indigo-600 text-white shadow-sm'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+        }`;
+      });
+
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        const active = btn.dataset.diff === state.difficulty;
+        btn.className = `diff-btn px-3 py-1 rounded-lg text-xs font-bold transition ${
+          active
+            ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
+            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+        }`;
+      });
+
+      document.getElementById('topic-year-badge').textContent = `Year ${state.year}`;
+      document.querySelectorAll('.pvp-year-label').forEach(el => (el.textContent = state.year));
+      document.getElementById('current-diff-pill').textContent = state.difficulty;
+      document.getElementById('mode-label').textContent =
+        state.answerMode === 'mc' ? 'Mode: Multiple Choice' : 'Mode: Type Answer';
+    }
+
+    function updateBuddyUI(announce = false) {
+      const buddy = STUDY_BUDDIES[state.year];
+      document.getElementById('buddy-name').textContent = buddy.name;
+      document.getElementById('buddy-year-tag').textContent = `Year ${buddy.year}`;
+      document.getElementById('buddy-specialty').textContent = buddy.specialty;
+      document.getElementById('buddy-tagline').textContent = `"${buddy.tagline}"`;
+      document.getElementById('buddy-avatar-container').innerHTML = renderBuddySVG(buddy);
+      document.querySelectorAll('.buddy-name-inline').forEach(el => (el.textContent = buddy.name));
+
+      if (announce) {
+        appendBuddyMessage(buddy.name, `Hey! I'm ${buddy.name}, your Year ${buddy.year} study buddy. ${buddy.tagline}`);
+      }
+    }
+
+    window.nextQuestion = function() {
+      state.questionCount++;
+      state.answeredCurrent = false;
+      state.currentQuestion = buildQuestion();
+
+      const q = state.currentQuestion;
+      document.getElementById('question-number').textContent = state.questionCount;
+      document.getElementById('current-topic-pill').textContent = q.topicName;
+      document.getElementById('question-text').textContent = q.prompt;
+      document.getElementById('feedback-banner').classList.add('hidden');
+
+      const diagBox = document.getElementById('visual-diagram-box');
+      if (q.diagram) {
+        diagBox.innerHTML = q.diagram;
+        diagBox.classList.remove('hidden');
+      } else {
+        diagBox.innerHTML = '';
+        diagBox.classList.add('hidden');
+      }
+
+      renderAnswerInputs();
+      resetQuestionTimer();
+    };
+
+    function renderAnswerInputs() {
+      const q = state.currentQuestion;
+      const mcGrid = document.getElementById('mc-options-grid');
+      const typedForm = document.getElementById('typed-answer-form');
+
+      if (state.answerMode === 'mc') {
+        mcGrid.classList.remove('hidden');
+        typedForm.classList.add('hidden');
+        mcGrid.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.onclick = () => evaluateAnswer(opt, btn);
+          btn.className = 'mc-opt-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500 bg-slate-50/70 dark:bg-slate-800/50 text-left font-bold text-base transition flex items-center gap-3';
+          const letter = ['A', 'B', 'C', 'D'][idx];
+          btn.innerHTML = `
+            <span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-xs font-extrabold text-indigo-600 dark:text-indigo-300 shrink-0">${letter}</span>
+            <span class="font-mono">${opt}</span>
+          `;
+          mcGrid.appendChild(btn);
+        });
+      } else {
+        mcGrid.classList.add('hidden');
+        typedForm.classList.remove('hidden');
+        const input = document.getElementById('typed-answer-input');
+        input.value = '';
+        input.disabled = false;
+        setTimeout(() => input.focus(), 50);
+      }
+    }
+
+    function normalizeMathStr(str) {
+      return String(str).trim().toLowerCase().replace(/\s+/g, '');
+    }
+
+    window.submitTypedAnswer = function(e) {
+      e.preventDefault();
+      if (state.answeredCurrent) {
+        nextQuestion();
+        return;
+      }
+      const val = document.getElementById('typed-answer-input').value;
+      if (!val.trim()) return;
+      evaluateAnswer(val, null);
+    };
+
+    function evaluateAnswer(userChoice, clickedBtn) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+      state.attempted++;
+
+      const q = state.currentQuestion;
+      const isCorrect = normalizeMathStr(userChoice) === normalizeMathStr(q.answer);
+
+      document.querySelectorAll('.mc-opt-btn').forEach(btn => {
+        btn.disabled = true;
+        const btnVal = btn.querySelector('span:last-child').textContent;
+        if (normalizeMathStr(btnVal) === normalizeMathStr(q.answer)) {
+          btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-800', 'dark:text-emerald-200');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-800', 'dark:text-rose-200');
+        }
+      });
+
+      if (state.answerMode === 'typed') {
+        document.getElementById('typed-answer-input').disabled = true;
+      }
+
+      const banner = document.getElementById('feedback-banner');
+      const title = document.getElementById('feedback-title');
+      const expl = document.getElementById('feedback-explanation');
+      banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:border-emerald-800', 'dark:text-emerald-200', 'bg-rose-50', 'border-rose-300', 'text-rose-900', 'dark:bg-rose-950/60', 'dark:border-rose-800', 'dark:text-rose-200');
+
+      const buddy = STUDY_BUDDIES[state.year];
+
+      if (isCorrect) {
+        state.solved++;
+        state.streak++;
+        const xpGain = (state.difficulty === 'easy' ? 10 : state.difficulty === 'medium' ? 20 : 35) + Math.min(state.streak * 2, 20);
+        state.xp += xpGain;
+        state.level = Math.floor(state.xp / 100) + 1;
+
+        banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:border-emerald-800', 'dark:text-emerald-200');
+        title.textContent = `✅ Spot on! +${xpGain} XP`;
+        expl.textContent = q.explanation;
+
+        if (state.streak > 0 && state.streak % 5 === 0) {
+          appendBuddyMessage(buddy.name, `🔥 ${state.streak} in a row! You're crushing Year ${state.year} math!`);
+        }
+      } else {
+        state.streak = 0;
+        banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900', 'dark:bg-rose-950/60', 'dark:border-rose-800', 'dark:text-rose-200');
+        title.textContent = `❌ Not quite — Correct Answer: ${q.answer}`;
+        expl.textContent = q.explanation;
+        document.getElementById('quiz-card').classList.add('animate-shake');
+        setTimeout(() => document.getElementById('quiz-card').classList.remove('animate-shake'), 450);
+      }
+
+      updateStatsUI();
+      syncProgressToFirestore();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('streak-count').textContent = state.streak;
+      document.getElementById('user-xp').textContent = state.xp;
+      document.getElementById('user-level').textContent = state.level;
+      document.getElementById('stat-correct').textContent = state.solved;
+      document.getElementById('stat-wins').textContent = state.wins;
+      const acc = state.attempted === 0 ? 100 : Math.round((state.solved / state.attempted) * 100);
+      document.getElementById('stat-accuracy').textContent = `${acc}%`;
+    }
+
+    window.selectYear = function(yr) {
+      state.year = yr;
+      updateControlsUI();
+      updateBuddyUI(true);
+      nextQuestion();
+      loadGradeLeaderboard();
+      syncProgressToFirestore();
+    };
+
+    window.setDifficulty = function(diff) {
+      state.difficulty = diff;
+      updateControlsUI();
+      nextQuestion();
+    };
+
+    window.selectTopic = function(topicId) {
+      state.topic = topicId;
+      renderTopicsSidebar();
+      nextQuestion();
+    };
+
+    window.toggleAnswerMode = function() {
+      state.answerMode = state.answerMode === 'mc' ? 'typed' : 'mc';
+      updateControlsUI();
+      renderAnswerInputs();
+    };
+
+    window.skipQuestion = function() {
+      nextQuestion();
+    };
+
+    // =========================================================================
+    // 7. REAL-TIME 1v1 SAME-GRADE MULTIPLAYER DUEL (FIRESTORE)
+    // =========================================================================
+    function setPvPSubView(sub) {
+      ['pvp-lobby-view', 'pvp-searching-view', 'pvp-battle-view', 'pvp-result-view'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(sub).classList.remove('hidden');
+    }
+
+    window.startSameGradeMatchmaking = async function() {
+      if (!state.user || state.user.isGuest) {
+        // Guests can still duel via Bot or sign in for live PvP
+        startBotPracticeDuel();
+        return;
+      }
+
+      setPvPSubView('pvp-searching-view');
+      const myUid = state.user.uid;
+      const myName = state.user.username;
+      const myYear = state.year;
+
+      try {
+        // Query open rooms strictly matching the exact same Year Group
+        const q = query(
+          collection(db, 'matches'),
+          where('yearGroup', '==', myYear),
+          where('status', '==', 'waiting'),
+          limit(5)
+        );
+        const snap = await getDocs(q);
+        let joinedDoc = null;
+
+        snap.forEach(docSnap => {
+          const data = docSnap.data();
+          if (!joinedDoc && data.player1?.uid !== myUid) {
+            joinedDoc = { id: docSnap.id, data };
+          }
+        });
+
+        if (joinedDoc) {
+          // Join existing same-grade room!
+          state.pvpMatchId = joinedDoc.id;
+          state.pvpIsBot = false;
+          await updateDoc(doc(db, 'matches', joinedDoc.id), {
+            status: 'active',
+            player2: { uid: myUid, name: myName, score: 0, progress: 0 }
+          });
+          listenToPvPMatch(joinedDoc.id, 2);
+        } else {
+          // Create new waiting room with 5 synchronized questions for this grade
+          const duelQuestions = Array.from({ length: 5 }, () => {
+            const qObj = buildQuestion('mixed');
+            return {
+              topicName: qObj.topicName,
+              prompt: qObj.prompt,
+              answer: qObj.answer,
+              options: qObj.options
+            };
+          });
+
+          const newMatch = await addDoc(collection(db, 'matches'), {
+            yearGroup: myYear,
+            status: 'waiting',
+            questions: duelQuestions,
+            player1: { uid: myUid, name: myName, score: 0, progress: 0 },
+            player2: null,
+            createdAt: serverTimestamp()
+          });
+
+          state.pvpMatchId = newMatch.id;
+          state.pvpIsBot = false;
+          listenToPvPMatch(newMatch.id, 1);
+        }
+      } catch (err) {
+        console.warn('Firestore matchmaking fallback to Bot:', err);
+        startBotPracticeDuel();
+      }
+    };
+
+    function listenToPvPMatch(matchId, playerSlot) {
+      if (state.pvpUnsubscribe) state.pvpUnsubscribe();
+
+      state.pvpUnsubscribe = onSnapshot(doc(db, 'matches', matchId), (docSnap) => {
+        if (!docSnap.exists()) return;
+        const data = docSnap.data();
+
+        if (data.status === 'active') {
+          const me = playerSlot === 1 ? data.player1 : data.player2;
+          const opp = playerSlot === 1 ? data.player2 : data.player1;
+
+          state.pvpQuestions = data.questions || [];
+          state.pvpMyScore = me?.score || 0;
+          state.pvpOppScore = opp?.score || 0;
+          state.pvpOppName = opp?.name || 'Challenger';
+
+          document.getElementById('pvp-me-name').textContent = `${me?.name || 'You'} (You)`;
+          document.getElementById('pvp-opp-name').textContent = state.pvpOppName;
+          document.getElementById('pvp-me-score').textContent = state.pvpMyScore;
+          document.getElementById('pvp-opp-score').textContent = state.pvpOppScore;
+          document.getElementById('pvp-me-bar').style.width = `${((me?.progress || 0) / 5) * 100}%`;
+          document.getElementById('pvp-opp-bar').style.width = `${((opp?.progress || 0) / 5) * 100}%`;
+
+          if (document.getElementById('pvp-battle-view').classList.contains('hidden')) {
+            state.pvpRound = 0;
+            setPvPSubView('pvp-battle-view');
+            renderPvPRound();
+          }
+
+          if ((me?.progress || 0) >= 5 && (opp?.progress || 0) >= 5) {
+            finishPvPMatch();
+          }
+        }
+      });
+    }
+
+    window.startBotPracticeDuel = function() {
+      if (state.pvpUnsubscribe) state.pvpUnsubscribe();
+      clearInterval(state.pvpBotInterval);
+
+      const buddy = STUDY_BUDDIES[state.year];
+      state.pvpIsBot = true;
+      state.pvpMatchId = null;
+      state.pvpRound = 0;
+      state.pvpMyScore = 0;
+      state.pvpOppScore = 0;
+      state.pvpOppName = `${buddy.name} (Yr ${state.year} Bot)`;
+      state.pvpQuestions = Array.from({ length: 5 }, () => buildQuestion('mixed'));
+
+      document.getElementById('pvp-me-name').textContent = `${state.user?.username || 'You'} (You)`;
+      document.getElementById('pvp-opp-name').textContent = state.pvpOppName;
+      document.getElementById('pvp-me-score').textContent = '0';
+      document.getElementById('pvp-opp-score').textContent = '0';
+      document.getElementById('pvp-me-bar').style.width = '0%';
+      document.getElementById('pvp-opp-bar').style.width = '0%';
+
+      setPvPSubView('pvp-battle-view');
+      renderPvPRound();
+
+      let botProgress = 0;
+      state.pvpBotInterval = setInterval(() => {
+        botProgress++;
+        const botGotIt = Math.random() > 0.28;
+        if (botGotIt) {
+          state.pvpOppScore += randInt(110, 145);
+        }
+        document.getElementById('pvp-opp-score').textContent = state.pvpOppScore;
+        document.getElementById('pvp-opp-bar').style.width = `${(botProgress / 5) * 100}%`;
+
+        if (botProgress >= 5) {
+          clearInterval(state.pvpBotInterval);
+          if (state.pvpRound >= 5) finishPvPMatch();
+        }
+      }, 3600);
+    };
+
+    function renderPvPRound() {
+      if (state.pvpRound >= 5) {
+        if (state.pvpIsBot) finishPvPMatch();
+        return;
+      }
+
+      const q = state.pvpQuestions[state.pvpRound];
+      state.pvpRoundStartTime = Date.now();
+      document.getElementById('pvp-round-num').textContent = state.pvpRound + 1;
+      document.getElementById('pvp-q-topic').textContent = q.topicName;
+      document.getElementById('pvp-question-text').textContent = q.prompt;
+
+      const grid = document.getElementById('pvp-options-grid');
+      grid.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 bg-slate-50 dark:bg-slate-800/60 text-left font-bold text-sm transition flex items-center gap-2.5';
+        btn.innerHTML = `<span class="w-6 h-6 rounded-md bg-white dark:bg-slate-700 flex items-center justify-center text-xs font-extrabold text-indigo-600">${['A','B','C','D'][idx]}</span><span class="font-mono">${opt}</span>`;
+        btn.onclick = () => submitPvPAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    async function submitPvPAnswer(choice, btn) {
+      const q = state.pvpQuestions[state.pvpRound];
+      const isCorrect = normalizeMathStr(choice) === normalizeMathStr(q.answer);
+      const elapsedSec = (Date.now() - state.pvpRoundStartTime) / 1000;
+      const speedBonus = Math.max(0, Math.round(50 - elapsedSec * 5));
+
+      document.querySelectorAll('#pvp-options-grid button').forEach(b => (b.disabled = true));
+
+      if (isCorrect) {
+        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60');
+        state.pvpMyScore += 100 + speedBonus;
+      } else {
+        btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60');
+      }
+
+      state.pvpRound++;
+      document.getElementById('pvp-me-score').textContent = state.pvpMyScore;
+      document.getElementById('pvp-me-bar').style.width = `${(state.pvpRound / 5) * 100}%`;
+
+      if (!state.pvpIsBot && state.pvpMatchId && state.user) {
+        try {
+          const matchRef = doc(db, 'matches', state.pvpMatchId);
+          const snap = await getDoc(matchRef);
+          if (snap.exists()) {
+            const d = snap.data();
+            const isP1 = d.player1?.uid === state.user.uid;
+            const field = isP1 ? 'player1' : 'player2';
+            await updateDoc(matchRef, {
+              [`${field}.score`]: state.pvpMyScore,
+              [`${field}.progress`]: state.pvpRound
+            });
+          }
+        } catch (_) {}
+      }
+
+      setTimeout(() => {
+        if (state.pvpRound < 5) {
+          renderPvPRound();
+        } else {
+          document.getElementById('pvp-question-text').textContent = 'Finished! Waiting for opponent...';
+          document.getElementById('pvp-options-grid').innerHTML = '';
+          if (state.pvpIsBot) finishPvPMatch();
+        }
+      }, 450);
+    }
+
+    function finishPvPMatch() {
+      clearInterval(state.pvpBotInterval);
+      if (state.pvpUnsubscribe) {
+        state.pvpUnsubscribe();
+        state.pvpUnsubscribe = null;
+      }
+
+      const won = state.pvpMyScore >= state.pvpOppScore;
+      if (won) {
+        state.wins++;
+        state.xp += 75;
+      } else {
+        state.xp += 25;
+      }
+      state.level = Math.floor(state.xp / 100) + 1;
+      updateStatsUI();
+      syncProgressToFirestore();
+      loadGradeLeaderboard();
+
+      document.getElementById('pvp-result-emoji').textContent = won ? '🏆' : '🥈';
+      document.getElementById('pvp-result-title').textContent = won ? 'Grade Duel Victory! +75 XP' : 'Close Match! +25 XP';
+      document.getElementById('pvp-result-subtitle').textContent = `Final Score: You ${state.pvpMyScore} pts vs. ${state.pvpOppName} ${state.pvpOppScore} pts`;
+      setPvPSubView('pvp-result-view');
+    }
+
+    window.cancelMatchmaking = function() {
+      if (state.pvpUnsubscribe) state.pvpUnsubscribe();
+      setPvPSubView('pvp-lobby-view');
+    };
+
+    window.resetPvPToLobby = function() {
+      setPvPSubView('pvp-lobby-view');
+    };
+
+    window.loadGradeLeaderboard = async function() {
+      const list = document.getElementById('grade-leaderboard-list');
+      try {
+        const q = query(
+          collection(db, 'users'),
+          where('yearGroup', '==', state.year),
+          limit(10)
+        );
+        const snap = await getDocs(q);
+        const players = [];
+        snap.forEach(d => players.push(d.data()));
+        players.sort((a, b) => (b.xp || 0) - (a.xp || 0));
+
+        if (players.length === 0) {
+          list.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Be the first Year ${state.year} champion on the board!</div>`;
+          return;
+        }
+
+        list.innerHTML = players.slice(0, 5).map((p, idx) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-extrabold text-indigo-600 dark:text-indigo-400">#${idx + 1}</span>
+              <span class="font-bold truncate">${escapeHTML(p.username || 'Student')}</span>
+            </div>
+            <div class="font-mono text-[11px] font-bold text-slate-500 dark:text-slate-300 shrink-0">
+              ${p.wins || 0}W • ${p.xp || 0} XP
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        list.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Sign in to sync live Year ${state.year} rankings!</div>`;
+      }
+    };
+
+    // =========================================================================
+    // 8. FREE AI API KEY INTEGRATION (GEMINI FLASH / GROQ / OPENROUTER)
+    // =========================================================================
+    function updateAIStatusUI() {
+      const hasKey = Boolean(state.aiKey && state.aiKey.trim().length > 5);
+      const label = document.getElementById('ai-btn-label');
+      const pill = document.getElementById('ai-mode-pill');
+      if (hasKey) {
+        const names = { gemini: 'Gemini Flash AI', groq: 'Groq AI', openrouter: 'OpenRouter AI' };
+        label.textContent = names[state.aiProvider] || 'AI Active';
+        pill.textContent = `✨ ${names[state.aiProvider]}`;
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300';
+      } else {
+        label.textContent = 'Free AI Setup';
+        pill.textContent = 'Built-in Tutor';
+        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+      }
+    }
+
+    window.openAISettingsModal = function() {
+      document.getElementById('ai-provider-select').value = state.aiProvider;
+      document.getElementById('ai-api-key-input').value = state.aiKey;
+      updateAIProviderHint();
+      document.getElementById('ai-settings-modal').classList.remove('hidden');
+    };
+
+    window.closeAISettingsModal = function() {
+      document.getElementById('ai-settings-modal').classList.add('hidden');
+    };
+
+    window.updateAIProviderHint = function() {
+      const p = document.getElementById('ai-provider-select').value;
+      const guide = document.getElementById('ai-provider-guide');
+      if (p === 'gemini') {
+        guide.innerHTML = 'Get a 100% free key (no credit card) at <strong>aistudio.google.com</strong> → Click <em>"Create API Key"</em>.';
+      } else if (p === 'groq') {
+        guide.innerHTML = 'Get an ultra-fast free tier key at <strong>console.groq.com/keys</strong> → Powered by Llama 3.3 70B.';
+      } else {
+        guide.innerHTML = 'Get a free key at <strong>openrouter.ai/keys</strong> → Automatically routes to <code>:free</code> models at zero cost.';
+      }
+    };
+
+    window.saveAISettings = function() {
+      state.aiProvider = document.getElementById('ai-provider-select').value;
+      state.aiKey = document.getElementById('ai-api-key-input').value.trim();
+      localStorage.setItem('mq_ai_provider', state.aiProvider);
+      localStorage.setItem('mq_ai_key', state.aiKey);
+      updateAIStatusUI();
+      closeAISettingsModal();
+      const buddy = STUDY_BUDDIES[state.year];
+      appendBuddyMessage(buddy.name, state.aiKey ? '✨ Free AI Tutor connected! Ask me any math question for a full step-by-step walkthrough.' : 'Switched back to the built-in offline math tutor.');
+    };
+
+    window.clearAIKey = function() {
+      state.aiKey = '';
+      localStorage.removeItem('mq_ai_key');
+      document.getElementById('ai-api-key-input').value = '';
+      updateAIStatusUI();
+    };
+
+    async function callFreeAITutor(userPrompt) {
+      const buddy = STUDY_BUDDIES[state.year];
+      const systemInstruction = `You are ${buddy.name}, a friendly, encouraging Year ${state.year} student study buddy on MathQuest Academy. Keep explanations clear, concise (under 110 words), age-appropriate for Year ${state.year}, and show step-by-step math reasoning.`;
+
+      if (state.aiProvider === 'gemini') {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.aiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `${systemInstruction}\n\nStudent asks: ${userPrompt}` }] }]
+          })
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message);
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Let us break that down step by step!';
+      }
+
+      if (state.aiProvider === 'groq') {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${state.aiKey}`
+          },
+          body: JSON.stringify({
+            model: 'llama-3.3-70b-versatile',
+            messages: [
+              { role: 'system', content: systemInstruction },
+              { role: 'user', content: userPrompt }
+            ],
+            max_tokens: 240
+          })
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error.message);
+        return data.choices?.[0]?.message?.content || 'Let us solve this together!';
+      }
+
+      // OpenRouter Free Tier
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${state.aiKey}`
+        },
+        body: JSON.stringify({
+          model: 'google/gemma-3-27b-it:free',
+          messages: [
+            { role: 'system', content: systemInstruction },
+            { role: 'user', content: userPrompt }
+          ]
+        })
+      });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+      return data.choices?.[0]?.message?.content || 'Here is how to solve it!';
+    }
+
+    window.explainCurrentWithAI = async function() {
+      const buddy = STUDY_BUDDIES[state.year];
+      const q = state.currentQuestion;
+      if (!q) return;
+
+      if (!state.aiKey) {
+        appendBuddyMessage(buddy.name, `📘 Step-by-Step Guide: ${q.hint} (${q.formula}). Want full AI explanations? Click "Free AI Setup" in the top bar!`);
+        return;
+      }
+
+      appendBuddyMessage(buddy.name, '✨ Thinking through the steps...');
+      try {
+        const reply = await callFreeAITutor(`Explain how to solve this Year ${state.year} problem without giving away the final number immediately if possible, or show clear steps: "${q.prompt}"`);
+        appendBuddyMessage(`${buddy.name} (AI)`, reply);
+      } catch (err) {
+        appendBuddyMessage(buddy.name, `⚠️ AI API note: ${err.message}. Falling back to built-in hint: ${q.hint}`);
+      }
+    };
+
+    // =========================================================================
+    // 9. STUDY BUDDY INTERACTIVE DESK & SAFE EXPRESSION EVALUATOR
+    // =========================================================================
+    function appendBuddyMessage(sender, text, isUser = false) {
+      const log = document.getElementById('buddy-chat-log');
+      const bubble = document.createElement('div');
+      bubble.className = `p-2.5 rounded-xl leading-relaxed animate-pop ${
+        isUser
+          ? 'bg-indigo-600 text-white ml-6 text-right'
+          : 'bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 mr-4 shadow-2xs'
+      }`;
+      bubble.innerHTML = isUser
+        ? `<div class="text-[10px] font-bold opacity-75 mb-0.5">You</div><div>${escapeHTML(text)}</div>`
+        : `<div class="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 mb-0.5">${escapeHTML(sender)}</div><div class="whitespace-pre-line">${escapeHTML(text)}</div>`;
+      log.appendChild(bubble);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    window.clearBuddyChat = function() {
+      const buddy = STUDY_BUDDIES[state.year];
+      document.getElementById('buddy-chat-log').innerHTML = '';
+      appendBuddyMessage(buddy.name, `Fresh page! Ask me any math question or click Hint if you get stuck.`);
+    };
+
+    window.askBuddyForHint = function() {
+      const buddy = STUDY_BUDDIES[state.year];
+      if (!state.currentQuestion) return;
+      appendBuddyMessage(buddy.name, `💡 Hint: ${state.currentQuestion.hint}`);
+    };
+
+    window.askBuddyForFormula = function() {
+      const buddy = STUDY_BUDDIES[state.year];
+      if (!state.currentQuestion) return;
+      appendBuddyMessage(buddy.name, `📐 Key Rule: ${state.currentQuestion.formula}`);
+    };
+
+    // Modular hook invoked when specialized condition matches
+    function executeSecretFunction(payload = {}) {
+      const modal = document.getElementById('custom-extension-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+      }
+      if (typeof window.onCustomModuleTriggered === 'function') {
+        window.onCustomModuleTriggered(payload);
+      }
+    }
+    window.executeSecretFunction = executeSecretFunction;
+
+    window.closeCustomModal = function() {
+      document.getElementById('custom-extension-modal').classList.add('hidden');
+    };
+
+    function verifyCustomHookCondition(rawInput) {
+      if (state.year !== 4) return false;
+      const cleaned = rawInput
+        .toLowerCase()
+        .replace(/^(what\s+is|whats|what's|calculate|solve)\s+/i, '')
+        .replace(/[?\s]+/g, '')
+        .replace(/[×*]/g, 'x');
+      return cleaned === '24x54';
+    }
+
+    function safeEvalMath(expr) {
+      const sanitized = expr
+        .toLowerCase()
+        .replace(/^(what\s+is|whats|what's|calculate|solve|equals)\s+/i, '')
+        .replace(/\?/g, '')
+        .replace(/[×x]/g, '*')
+        .replace(/÷/g, '/')
+        .replace(/\^/g, '**')
+        .trim();
+
+      if (!/^[0-9+\-*/().\s]+$/.test(sanitized) || !/[0-9]/.test(sanitized)) {
+        return null;
+      }
+      try {
+        const result = Function(`"use strict"; return (${sanitized});`)();
+        if (typeof result === 'number' && Number.isFinite(result)) {
+          return Number.isInteger(result) ? result : Number(result.toFixed(6));
+        }
+      } catch (_) {
+        return null;
+      }
+      return null;
+    }
+
+    window.handleBuddyAsk = async function(e) {
+      e.preventDefault();
+      const input = document.getElementById('buddy-input');
+      const raw = input.value.trim();
+      if (!raw) return;
+      input.value = '';
+
+      const buddy = STUDY_BUDDIES[state.year];
+      appendBuddyMessage('You', raw, true);
+
+      if (verifyCustomHookCondition(raw)) {
+        setTimeout(() => {
+          appendBuddyMessage(buddy.name, `24 × 54 = 1,296!`);
+          executeSecretFunction({ buddy: buddy.name, year: state.year, query: raw });
+        }, 250);
+        return;
+      }
+
+      if (state.aiKey) {
+        try {
+          const aiReply = await callFreeAITutor(raw);
+          appendBuddyMessage(`${buddy.name} (AI)`, aiReply);
+          return;
+        } catch (err) {
+          // Graceful fallback to offline solver if key quota/network fails
+        }
+      }
+
+      const evaluated = safeEvalMath(raw);
+      setTimeout(() => {
+        if (evaluated !== null) {
+          appendBuddyMessage(buddy.name, `Let's work that out: ${raw.replace(/\?+$/, '')} = ${evaluated}. Need help breaking down the steps?`);
+        } else if (/hint|help|stuck|how/i.test(raw)) {
+          askBuddyForHint();
+        } else if (/formula|rule/i.test(raw)) {
+          askBuddyForFormula();
+        } else {
+          appendBuddyMessage(buddy.name, `Try typing an arithmetic problem (like "18 x 7"), or connect a free AI key in "Free AI Setup" for full conversational tutoring!`);
+        }
+      }, 220);
+    };
+
+    // =========================================================================
+    // 10. TIMER & THEME CONTROLS
+    // =========================================================================
+    window.toggleTimer = function() {
+      state.timerEnabled = !state.timerEnabled;
+      const disp = document.getElementById('timer-display');
+      if (state.timerEnabled) {
+        resetQuestionTimer();
+      } else {
+        clearInterval(state.timerInterval);
+        disp.textContent = 'Off';
+      }
+    };
+
+    function resetQuestionTimer() {
+      clearInterval(state.timerInterval);
+      if (!state.timerEnabled) return;
+      state.timerSeconds = 0;
+      const disp = document.getElementById('timer-display');
+      disp.textContent = '00:00';
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds++;
+        const mins = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+        const secs = String(state.timerSeconds % 60).padStart(2, '0');
+        disp.textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    window.toggleTheme = function() {
+      document.documentElement.classList.toggle('dark');
+    };
+
+    // =========================================================================
+    // 11. INITIALIZE APPLICATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initYearButtons();
+      renderTopicsSidebar();
+      updateControlsUI();
+      updateAIStatusUI();
+      updateBuddyUI(false);
+      nextQuestion();
+    });
+  </script>
+</body>
+</html>
