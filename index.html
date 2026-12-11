@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -44,26 +44,10 @@
     };
   </script>
   <style>
-    /* Custom scrollbar & smooth transitions */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.65); }
-    .math-fraction {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      vertical-align: middle;
-      margin: 0 4px;
-      font-size: 0.9em;
-    }
-    .math-fraction > span:first-child {
-      border-bottom: 2px solid currentColor;
-      padding: 0 4px 1px;
-    }
-    .math-fraction > span:last-child {
-      padding: 1px 4px 0;
-    }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.7); }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
@@ -73,29 +57,25 @@
   <!-- ======================================================================= -->
   <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 overflow-y-auto flex items-center justify-center p-4">
     <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-pop">
-      
+
       <!-- Left Brand Showcase Panel -->
       <div class="lg:col-span-5 bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-8 text-white flex flex-col justify-between relative overflow-hidden">
         <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
         <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-amber-300/15 blur-xl pointer-events-none"></div>
 
         <div>
-          <!-- Cute Owl Mascot Emblem -->
+          <!-- Pi the Math Owl Mascot Emblem -->
           <div class="w-20 h-20 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-2 shadow-xl mb-6 flex items-center justify-center">
             <svg viewBox="0 0 120 120" class="w-full h-full">
-              <!-- Graduation Cap -->
               <polygon points="60,8 106,26 60,42 14,26" fill="#1e1b4b" />
               <rect x="42" y="32" width="36" height="10" rx="4" fill="#312e81" />
               <line x1="96" y1="29" x2="102" y2="48" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
               <circle cx="102" cy="50" r="3.5" fill="#fbbf24" />
-              <!-- Owl Body & Ears -->
               <path d="M28 45 L22 30 L40 38 Z" fill="#6366f1" />
               <path d="M92 45 L98 30 L80 38 Z" fill="#6366f1" />
               <ellipse cx="60" cy="72" rx="36" ry="38" fill="#818cf8" />
               <ellipse cx="60" cy="78" rx="24" ry="26" fill="#e0e7ff" />
-              <!-- Belly Pi Symbol -->
               <text x="60" y="92" text-anchor="middle" fill="#4338ca" font-size="22" font-weight="900" font-family="Georgia, serif">π</text>
-              <!-- Big Cute Eyes + Glasses -->
               <circle cx="44" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
               <circle cx="76" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
               <line x1="58" y1="58" x2="62" y2="58" stroke="#1e1b4b" stroke-width="3.5" />
@@ -103,7 +83,6 @@
               <circle cx="74" cy="58" r="6.5" fill="#0f172a" />
               <circle cx="48" cy="55" r="2.2" fill="#ffffff" />
               <circle cx="76" cy="55" r="2.2" fill="#ffffff" />
-              <!-- Beak & Feet -->
               <polygon points="55,66 65,66 60,75" fill="#f59e0b" />
               <ellipse cx="45" cy="109" rx="8" ry="4" fill="#f59e0b" />
               <ellipse cx="75" cy="109" rx="8" ry="4" fill="#f59e0b" />
@@ -113,7 +92,7 @@
           <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide uppercase mb-3">100% Free & Unlimited</span>
           <h1 class="text-3xl font-extrabold tracking-tight leading-tight">MathQuest Academy</h1>
           <p class="text-indigo-100 text-sm mt-3 leading-relaxed">
-            Master Year 1–12 math with dedicated student study buddies, real-time 1v1 same-grade duels, and optional free AI tutoring.
+            Master Year 1–12 math with dedicated student study buddies, real-time 1v1 same-grade duels, XP Quest coins, and live classes.
           </p>
         </div>
 
@@ -123,19 +102,18 @@
             <span>Real-time 1v1 duels matched by your exact grade</span>
           </div>
           <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">🦉</span>
-            <span>12 Year-Group Study Buddies + Free AI Tutor</span>
+            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">🪙</span>
+            <span>Earn Quest Coins from XP & unlock Live Class characters</span>
           </div>
           <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">♾️</span>
-            <span>Zero daily caps, zero paywalls, unlimited practice</span>
+            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">🏫</span>
+            <span>Kahoot & Blooket-style Live Classrooms with 6-digit codes</span>
           </div>
         </div>
       </div>
 
       <!-- Right Auth Form Panel -->
       <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
-        <!-- Mode Switcher Tabs -->
         <div class="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 mb-6">
           <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
             Create Account
@@ -225,10 +203,12 @@
     </div>
   </div>
 
-  <!-- Top Navigation Header -->
+  <!-- ======================================================================= -->
+  <!-- STICKY TOP NAVIGATION HEADER                                            -->
+  <!-- ======================================================================= -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <!-- Brand with Cute Pi Owl Mascot Logo -->
+      <!-- Brand with Pi the Math Owl Mascot Logo -->
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-600 p-1 flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
           <svg viewBox="0 0 120 120" class="w-full h-full">
@@ -250,15 +230,19 @@
           </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-      <!-- Mode Navigation Switcher (Solo Practice vs Live Class vs 1v1 Grade Duel vs Teacher Setup) -->
+          <div class="font-black text-sm sm:text-base tracking-tight leading-none">MathQuest</div>
+          <div class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 tracking-wide uppercase mt-0.5">Years 1–12</div>
+        </div>
+      </div>
+
+      <!-- Mode Navigation Switcher -->
       <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
         <button id="nav-solo-btn" onclick="switchMainView('solo')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
           📚 Solo Study
         </button>
         <button id="nav-class-btn" onclick="switchMainView('class')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition flex items-center gap-1.5">
           <span>🏫 Live Class</span>
-          <span class="px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[9px] font-black">CODE</span>
+          <span class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[9px] font-black">CODE</span>
         </button>
         <button id="nav-pvp-btn" onclick="switchMainView('pvp')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition flex items-center gap-1.5">
           <span>⚔️ 1v1 Duel</span>
@@ -269,19 +253,19 @@
         </button>
       </div>
 
-      <!-- Progress / AI Settings / User Account Bar -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
-        <!-- Free AI Key Button -->
-        <button onclick="openAISettingsModal()" id="ai-status-btn" class="px-2.5 py-1.5 rounded-xl bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800/70 text-violet-700 dark:text-violet-300 text-xs font-bold hover:bg-violet-100 dark:hover:bg-violet-900/60 transition flex items-center gap-1.5" title="Configure Free AI API Key (Gemini / Groq / OpenRouter)">
-          <span>✨</span>
-          <span id="ai-btn-label" class="hidden sm:inline">Free AI Setup</span>
-      <!-- Progress / User Account Bar -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
+      <!-- Progress, Quest Coins, Profile & Theme Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
         <!-- Streak Badge -->
         <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold" title="Current Correct Streak">
           <span>🔥</span>
           <span id="streak-count">0</span>
         </div>
+
+        <!-- Quest Coins Pill (Opens Quest & Character Shop) -->
+        <button onclick="openQuestCharacterModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-yellow-50 dark:bg-yellow-950/50 border border-yellow-300/80 dark:border-yellow-700/60 text-yellow-700 dark:text-yellow-300 text-xs font-extrabold hover:bg-yellow-100 dark:hover:bg-yellow-900/50 transition" title="Quest Coins & Live Class Character Shop">
+          <span>🪙</span>
+          <span id="user-coins" class="font-mono">0</span>
+        </button>
 
         <!-- XP & Level -->
         <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
@@ -290,9 +274,9 @@
           <span class="font-mono"><span id="user-xp">0</span> XP</span>
         </div>
 
-        <!-- User Profile Pill & Sign Out -->
-        <button onclick="handleSignOutClick()" id="user-profile-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-1.5 transition" title="Account & Sign Out">
-          <span class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-extrabold" id="user-avatar-initial">G</span>
+        <!-- Profile & Character Button -->
+        <button onclick="openQuestCharacterModal()" id="user-profile-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-1.5 transition" title="Quest Progress, Character Shop & Account">
+          <span id="header-char-emoji" class="text-sm leading-none">🦉</span>
           <span id="header-username" class="max-w-[80px] truncate hidden sm:inline">Guest</span>
         </button>
 
@@ -306,33 +290,23 @@
 
     <!-- Mobile View Switcher Bar -->
     <div class="flex md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 gap-1.5 overflow-x-auto">
-      <button id="mob-solo-btn" onclick="switchMainView('solo')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white shrink-0">
-        📚 Solo
-      </button>
-      <button id="mob-class-btn" onclick="switchMainView('class')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">
-        🏫 Class
-      </button>
-      <button id="mob-pvp-btn" onclick="switchMainView('pvp')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">
-        ⚔️ 1v1
-      </button>
-      <button id="mob-teacher-btn" onclick="switchMainView('teacher')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">
-        👩‍🏫 Teacher
-      </button>
+      <button id="mob-solo-btn" onclick="switchMainView('solo')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white shrink-0">📚 Solo</button>
+      <button id="mob-class-btn" onclick="switchMainView('class')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">🏫 Class</button>
+      <button id="mob-pvp-btn" onclick="switchMainView('pvp')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">⚔️ 1v1</button>
+      <button id="mob-teacher-btn" onclick="switchMainView('teacher')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">👩‍🏫 Teacher</button>
     </div>
   </header>
 
-  <!-- Year Group & Difficulty Selector Strip -->
+  <!-- ======================================================================= -->
+  <!-- YEAR GROUP & DIFFICULTY SELECTOR STRIP                                  -->
+  <!-- ======================================================================= -->
   <section class="bg-white dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-800 py-3">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-      <!-- Year Group Pills (1 to 12) -->
       <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
         <span class="text-xs font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Year Group:</span>
-        <div id="year-selector-container" class="flex items-center gap-1.5">
-          <!-- Dynamically populated Year 1 - Year 12 buttons -->
-        </div>
+        <div id="year-selector-container" class="flex items-center gap-1.5"></div>
       </div>
 
-      <!-- Difficulty & Input Mode Controls -->
       <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
         <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200/70 dark:border-slate-700/70">
           <button onclick="setDifficulty('easy')" data-diff="easy" class="diff-btn px-3 py-1 rounded-lg text-xs font-bold transition">Easy</button>
@@ -340,11 +314,11 @@
           <button onclick="setDifficulty('hard')" data-diff="hard" class="diff-btn px-3 py-1 rounded-lg text-xs font-bold transition">Hard</button>
         </div>
 
-        <button id="mode-toggle-btn" onclick="toggleAnswerMode()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition flex items-center gap-1.5" title="Switch between Multiple Choice and Type Answer">
+        <button id="mode-toggle-btn" onclick="toggleAnswerMode()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
           <span id="mode-label">Mode: Multiple Choice</span>
         </button>
 
-        <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition flex items-center gap-1 text-xs font-semibold" title="Toggle Challenge Timer">
+        <button id="timer-toggle-btn" onclick="toggleTimer()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition flex items-center gap-1 text-xs font-semibold">
           <span>⏱️</span>
           <span id="timer-display" class="font-mono">Off</span>
         </button>
@@ -352,22 +326,21 @@
     </div>
   </section>
 
-  <!-- Main Content Grid -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <!-- ======================================================================= -->
+  <!-- MAIN 3-COLUMN WORKSPACE GRID                                            -->
+  <!-- ======================================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-    <!-- Left Column: Math Topics Sidebar (3 cols on lg) -->
+    <!-- Left Column: Math Topics & Stats (3 cols) -->
     <aside class="lg:col-span-3 flex flex-col gap-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
         <div class="flex items-center justify-between mb-3">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Math Sections</h2>
-          <span id="topic-year-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Year 1</span>
+          <span id="topic-year-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Year 4</span>
         </div>
-        <nav id="topic-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5">
-          <!-- Populated dynamically -->
-        </nav>
+        <nav id="topic-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5"></nav>
       </div>
 
-      <!-- Quick Accuracy & PvP Record Card -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">Student Stats</h3>
         <div class="grid grid-cols-3 gap-2 text-center">
@@ -387,17 +360,16 @@
       </div>
     </aside>
 
-    <!-- Center Column: Active Quiz Arena OR Live Class OR 1v1 Multiplayer OR Teacher Setup (5 cols on lg) -->
+    <!-- Center Column: Active Arena (5 cols) -->
     <section class="lg:col-span-5 flex flex-col gap-4">
-      
+
       <!-- VIEW A: SOLO PRACTICE QUIZ CARD -->
-      <div id="quiz-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-1 flex flex-col justify-between relative overflow-hidden">
-        <!-- Top Metadata Bar -->
+      <div id="quiz-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex items-center gap-2">
               <span id="current-topic-pill" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60">
-                Addition & Subtraction
+                Mixed Challenge
               </span>
               <span id="current-diff-pill" class="px-2.5 py-1 rounded-full text-xs font-bold capitalize bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
                 Easy
@@ -406,28 +378,19 @@
             <span class="text-xs font-mono text-slate-400">Q#<span id="question-number">1</span></span>
           </div>
 
-          <!-- Visual Diagram Area (Used for Angles, Geometry, Trig triangles, Fractions) -->
-          <div id="visual-diagram-box" class="hidden mb-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex items-center justify-center">
-            <!-- Dynamic SVG diagrams injected here -->
-          </div>
+          <div id="visual-diagram-box" class="hidden mb-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/70 flex items-center justify-center"></div>
 
-          <!-- Question Prompt -->
           <div class="my-4">
-            <p id="question-subtext" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Solve the problem below:</p>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Solve the problem below:</p>
             <div id="question-text" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">
               Loading question...
             </div>
           </div>
         </div>
 
-        <!-- Answer Area -->
         <div class="mt-4">
-          <!-- Multiple Choice Grid -->
-          <div id="mc-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- 4 options injected here -->
-          </div>
+          <div id="mc-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-          <!-- Direct Input Form -->
           <form id="typed-answer-form" onsubmit="submitTypedAnswer(event)" class="hidden flex flex-col sm:flex-row gap-2.5">
             <input id="typed-answer-input" type="text" autocomplete="off" placeholder="Enter your answer..." class="flex-1 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-base font-bold" />
             <button type="submit" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition">
@@ -435,7 +398,6 @@
             </button>
           </form>
 
-          <!-- Feedback Banner -->
           <div id="feedback-banner" class="hidden mt-4 p-4 rounded-xl border animate-pop">
             <div class="flex items-start justify-between gap-3">
               <div>
@@ -449,14 +411,13 @@
           </div>
         </div>
 
-        <!-- Bottom Action Strip -->
         <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-3">
             <button onclick="askBuddyForHint()" class="inline-flex items-center gap-1 font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
               <span>💡</span> Hint
             </button>
             <button onclick="explainCurrentWithAI()" class="inline-flex items-center gap-1 font-bold text-violet-600 dark:text-violet-400 hover:underline">
-              <span>✨</span> Step-by-Step AI Explain
+              <span>✨</span> Step-by-Step Explain
             </button>
           </div>
           <button onclick="skipQuestion()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-semibold transition">
@@ -465,20 +426,19 @@
         </div>
       </div>
 
-      <!-- VIEW D: KAHOOT / BLOOKET-STYLE LIVE CLASS ARENA (JOIN CODE + LIVE LEADERBOARD) -->
-      <div id="live-class-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-1 flex flex-col justify-between">
-        <!-- Join / Host Entry Screen -->
+      <!-- VIEW B: KAHOOT / BLOOKET-STYLE LIVE CLASS ARENA -->
+      <div id="live-class-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
         <div id="class-join-view" class="space-y-4">
           <div class="flex items-center justify-between">
             <div>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 uppercase">Whole-Class Live Mode</span>
-              <h2 class="text-xl font-extrabold mt-1">Join or Host a Live Class</h2>
+              <h2 class="text-xl font-extrabold mt-1">Join a Live Class</h2>
             </div>
             <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl">🏫</div>
           </div>
 
           <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Blooket & Kahoot-style class game! Enter a <strong>6-digit Join Code</strong> and your student name to join your class, or launch a live room right now.
+            Enter a <strong>6-digit Join Code</strong> and your player name to jump into the live class with your equipped character!
           </p>
 
           <form onsubmit="joinLiveClassByCode(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
@@ -498,16 +458,16 @@
           </form>
 
           <div class="flex items-center justify-between pt-1">
-            <span class="text-[11px] text-slate-400">Are you a teacher running the lesson?</span>
+            <button type="button" onclick="openQuestCharacterModal()" class="text-xs font-extrabold text-amber-600 dark:text-amber-400 hover:underline">
+              🪙 Change Equipped Character →
+            </button>
             <button type="button" onclick="switchMainView('teacher')" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">
-              Open Teacher Setup & Create Code →
+              Host Class (Teacher Setup) →
             </button>
           </div>
         </div>
 
-        <!-- Live Class Lobby / Active Question / Podium Screen -->
-        <div id="class-active-view" class="hidden flex-1 flex flex-col justify-between space-y-4">
-          <!-- Compact Lobby / Status Preview inside card (syncs with full-screen arena) -->
+        <div id="class-active-view" class="hidden flex-col justify-between space-y-4">
           <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between gap-3">
             <div>
               <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-100">Active Live Class</div>
@@ -518,15 +478,14 @@
             </button>
           </div>
           <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-            <span id="active-class-meta">Year 4 • Mixed</span>
+            <span id="active-class-meta">Year 4 • Mixed Challenge</span>
             <button type="button" onclick="leaveLiveClassRoom()" class="font-bold text-rose-500 hover:underline">Leave Room</button>
           </div>
         </div>
       </div>
 
-      <!-- VIEW B: 1v1 SAME-GRADE MULTIPLAYER ARENA -->
-      <div id="pvp-arena-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-1 flex flex-col justify-between">
-        <!-- PvP Lobby State -->
+      <!-- VIEW C: 1v1 SAME-GRADE MULTIPLAYER ARENA -->
+      <div id="pvp-arena-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-col justify-between">
         <div id="pvp-lobby-view" class="space-y-5">
           <div class="flex items-center justify-between">
             <div>
@@ -537,7 +496,7 @@
           </div>
 
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Race another student in <strong>Year <span class="pvp-year-label">4</span></strong> across 5 synchronized math challenges! Faster answers earn bonus points. Unlimited matches!
+            Race another student in <strong>Year <span class="pvp-year-label">4</span></strong> across 5 synchronized math challenges! Faster answers earn bonus points.
           </p>
 
           <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-3">
@@ -549,7 +508,6 @@
             </button>
           </div>
 
-          <!-- Same-Grade Live Leaderboard -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">🏆 Year <span class="pvp-year-label">4</span> Top Students</h3>
@@ -561,11 +519,8 @@
           </div>
         </div>
 
-        <!-- PvP Searching Radar State -->
         <div id="pvp-searching-view" class="hidden py-10 text-center space-y-4">
-          <div class="w-20 h-20 mx-auto rounded-full bg-indigo-600/15 border-2 border-indigo-500 flex items-center justify-center text-3xl animate-pulse-ring">
-            📡
-          </div>
+          <div class="w-20 h-20 mx-auto rounded-full bg-indigo-600/15 border-2 border-indigo-500 flex items-center justify-center text-3xl animate-pulse-ring">📡</div>
           <div>
             <h3 class="text-lg font-extrabold">Searching Year <span class="pvp-year-label">4</span> Lobby...</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Waiting for another Year <span class="pvp-year-label">4</span> challenger to join...</p>
@@ -574,15 +529,11 @@
             <button onclick="startBotPracticeDuel()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">
               🤖 Play Year <span class="pvp-year-label">4</span> Bot Instead
             </button>
-            <button onclick="cancelMatchmaking()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-80 transition">
-              Cancel
-            </button>
+            <button onclick="cancelMatchmaking()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-80 transition">Cancel</button>
           </div>
         </div>
 
-        <!-- PvP Active Battle State -->
-        <div id="pvp-battle-view" class="hidden flex-1 flex flex-col justify-between space-y-4">
-          <!-- Scoreboard Header -->
+        <div id="pvp-battle-view" class="hidden flex-col justify-between space-y-4">
           <div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
             <div>
               <div class="flex items-center justify-between text-xs font-extrabold">
@@ -604,39 +555,30 @@
             </div>
           </div>
 
-          <!-- Battle Question -->
           <div>
             <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
               <span>DUEL ROUND <span id="pvp-round-num">1</span> / 5</span>
               <span id="pvp-q-topic" class="text-indigo-500">Math</span>
             </div>
-            <div id="pvp-question-text" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white my-3">
-              Loading duel question...
-            </div>
+            <div id="pvp-question-text" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white my-3">Loading duel question...</div>
           </div>
 
-          <!-- Battle Options -->
           <div id="pvp-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- PvP Match Summary State -->
         <div id="pvp-result-view" class="hidden py-6 text-center space-y-4">
           <div id="pvp-result-emoji" class="text-5xl">🏆</div>
           <h3 id="pvp-result-title" class="text-2xl font-extrabold">Victory!</h3>
           <p id="pvp-result-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
           <div class="flex justify-center gap-3 pt-2">
-            <button onclick="resetPvPToLobby()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
-              Play Again
-            </button>
-            <button onclick="switchMainView('solo')" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold transition">
-              Back to Solo Study
-            </button>
+            <button onclick="resetPvPToLobby()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">Play Again</button>
+            <button onclick="switchMainView('solo')" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-extrabold transition">Back to Solo Study</button>
           </div>
         </div>
       </div>
 
-      <!-- VIEW E: TEACHER SETUP & LIVE CLASS CONSOLE -->
-      <div id="teacher-setup-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-1 flex flex-col justify-between space-y-5">
+      <!-- VIEW D: TEACHER SETUP CONSOLE -->
+      <div id="teacher-setup-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-col justify-between space-y-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -647,12 +589,10 @@
           </div>
 
           <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Create a Kahoot/Blooket-style live class room with a <strong>6-digit Join Code</strong> for your students and pick the Year Group, math section, and question count.
+            Generate a <strong>6-digit Join Code</strong> for your whole class and launch a full-screen live quiz session.
           </p>
 
-          <!-- Create Live Class Room Form -->
           <form onsubmit="createLiveClassRoom(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">1. Launch New Live Class</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
                 <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">Year Group</label>
@@ -704,56 +644,30 @@
 
     </section>
 
-    <!-- Right Column: Student Study Companion & Tutor Panel (4 cols on lg) -->
-            </div>
-            <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-              Reads <code>api_key / {doc} → api_key_id</code> automatically from Firestore and uses Groq model <code>openai/gpt-oss-120b</code>.
-            </p>
-            <div class="flex flex-wrap gap-2 pt-1">
-              <button type="button" onclick="fetchGroqKeyFromFirestore(true)" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-bold transition">
-                🔄 Reload from Firestore
-              </button>
-              <button type="button" onclick="openAISettingsModal()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-violet-300 dark:border-violet-700 text-violet-700 dark:text-violet-300 text-[11px] font-bold transition">
-                ⚙️ Edit / Override Key
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- Right Column: Student Study Companion & Free AI Tutor Panel (4 cols on lg) -->
+    <!-- Right Column: Student Study Companion & Tutor Panel (4 cols) -->
     <section class="lg:col-span-4 flex flex-col gap-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex-1 flex flex-col justify-between">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between">
         <div>
-          <!-- Study Buddy Profile Card -->
           <div id="buddy-header-card" class="p-4 rounded-2xl bg-gradient-to-br from-indigo-500/10 via-purple-500/10 to-pink-500/10 dark:from-indigo-500/20 dark:via-purple-500/15 dark:to-pink-500/10 border border-indigo-200/60 dark:border-indigo-700/40 flex items-center gap-4">
-            <div id="buddy-avatar-container" class="w-16 h-16 rounded-2xl shrink-0 shadow-md overflow-hidden bg-white dark:bg-slate-800 flex items-center justify-center border-2 border-white dark:border-slate-700">
-              <!-- Dynamic SVG Student Portrait -->
-            </div>
+            <div id="buddy-avatar-container" class="w-16 h-16 rounded-2xl shrink-0 shadow-md overflow-hidden bg-white dark:bg-slate-800 flex items-center justify-center border-2 border-white dark:border-slate-700"></div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <h2 id="buddy-name" class="font-extrabold text-lg text-slate-900 dark:text-white truncate">Maddy</h2>
-                <span id="buddy-year-tag" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white shrink-0">Year 1</span>
+                <h2 id="buddy-name" class="font-extrabold text-lg text-slate-900 dark:text-white truncate">Luke</h2>
+                <span id="buddy-year-tag" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-indigo-600 text-white shrink-0">Year 4</span>
               </div>
-              <p id="buddy-specialty" class="text-xs font-semibold text-indigo-600 dark:text-indigo-300 mt-0.5">Counting & Number Bonds Pro</p>
-              <p id="buddy-tagline" class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">"Let's count step by step—you've got this!"</p>
+              <p id="buddy-specialty" class="text-xs font-semibold text-indigo-600 dark:text-indigo-300 mt-0.5">Multi-Digit Math & Angles</p>
+              <p id="buddy-tagline" class="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">"What's up! I'm Luke. Ask me any math problem while we study!"</p>
             </div>
           </div>
 
-          <!-- Interactive Study Feed / Chat Log -->
           <div class="mt-4">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Study Desk with <span class="buddy-name-inline">Maddy</span></span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Study Desk with <span class="buddy-name-inline">Luke</span></span>
               <button onclick="clearBuddyChat()" class="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">Clear</button>
             </div>
-            <div id="buddy-chat-log" class="h-60 sm:h-64 overflow-y-auto space-y-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm">
-              <!-- Messages appear here -->
-            </div>
+            <div id="buddy-chat-log" class="h-60 sm:h-64 overflow-y-auto space-y-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm"></div>
           </div>
 
-          <!-- Quick Study Prompts -->
           <div class="mt-3 flex flex-wrap gap-1.5">
             <button onclick="askBuddyForHint()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-semibold transition border border-slate-200/70 dark:border-slate-700/70">
               💡 Hint
@@ -767,17 +681,16 @@
           </div>
         </div>
 
-        <!-- Study Helper Input Box -->
         <form id="buddy-ask-form" onsubmit="handleBuddyAsk(event)" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
           <label for="buddy-input" class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
-            Ask <span class="buddy-name-inline">Maddy</span> a math problem or question
+            Ask <span class="buddy-name-inline">Luke</span> a math problem or question
           </label>
           <div class="flex gap-2">
             <input
               id="buddy-input"
               type="text"
               autocomplete="off"
-              placeholder="e.g. 12 x 8, explain fractions, or ask AI..."
+              placeholder="e.g. 12 x 8, explain fractions..."
               class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs sm:text-sm"
             />
             <button type="submit" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition shadow-sm shrink-0">
@@ -794,7 +707,6 @@
   <!-- FULL-SCREEN DEDICATED LIVE CLASS ARENA (KAHOOT / BLOOKET STYLE)       -->
   <!-- ======================================================================= -->
   <div id="fullscreen-class-arena" class="hidden fixed inset-0 z-50 w-screen h-screen bg-slate-950 text-white flex flex-col justify-between overflow-y-auto p-4 sm:p-8">
-    <!-- Top Arena Bar -->
     <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
       <div class="flex items-center gap-4">
         <div class="px-4 py-2 rounded-2xl bg-indigo-600/25 border border-indigo-400/40">
@@ -822,14 +734,13 @@
       </div>
     </div>
 
-    <!-- Center Stage: Lobby / Active Question / Final Podium -->
     <div class="max-w-5xl w-full mx-auto my-auto py-6 flex-1 flex flex-col justify-center">
       <!-- Lobby Stage -->
       <div id="fs-stage-lobby" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
         <div>
           <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Live Classroom Lobby</span>
           <h2 class="text-2xl sm:text-4xl font-black mt-3">Students Joined: <span id="fs-roster-count" class="text-indigo-400">0</span></h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Share the 6-digit Join Code above so everyone can join in.</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Share the 6-digit Join Code above so everyone can join with their character.</p>
         </div>
         <div id="fs-roster-pills" class="flex flex-wrap justify-center gap-2 min-h-[44px]"></div>
         <div id="fs-host-controls" class="hidden pt-2 flex flex-wrap justify-center gap-3">
@@ -850,10 +761,7 @@
         </div>
 
         <div id="fs-q-prompt" class="text-2xl sm:text-4xl font-black text-white leading-tight text-center py-2"></div>
-
         <div id="fs-q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-
-        <!-- Feedback & 2-Second Wrong-Answer Cooldown Banner -->
         <div id="fs-q-feedback" class="hidden p-4 rounded-2xl text-sm font-extrabold text-center"></div>
 
         <div id="fs-host-next-wrap" class="hidden pt-2 flex justify-center">
@@ -879,7 +787,6 @@
       </div>
     </div>
 
-    <!-- Bottom Live Leaderboard Strip -->
     <div class="max-w-6xl w-full mx-auto pt-4 border-t border-slate-800">
       <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">🏆 Live Class Standings</div>
       <div id="fs-leaderboard-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
@@ -887,7 +794,60 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- SECRET / HIDDEN CONFIGURATION & SYSTEM PANEL (TRIGGERED VIA LUKE 24x54) -->
+  <!-- PROFILE, XP QUEST PATH & LIVE CLASS CHARACTER SHOP MODAL                -->
+  <!-- ======================================================================= -->
+  <div id="quest-character-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-6 shadow-2xl animate-pop my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <div id="modal-char-preview" class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-2xl shadow-inner">🦉</div>
+          <div>
+            <h3 id="modal-profile-title" class="font-extrabold text-lg text-slate-900 dark:text-white">Student Profile & Quest</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Earn Quest Coins from XP and equip characters for Live Classes!</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="px-3 py-1.5 rounded-full bg-yellow-100 dark:bg-yellow-950 text-yellow-700 dark:text-yellow-300 text-xs font-black">
+            🪙 <span id="modal-coins-count" class="font-mono">0</span> Coins
+          </div>
+          <button onclick="closeQuestCharacterModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-2xl font-bold leading-none px-1">&times;</button>
+        </div>
+      </div>
+
+      <!-- XP Quest Progress Bar & Milestones -->
+      <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-indigo-50 via-violet-50 to-amber-50 dark:from-indigo-950/50 dark:via-violet-950/40 dark:to-amber-950/30 border border-indigo-200/70 dark:border-indigo-800/60">
+        <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
+          <span>🗺️ XP Quest Track — Total XP: <span id="quest-total-xp" class="font-mono text-indigo-600 dark:text-indigo-400">0</span></span>
+          <span id="quest-next-label" class="text-amber-600 dark:text-amber-400">Next Milestone: 50 XP (+25 🪙)</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-white/80 dark:bg-slate-800 overflow-hidden border border-indigo-200/50 dark:border-slate-700">
+          <div id="quest-progress-bar" class="h-full bg-gradient-to-r from-indigo-600 via-violet-500 to-amber-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div id="quest-milestones-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-[11px]"></div>
+      </div>
+
+      <!-- Character Shop Grid -->
+      <div class="mt-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">🎭 Live Class Characters</h4>
+          <span class="text-[11px] text-slate-400">Shown next to your name in Live Classes</span>
+        </div>
+        <div id="character-shop-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <button type="button" onclick="closeQuestCharacterModal(); handleSignOutClick();" class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 text-xs font-extrabold hover:bg-rose-100 transition">
+          Sign Out / Switch Account
+        </button>
+        <button type="button" onclick="closeQuestCharacterModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SECRET CONFIGURATION MODAL (TRIGGERED VIA YEAR 4 LUKE ASK "24 x 54")    -->
   <!-- ======================================================================= -->
   <div id="secret-config-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-pop text-xs">
@@ -939,29 +899,8 @@
     </div>
   </div>
 
-  <!-- Modular Extension Container (Hidden by default, invoked cleanly when triggered) -->
-  <div id="custom-extension-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-indigo-500/40 rounded-2xl max-w-md w-full p-6 shadow-2xl animate-pop">
-      <div class="flex items-center justify-between mb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-          <h3 class="font-extrabold text-base text-slate-900 dark:text-white">Special Module Activated</h3>
-        </div>
-        <button onclick="closeCustomModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-lg font-bold leading-none">&times;</button>
-      </div>
-      <div id="custom-extension-body" class="text-sm text-slate-600 dark:text-slate-300 space-y-3">
-        <p>Luke's custom hook has been triggered! Ready for your custom module or feature payload.</p>
-      </div>
-      <div class="mt-5 flex justify-end">
-        <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- ======================================================================= -->
-  <!-- FIREBASE SDK + APPLICATION LOGIC (ES MODULE)                            -->
+  <!-- FIREBASE SDK + COMPLETE APPLICATION LOGIC (ES MODULE)                   -->
   <!-- ======================================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -990,7 +929,6 @@
       increment
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-    // User's Firebase Configuration
     const firebaseConfig = {
       apiKey: "AIzaSyCy6XCLvdZwV6M8iOhUh_vXTkPbNYTzVTc",
       authDomain: "mathsquestacademy.firebaseapp.com",
@@ -1006,7 +944,7 @@
     const db = getFirestore(app);
 
     // =========================================================================
-    // 1. STUDENT STUDY BUDDIES (YEAR 1 TO YEAR 12)
+    // 1. YEAR 1–12 STUDY BUDDIES & BUYABLE LIVE CLASS CHARACTERS
     // =========================================================================
     const STUDY_BUDDIES = {
       1:  { name: 'Maddy',  year: 1,  color: '#f43f5e', bg: '#ffe4e6', hair: '#92400e', skin: '#fde68a', specialty: 'Counting & Number Bonds', tagline: "Hi! I'm Maddy! Let's count and add numbers together!" },
@@ -1022,6 +960,22 @@
       11: { name: 'Zara',   year: 11, color: '#d946ef', bg: '#fae8ff', hair: '#4a044e', skin: '#f5d0fe', specialty: 'Functions, Logs & Unit Circle', tagline: "Hey! I'm Zara. Let's sharpen your algebra and trig identities." },
       12: { name: 'Leo',    year: 12, color: '#eab308', bg: '#fef9c3', hair: '#1f2937', skin: '#fde68a', specialty: 'Calculus, Vectors & Integration', tagline: "Final year! I'm Leo—let's tackle derivatives, integrals, and exam prep." }
     };
+
+    const CLASS_CHARACTERS = [
+      { id: 'pi_owl',      name: 'Pi Owl',      emoji: '🦉', cost: 0,   vibe: 'Starter Scholar' },
+      { id: 'astro_fox',   name: 'Astro Fox',   emoji: '🦊', cost: 40,  vibe: 'Orbit Explorer' },
+      { id: 'dino_champ',  name: 'Dino Champ',  emoji: '🦖', cost: 80,  vibe: 'Roaring Solver' },
+      { id: 'wizard_cat',  name: 'Wizard Cat',  emoji: '🐱', cost: 130, vibe: 'Number Mage' },
+      { id: 'logic_bot',   name: 'Logic Bot',   emoji: '🤖', cost: 200, vibe: 'Turbo Circuit' },
+      { id: 'math_dragon', name: 'Math Dragon', emoji: '🐉', cost: 300, vibe: 'Grandmaster' }
+    ];
+
+    const QUEST_MILESTONES = [
+      { xp: 50,  reward: 25,  label: 'Scout (50 XP)' },
+      { xp: 150, reward: 50,  label: 'Solver (150 XP)' },
+      { xp: 300, reward: 90,  label: 'Pro (300 XP)' },
+      { xp: 500, reward: 150, label: 'Legend (500 XP)' }
+    ];
 
     function renderBuddySVG(buddy) {
       return `
@@ -1044,23 +998,23 @@
     // 2. CURRICULUM TOPICS DEFINITION
     // =========================================================================
     const TOPICS = [
-      { id: 'mixed',      name: 'Mixed Challenge',       icon: '🎲', minYear: 1 },
-      { id: 'addsub',     name: 'Addition & Subtraction',icon: '➕', minYear: 1 },
-      { id: 'times',      name: 'Times Tables & Mult.',  icon: '✖️', minYear: 1 },
-      { id: 'division',   name: 'Division & Factors',    icon: '➗', minYear: 2 },
-      { id: 'fractions',  name: 'Fractions & Percent',   icon: '🍰', minYear: 3 },
-      { id: 'angles',     name: 'Angles & Geometry',     icon: '📐', minYear: 3 },
-      { id: 'algebra',    name: 'Algebra & Equations',   icon: '🧮', minYear: 6 },
-      { id: 'trig',       name: 'Trigonometry',          icon: '📡', minYear: 8 },
-      { id: 'stats',      name: 'Probability & Stats',   icon: '📊', minYear: 4 },
-      { id: 'calculus',   name: 'Calculus & Functions',  icon: '∫',  minYear: 10 }
+      { id: 'mixed',      name: 'Mixed Challenge',        icon: '🎲', minYear: 1 },
+      { id: 'addsub',     name: 'Addition & Subtraction', icon: '➕', minYear: 1 },
+      { id: 'times',      name: 'Times Tables & Mult.',   icon: '✖️', minYear: 1 },
+      { id: 'division',   name: 'Division & Factors',     icon: '➗', minYear: 2 },
+      { id: 'fractions',  name: 'Fractions & Percent',    icon: '🍰', minYear: 3 },
+      { id: 'angles',     name: 'Angles & Geometry',      icon: '📐', minYear: 3 },
+      { id: 'algebra',    name: 'Algebra & Equations',    icon: '🧮', minYear: 6 },
+      { id: 'trig',       name: 'Trigonometry',           icon: '📡', minYear: 8 },
+      { id: 'stats',      name: 'Probability & Stats',    icon: '📊', minYear: 4 },
+      { id: 'calculus',   name: 'Calculus & Functions',   icon: '∫',  minYear: 10 }
     ];
 
     // =========================================================================
     // 3. APPLICATION STATE
     // =========================================================================
     const state = {
-      user: null, // { uid, username, email, role, isGuest }
+      user: null,
       role: 'student',
       year: 4,
       difficulty: 'easy',
@@ -1069,6 +1023,10 @@
       streak: 0,
       xp: 0,
       level: 1,
+      coins: 20,
+      claimedMilestones: [],
+      ownedCharacters: ['pi_owl'],
+      equippedCharacter: 'pi_owl',
       wins: 0,
       solved: 0,
       attempted: 0,
@@ -1078,13 +1036,11 @@
       timerEnabled: false,
       timerSeconds: 0,
       timerInterval: null,
-      // AI Config (Groq default + Firestore api_key / api_key_id)
       aiProvider: localStorage.getItem('mq_ai_provider') || 'groq',
       aiKey: localStorage.getItem('mq_ai_key') || '',
-      firestoreKeyLoaded: false,
       penaltyActive: false,
       penaltyTimer: null,
-      // Live Class (Kahoot/Blooket mode) State
+      // Live Class State
       activeClassCode: null,
       isClassHost: false,
       classPlayerId: null,
@@ -1093,7 +1049,7 @@
       classPlayersUnsubscribe: null,
       latestClassDoc: null,
       classAnsweredRound: -1,
-      // PvP Multiplayer State
+      // 1v1 PvP State
       pvpMatchId: null,
       pvpUnsubscribe: null,
       pvpBotInterval: null,
@@ -1106,9 +1062,33 @@
       pvpRoundStartTime: 0
     };
 
+    function getEquippedCharObj() {
+      return CLASS_CHARACTERS.find(c => c.id === state.equippedCharacter) || CLASS_CHARACTERS[0];
+    }
+
     // =========================================================================
-    // 4. FIREBASE AUTHENTICATION & USER PROFILE SYNC
+    // 4. AUTH TABS & FIREBASE AUTHENTICATION + PROFILE SYNC
     // =========================================================================
+    window.switchAuthTab = function(tab) {
+      const signupForm = document.getElementById('signup-form');
+      const signinForm = document.getElementById('signin-form');
+      const tabSignup = document.getElementById('tab-signup');
+      const tabSignin = document.getElementById('tab-signin');
+      document.getElementById('auth-error-box').classList.add('hidden');
+
+      if (tab === 'signup') {
+        signupForm.classList.remove('hidden');
+        signinForm.classList.add('hidden');
+        tabSignup.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+        tabSignin.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition';
+      } else {
+        signinForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        tabSignin.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
+        tabSignup.className = 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition';
+      }
+    };
+
     window.handleSignupRoleChange = function() {
       const role = document.getElementById('signup-role').value;
       const yearSelect = document.getElementById('signup-year');
@@ -1148,6 +1128,10 @@
           yearGroup,
           ageApprox: yearGroup + 5,
           xp: 0,
+          coins: 25,
+          claimedMilestones: [],
+          ownedCharacters: ['pi_owl'],
+          equippedCharacter: 'pi_owl',
           wins: 0,
           streak: 0,
           createdAt: serverTimestamp()
@@ -1186,6 +1170,10 @@
             email,
             yearGroup: 4,
             xp: 0,
+            coins: 25,
+            claimedMilestones: [],
+            ownedCharacters: ['pi_owl'],
+            equippedCharacter: 'pi_owl',
             wins: 0,
             streak: 0
           };
@@ -1205,7 +1193,7 @@
       const code = err?.code || '';
       if (code.includes('email-already-in-use')) return 'That email is already registered. Try signing in instead!';
       if (code.includes('invalid-credential') || code.includes('wrong-password') || code.includes('user-not-found')) return 'Incorrect email or password. Please try again.';
-      if (code.includes('operation-not-allowed')) return 'Email/Password sign-in is not enabled yet in your Firebase Console (Authentication → Sign-in method). You can click "Continue as Guest" below in the meantime!';
+      if (code.includes('operation-not-allowed')) return 'Email/Password sign-in is not enabled yet in your Firebase Console (Authentication → Sign-in method). Click "Continue as Guest" below!';
       return err?.message || 'Authentication error occurred.';
     }
 
@@ -1220,6 +1208,10 @@
         role: selectedRole,
         yearGroup: selectedYear,
         xp: 0,
+        coins: 25,
+        claimedMilestones: [],
+        ownedCharacters: ['pi_owl'],
+        equippedCharacter: 'pi_owl',
         wins: 0,
         streak: 0
       }, true);
@@ -1237,17 +1229,23 @@
       state.year = profile.yearGroup || 4;
       state.xp = profile.xp || 0;
       state.level = Math.floor(state.xp / 100) + 1;
+      state.coins = typeof profile.coins === 'number' ? profile.coins : 25;
+      state.claimedMilestones = Array.isArray(profile.claimedMilestones) ? profile.claimedMilestones : [];
+      state.ownedCharacters = Array.isArray(profile.ownedCharacters) && profile.ownedCharacters.length
+        ? profile.ownedCharacters
+        : ['pi_owl'];
+      state.equippedCharacter = profile.equippedCharacter || 'pi_owl';
       state.wins = profile.wins || 0;
       state.streak = profile.streak || 0;
 
       const roleBadge = state.role === 'teacher' ? '👩‍🏫 ' : '';
       document.getElementById('header-username').textContent = `${roleBadge}${state.user.username}`;
-      document.getElementById('user-avatar-initial').textContent = state.user.username.charAt(0).toUpperCase();
       if (!document.getElementById('class-player-name-input').value) {
         document.getElementById('class-player-name-input').value = state.user.username;
       }
       document.getElementById('auth-screen').classList.add('hidden');
 
+      checkQuestMilestones();
       updateControlsUI();
       updateStatsUI();
       updateBuddyUI(true);
@@ -1277,6 +1275,10 @@
               email: fbUser.email,
               yearGroup: 4,
               xp: 0,
+              coins: 25,
+              claimedMilestones: [],
+              ownedCharacters: ['pi_owl'],
+              equippedCharacter: 'pi_owl',
               wins: 0,
               streak: 0
             }, false);
@@ -1292,6 +1294,10 @@
       try {
         await updateDoc(doc(db, 'users', state.user.uid), {
           xp: state.xp,
+          coins: state.coins,
+          claimedMilestones: state.claimedMilestones,
+          ownedCharacters: state.ownedCharacters,
+          equippedCharacter: state.equippedCharacter,
           wins: state.wins,
           streak: state.streak,
           yearGroup: state.year
@@ -1302,7 +1308,103 @@
     }
 
     // =========================================================================
-    // 5. PROCEDURAL MATH QUESTION GENERATOR (SCALES YEAR 1 - 12 & DIFFICULTY)
+    // 5. XP QUEST COINS & CHARACTER SHOP
+    // =========================================================================
+    function checkQuestMilestones() {
+      let earnedBonus = 0;
+      for (const m of QUEST_MILESTONES) {
+        if (state.xp >= m.xp && !state.claimedMilestones.includes(m.xp)) {
+          state.claimedMilestones.push(m.xp);
+          state.coins += m.reward;
+          earnedBonus += m.reward;
+        }
+      }
+      if (earnedBonus > 0) {
+        const buddy = STUDY_BUDDIES[state.year];
+        appendBuddyMessage(buddy.name, `🗺️ Quest Milestone reached! You earned +${earnedBonus} 🪙 Coins for the Character Shop!`);
+      }
+    }
+
+    window.openQuestCharacterModal = function() {
+      renderQuestAndShopUI();
+      document.getElementById('quest-character-modal').classList.remove('hidden');
+    };
+
+    window.closeQuestCharacterModal = function() {
+      document.getElementById('quest-character-modal').classList.add('hidden');
+    };
+
+    function renderQuestAndShopUI() {
+      const charObj = getEquippedCharObj();
+      document.getElementById('modal-char-preview').textContent = charObj.emoji;
+      document.getElementById('modal-profile-title').textContent = `${state.user?.username || 'Student'} • Year ${state.year}`;
+      document.getElementById('modal-coins-count').textContent = state.coins;
+      document.getElementById('quest-total-xp').textContent = state.xp;
+
+      const maxQuestXP = QUEST_MILESTONES[QUEST_MILESTONES.length - 1].xp;
+      const pct = Math.min(100, Math.round((state.xp / maxQuestXP) * 100));
+      document.getElementById('quest-progress-bar').style.width = `${pct}%`;
+
+      const nextM = QUEST_MILESTONES.find(m => state.xp < m.xp);
+      document.getElementById('quest-next-label').textContent = nextM
+        ? `Next Quest: ${nextM.xp} XP (+${nextM.reward} 🪙)`
+        : 'All Quest Milestones Unlocked! 🏆';
+
+      document.getElementById('quest-milestones-list').innerHTML = QUEST_MILESTONES.map(m => {
+        const done = state.xp >= m.xp;
+        return `<div class="p-2 rounded-xl ${done ? 'bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300/60' : 'bg-white/70 dark:bg-slate-800/70 text-slate-500 border border-slate-200/60 dark:border-slate-700'} font-bold">
+          <div>${done ? '✅' : '🔒'} ${m.label}</div>
+          <div class="text-[10px] opacity-80">+${m.reward} Coins</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('character-shop-grid').innerHTML = CLASS_CHARACTERS.map(c => {
+        const owned = state.ownedCharacters.includes(c.id);
+        const equipped = state.equippedCharacter === c.id;
+        let actionBtn = '';
+        if (equipped) {
+          actionBtn = `<span class="inline-block px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">Equipped ✓</span>`;
+        } else if (owned) {
+          actionBtn = `<button type="button" onclick="equipClassCharacter('${c.id}')" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">Equip</button>`;
+        } else {
+          const canAfford = state.coins >= c.cost;
+          actionBtn = `<button type="button" onclick="buyClassCharacter('${c.id}')" ${canAfford ? '' : 'disabled'} class="px-3 py-1 rounded-lg ${canAfford ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed'} text-[11px] font-extrabold transition">Buy • ${c.cost} 🪙</button>`;
+        }
+
+        return `<div class="p-3.5 rounded-2xl border ${equipped ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40'} flex flex-col justify-between gap-2.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-xl bg-white dark:bg-slate-900 flex items-center justify-center text-2xl shadow-xs">${c.emoji}</div>
+            <div>
+              <div class="font-extrabold text-xs text-slate-900 dark:text-white">${c.name}</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">${c.vibe}</div>
+            </div>
+          </div>
+          <div class="flex justify-end">${actionBtn}</div>
+        </div>`;
+      }).join('');
+    }
+
+    window.buyClassCharacter = function(charId) {
+      const c = CLASS_CHARACTERS.find(item => item.id === charId);
+      if (!c || state.ownedCharacters.includes(charId) || state.coins < c.cost) return;
+      state.coins -= c.cost;
+      state.ownedCharacters.push(charId);
+      state.equippedCharacter = charId;
+      updateStatsUI();
+      renderQuestAndShopUI();
+      syncProgressToFirestore();
+    };
+
+    window.equipClassCharacter = function(charId) {
+      if (!state.ownedCharacters.includes(charId)) return;
+      state.equippedCharacter = charId;
+      updateStatsUI();
+      renderQuestAndShopUI();
+      syncProgressToFirestore();
+    };
+
+    // =========================================================================
+    // 6. PROCEDURAL MATH QUESTION GENERATOR (ALL 10 SECTIONS, YEARS 1–12)
     // =========================================================================
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
     const pickRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -1365,7 +1467,6 @@
       let b = randInt(allowNeg ? -Math.floor(max / 4) : 2, max);
       const isAdd = Math.random() > 0.45;
       if (!isAdd && !allowNeg && a < b) [a, b] = [b, a];
-
       const ans = isAdd ? a + b : a - b;
       const opStr = isAdd ? '+' : '−';
       const bFmt = b < 0 ? `(${b})` : b;
@@ -1374,9 +1475,7 @@
         prompt: `${a} ${opStr} ${bFmt} = ?`,
         answer: String(ans),
         options: generateDistractors(ans, true),
-        hint: isAdd
-          ? `Break the numbers into place values (hundreds, tens, ones) and add them step by step.`
-          : `Count up from ${bFmt} to ${a}, or subtract place values from right to left.`,
+        hint: isAdd ? `Add place values step by step.` : `Subtract carefully from right to left.`,
         explanation: `${a} ${opStr} ${bFmt} = ${ans}.`,
         formula: `a + b = c  |  a − b = d`
       };
@@ -1385,9 +1484,8 @@
     function genTimes(y, d, mult) {
       let maxA = y <= 2 ? 5 : y === 3 ? 10 : y === 4 ? 12 : y <= 6 ? 25 : 45;
       let maxB = y <= 2 ? 5 : y <= 4 ? 12 : y <= 6 ? 15 : 25;
-      if (d === 'medium') { maxA = Math.round(maxA * 1.25); }
+      if (d === 'medium') maxA = Math.round(maxA * 1.25);
       if (d === 'hard') { maxA = Math.round(maxA * 1.6); maxB = Math.round(maxB * 1.3); }
-
       const a = randInt(2, maxA);
       const b = randInt(2, maxB);
       const ans = a * b;
@@ -1396,9 +1494,9 @@
         prompt: `${a} × ${b} = ?`,
         answer: String(ans),
         options: generateDistractors(ans, true, [a * (b + 1), a * (b - 1), (a + 1) * b]),
-        hint: `Split ${b} into friendlier parts! For example, ${a} × ${Math.floor(b / 2)} + ${a} × ${b - Math.floor(b / 2)}.`,
-        explanation: `${a} groups of ${b} equals ${ans}.`,
-        formula: `a × b = b × a (Commutative Property)`
+        hint: `Break ${b} into smaller parts and multiply each by ${a}.`,
+        explanation: `${a} × ${b} = ${ans}.`,
+        formula: `a × b = b × a`
       };
     }
 
@@ -1412,8 +1510,8 @@
         prompt: `${dividend} ÷ ${divisor} = ?`,
         answer: String(quotient),
         options: generateDistractors(quotient, true, [quotient + 1, quotient - 1, divisor]),
-        hint: `Ask yourself: "${divisor} multiplied by what number gives ${dividend}?"`,
-        explanation: `Since ${divisor} × ${quotient} = ${dividend}, ${dividend} ÷ ${divisor} = ${quotient}.`,
+        hint: `How many groups of ${divisor} make ${dividend}?`,
+        explanation: `${dividend} ÷ ${divisor} = ${quotient}.`,
         formula: `Dividend ÷ Divisor = Quotient`
       };
     }
@@ -1431,24 +1529,23 @@
           prompt: `Simplify: ${n1}/${den} + ${n2}/${den}`,
           answer: ans,
           options: generateDistractors(ans, false, [`${sumN}/${den * 2}`, `${n1 + n2 + 1}/${den}`, `${Math.max(1, sumN - 1)}/${den}`, '1/2']),
-          hint: `The denominators are already the same (${den}), so add the numerators (${n1} + ${n2}) and simplify if possible.`,
-          explanation: `${n1}/${den} + ${n2}/${den} = ${sumN}/${den}${g > 1 ? ` = ${ans}` : ''}.`,
+          hint: `Add the numerators (${n1} + ${n2}) over ${den} and simplify.`,
+          explanation: `${n1}/${den} + ${n2}/${den} = ${ans}.`,
           formula: `a/c + b/c = (a + b)/c`
         };
-      } else {
-        const pct = pickRandom([10, 15, 20, 25, 30, 40, 50, 75]);
-        const base = randInt(2, 20) * 20;
-        const ans = (pct / 100) * base;
-        return {
-          topicName: 'Fractions & Percentages',
-          prompt: `What is ${pct}% of ${base}?`,
-          answer: String(ans),
-          options: generateDistractors(ans, true),
-          hint: `Convert ${pct}% to a decimal (${pct / 100}) and multiply by ${base}, or find 10% (${base / 10}) first!`,
-          explanation: `${pct}% of ${base} = (${pct} ÷ 100) × ${base} = ${ans}.`,
-          formula: `Percentage of Amount = (P / 100) × Total`
-        };
       }
+      const pct = pickRandom([10, 15, 20, 25, 30, 40, 50, 75]);
+      const base = randInt(2, 20) * 20;
+      const ans = (pct / 100) * base;
+      return {
+        topicName: 'Fractions & Percentages',
+        prompt: `What is ${pct}% of ${base}?`,
+        answer: String(ans),
+        options: generateDistractors(ans, true),
+        hint: `Multiply ${base} by ${pct / 100}.`,
+        explanation: `${pct}% of ${base} = ${ans}.`,
+        formula: `Percentage of Amount = (P / 100) × Total`
+      };
     }
 
     function genAngles(y, d) {
@@ -1457,45 +1554,30 @@
         const ans = 90 - a;
         return {
           topicName: 'Angles & Geometry',
-          prompt: `Two angles form a right angle (90°). If one angle is ${a}°, what is the missing angle x?`,
+          prompt: `Right angle (90°). One angle is ${a}°, find angle x.`,
           answer: `${ans}`,
           options: generateDistractors(ans, true, [180 - a, 90 + a, a]),
           diagram: renderAngleSVG('right', a),
-          hint: `A right angle measures 90° in total. Subtract ${a}° from 90°.`,
-          explanation: `Complementary angles add to 90°: 90° − ${a}° = ${ans}°.`,
-          formula: `Complementary Angles: a + b = 90°`
-        };
-      } else if (y <= 8 || d === 'medium') {
-        const a = randInt(35, 145);
-        const ans = 180 - a;
-        return {
-          topicName: 'Angles & Geometry',
-          prompt: `Angles on a straight line add up to 180°. If one angle is ${a}°, find angle x.`,
-          answer: `${ans}`,
-          options: generateDistractors(ans, true, [360 - a, Math.abs(90 - a), a]),
-          diagram: renderAngleSVG('line', a),
-          hint: `A straight line is a half-turn of 180°. Compute 180° − ${a}°.`,
-          explanation: `Supplementary angles on a straight line sum to 180°: 180° − ${a}° = ${ans}°.`,
-          formula: `Straight Line Angles: a + b = 180°`
-        };
-      } else {
-        const a = randInt(35, 80);
-        const b = randInt(35, 80);
-        const ans = 180 - a - b;
-        return {
-          topicName: 'Angles & Geometry',
-          prompt: `A triangle has interior angles of ${a}° and ${b}°. Calculate the third angle x.`,
-          answer: `${ans}`,
-          options: generateDistractors(ans, true, [360 - a - b, a + b, 180 - a]),
-          diagram: renderAngleSVG('triangle', a, b),
-          hint: `The interior angles of every triangle always add up to 180°.`,
-          explanation: `180° − (${a}° + ${b}°) = 180° − ${a + b}° = ${ans}°.`,
-          formula: `Triangle Angle Sum: A + B + C = 180°`
+          hint: `Complementary angles add up to 90°.`,
+          explanation: `90° − ${a}° = ${ans}°.`,
+          formula: `a + b = 90°`
         };
       }
+      const a = randInt(35, 145);
+      const ans = 180 - a;
+      return {
+        topicName: 'Angles & Geometry',
+        prompt: `Angles on a straight line sum to 180°. Given ${a}°, find x.`,
+        answer: `${ans}`,
+        options: generateDistractors(ans, true, [360 - a, Math.abs(90 - a), a]),
+        diagram: renderAngleSVG('line', a),
+        hint: `Subtract ${a}° from 180°.`,
+        explanation: `180° − ${a}° = ${ans}°.`,
+        formula: `a + b = 180°`
+      };
     }
 
-    function renderAngleSVG(type, a, b = 0) {
+    function renderAngleSVG(type, a) {
       if (type === 'right') {
         return `<svg viewBox="0 0 200 120" class="w-48 h-28">
           <line x1="40" y1="100" x2="170" y2="100" stroke="#6366f1" stroke-width="3" />
@@ -1506,107 +1588,50 @@
           <text x="52" y="62" fill="#f43f5e" font-size="13" font-weight="bold">x°</text>
         </svg>`;
       }
-      if (type === 'line') {
-        return `<svg viewBox="0 0 220 110" class="w-52 h-28">
-          <line x1="15" y1="90" x2="205" y2="90" stroke="#6366f1" stroke-width="3" />
-          <line x1="110" y1="90" x2="165" y2="25" stroke="#f43f5e" stroke-width="3" />
-          <path d="M 85 90 A 25 25 0 0 1 126 71" fill="none" stroke="#10b981" stroke-width="2" />
-          <text x="62" y="75" fill="currentColor" font-size="12" font-weight="bold">${a}°</text>
-          <text x="135" y="78" fill="#f43f5e" font-size="13" font-weight="bold">x°</text>
-        </svg>`;
-      }
-      return `<svg viewBox="0 0 220 120" class="w-52 h-28">
-        <polygon points="30,100 190,100 115,20" fill="rgba(99,102,241,0.12)" stroke="#6366f1" stroke-width="3" />
-        <text x="52" y="92" fill="currentColor" font-size="11" font-weight="bold">${a}°</text>
-        <text x="148" y="92" fill="currentColor" font-size="11" font-weight="bold">${b}°</text>
-        <text x="108" y="45" fill="#f43f5e" font-size="13" font-weight="bold">x°</text>
+      return `<svg viewBox="0 0 220 110" class="w-52 h-28">
+        <line x1="15" y1="90" x2="205" y2="90" stroke="#6366f1" stroke-width="3" />
+        <line x1="110" y1="90" x2="165" y2="25" stroke="#f43f5e" stroke-width="3" />
+        <text x="62" y="75" fill="currentColor" font-size="12" font-weight="bold">${a}°</text>
+        <text x="135" y="78" fill="#f43f5e" font-size="13" font-weight="bold">x°</text>
       </svg>`;
     }
 
     function genAlgebra(y, d) {
-      if (y <= 7 || d === 'easy') {
-        const x = randInt(2, 14);
-        const a = randInt(2, 8);
-        const b = randInt(1, 20);
-        const c = a * x + b;
-        return {
-          topicName: 'Algebra & Equations',
-          prompt: `Solve for x:  ${a}x + ${b} = ${c}`,
-          answer: String(x),
-          options: generateDistractors(x, true),
-          hint: `First subtract ${b} from both sides (${c} − ${b} = ${c - b}), then divide by ${a}.`,
-          explanation: `${a}x = ${c} − ${b} → ${a}x = ${c - b} → x = ${c - b} ÷ ${a} = ${x}.`,
-          formula: `ax + b = c  ⇒  x = (c − b) / a`
-        };
-      } else if (y <= 9 || d === 'medium') {
-        const x = randInt(2, 10);
-        const a = randInt(4, 9);
-        const c = randInt(1, a - 1);
-        const b = randInt(2, 15);
-        const rhs = (a - c) * x + b;
-        return {
-          topicName: 'Algebra & Equations',
-          prompt: `Solve for x:  ${a}x + ${b} = ${c}x + ${rhs}`,
-          answer: String(x),
-          options: generateDistractors(x, true),
-          hint: `Collect x terms on the left by subtracting ${c}x from both sides, then subtract ${b}.`,
-          explanation: `(${a} − ${c})x = ${rhs} − ${b} → ${a - c}x = ${rhs - b} → x = ${x}.`,
-          formula: `Collect like terms on opposite sides of '='`
-        };
-      } else {
-        const r1 = randInt(1, 7);
-        const r2 = randInt(1, 7);
-        const b = -(r1 + r2);
-        const c = r1 * r2;
-        const ans = r1 === r2 ? `${r1}` : `${Math.min(r1, r2)}, ${Math.max(r1, r2)}`;
-        return {
-          topicName: 'Algebra & Equations',
-          prompt: `Find the roots of:  x² ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)}x + ${c} = 0`,
-          answer: ans,
-          options: generateDistractors(ans, false, [`${-r1}, ${-r2}`, `${r1 + 1}, ${r2}`, `${r1}, ${r2 + 2}`, `0, ${c}`]),
-          hint: `Find two numbers that multiply to ${c} and add up to ${b}.`,
-          explanation: `Factorising gives (x − ${r1})(x − ${r2}) = 0, so the roots are ${ans}.`,
-          formula: `x² − (r₁ + r₂)x + r₁r₂ = 0`
-        };
-      }
+      const x = randInt(2, 14);
+      const a = randInt(2, 8);
+      const b = randInt(1, 20);
+      const c = a * x + b;
+      return {
+        topicName: 'Algebra & Equations',
+        prompt: `Solve for x:  ${a}x + ${b} = ${c}`,
+        answer: String(x),
+        options: generateDistractors(x, true),
+        hint: `Subtract ${b} from ${c}, then divide by ${a}.`,
+        explanation: `${a}x = ${c - b} ⇒ x = ${x}.`,
+        formula: `ax + b = c  ⇒  x = (c − b) / a`
+      };
     }
 
     function genTrig(y, d) {
       const exactTable = [
-        { expr: 'sin(30°)', ans: '0.5', alts: ['1', '0.866', '0'], hint: 'In a 30-60-90 triangle, opposite/hypotenuse = 1/2.' },
-        { expr: 'cos(60°)', ans: '0.5', alts: ['0.866', '1', '0'], hint: 'cos(60°) equals sin(30°) = 1/2.' },
-        { expr: 'tan(45°)', ans: '1',   alts: ['0.5', '0', '2'],   hint: 'In an isosceles right triangle (45°), opposite = adjacent.' },
-        { expr: 'sin(90°)', ans: '1',   alts: ['0', '0.5', '-1'],  hint: 'At 90° on the unit circle, the y-coordinate is at its peak (1).' },
-        { expr: 'cos(0°)',  ans: '1',   alts: ['0', '0.5', '-1'],  hint: 'At 0° on the unit circle, the x-coordinate is 1.' }
+        { expr: 'sin(30°)', ans: '0.5', alts: ['1', '0.866', '0'], hint: 'sin(30°) = 1/2 = 0.5.' },
+        { expr: 'cos(60°)', ans: '0.5', alts: ['0.866', '1', '0'], hint: 'cos(60°) = 1/2 = 0.5.' },
+        { expr: 'tan(45°)', ans: '1',   alts: ['0.5', '0', '2'],   hint: 'tan(45°) = 1.' },
+        { expr: 'sin(90°)', ans: '1',   alts: ['0', '0.5', '-1'],  hint: 'sin(90°) = 1.' }
       ];
-
-      if (d === 'easy' || y <= 9) {
-        const item = pickRandom(exactTable);
-        return {
-          topicName: 'Trigonometry',
-          prompt: `Evaluate:  ${item.expr}`,
-          answer: item.ans,
-          options: generateDistractors(item.ans, false, item.alts),
-          hint: item.hint,
-          explanation: `${item.expr} = ${item.ans}.`,
-          formula: `SOH: sin θ = O/H | CAH: cos θ = A/H | TOA: tan θ = O/A`
-        };
-      } else {
-        const triples = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17]];
-        const [opp, adj, hyp] = pickRandom(triples);
-        return {
-          topicName: 'Trigonometry',
-          prompt: `In a right triangle, opposite = ${opp} and hypotenuse = ${hyp}. What is sin(θ) as a simplified fraction?`,
-          answer: `${opp}/${hyp}`,
-          options: generateDistractors(`${opp}/${hyp}`, false, [`${adj}/${hyp}`, `${opp}/${adj}`, `${hyp}/${opp}`]),
-          hint: `Use SOH-CAH-TOA: Sine is Opposite divided by Hypotenuse.`,
-          explanation: `sin(θ) = Opposite / Hypotenuse = ${opp}/${hyp}.`,
-          formula: `sin(θ) = Opposite / Hypotenuse`
-        };
-      }
+      const item = pickRandom(exactTable);
+      return {
+        topicName: 'Trigonometry',
+        prompt: `Evaluate:  ${item.expr}`,
+        answer: item.ans,
+        options: generateDistractors(item.ans, false, item.alts),
+        hint: item.hint,
+        explanation: `${item.expr} = ${item.ans}.`,
+        formula: `SOH-CAH-TOA`
+      };
     }
 
-    function genStats(y, d) {
+    function genStats(y) {
       const len = y <= 5 ? 3 : 5;
       const nums = Array.from({ length: len }, () => randInt(2, y <= 5 ? 12 : 25));
       const sum = nums.reduce((a, b) => a + b, 0);
@@ -1614,99 +1639,68 @@
       if (rem !== 0) nums[0] += (len - rem);
       const finalSum = nums.reduce((a, b) => a + b, 0);
       const mean = finalSum / len;
-
       return {
         topicName: 'Probability & Statistics',
-        prompt: `Find the mean (average) of:  [${nums.join(', ')}]`,
+        prompt: `Find the mean of:  [${nums.join(', ')}]`,
         answer: String(mean),
         options: generateDistractors(mean, true),
-        hint: `Add all ${len} numbers together (${finalSum}), then divide by ${len}.`,
-        explanation: `Sum = ${finalSum}. Divide by ${len} values: ${finalSum} ÷ ${len} = ${mean}.`,
-        formula: `Mean = (Sum of all values) ÷ (Number of values)`
+        hint: `Sum all numbers (${finalSum}) and divide by ${len}.`,
+        explanation: `${finalSum} ÷ ${len} = ${mean}.`,
+        formula: `Mean = Sum ÷ Count`
       };
     }
 
     function genCalculus(y, d) {
       const a = randInt(2, 7);
       const n = randInt(2, 5);
-      if (d === 'easy' || Math.random() > 0.45) {
-        const coeff = a * n;
-        const newPow = n - 1;
-        const ans = newPow === 1 ? `${coeff}x` : `${coeff}x^${newPow}`;
-        return {
-          topicName: 'Calculus & Functions',
-          prompt: `Differentiate with respect to x:  f(x) = ${a}x^${n}`,
-          answer: ans,
-          options: generateDistractors(ans, false, [`${a}x^${n - 1}`, `${coeff}x^${n}`, `${a * (n + 1)}x^${n - 1}`]),
-          hint: `Apply the Power Rule: bring the exponent ${n} down in front to multiply ${a}, and reduce the power by 1.`,
-          explanation: `d/dx (${a}x^${n}) = (${a} × ${n})x^(${n}−1) = ${ans}.`,
-          formula: `Power Rule: d/dx [axⁿ] = a·n·xⁿ⁻¹`
-        };
-      } else {
-        const newPow = n + 1;
-        const mult = randInt(1, 4);
-        const coeff = mult * newPow;
-        const ans = `${mult}x^${newPow} + C`;
-        return {
-          topicName: 'Calculus & Functions',
-          prompt: `Find the indefinite integral:  ∫ ${coeff}x^${n} dx`,
-          answer: ans,
-          options: generateDistractors(ans, false, [`${coeff * n}x^${n - 1} + C`, `${mult}x^${n} + C`, `${coeff}x^${newPow} + C`]),
-          hint: `Increase the exponent by 1 (to ${newPow}), divide ${coeff} by ${newPow}, and don't forget + C!`,
-          explanation: `∫ ${coeff}x^${n} dx = (${coeff}/${newPow})x^${newPow} + C = ${ans}.`,
-          formula: `∫ axⁿ dx = [a / (n + 1)]xⁿ⁺¹ + C`
-        };
-      }
+      const coeff = a * n;
+      const newPow = n - 1;
+      const ans = newPow === 1 ? `${coeff}x` : `${coeff}x^${newPow}`;
+      return {
+        topicName: 'Calculus & Functions',
+        prompt: `Differentiate:  f(x) = ${a}x^${n}`,
+        answer: ans,
+        options: generateDistractors(ans, false, [`${a}x^${n - 1}`, `${coeff}x^${n}`, `${a * (n + 1)}x^${n - 1}`]),
+        hint: `Bring ${n} down in front and reduce the exponent by 1.`,
+        explanation: `d/dx (${a}x^${n}) = ${ans}.`,
+        formula: `d/dx [axⁿ] = a·n·xⁿ⁻¹`
+      };
     }
 
     // =========================================================================
-    // 6. VIEW SWITCHING & SOLO QUIZ RENDERING
+    // 7. VIEW SWITCHING, SOLO QUIZ & 2-SECOND WRONG-ANSWER PENALTY
     // =========================================================================
     window.switchMainView = function(view) {
-      const quizCard = document.getElementById('quiz-card');
-      const classCard = document.getElementById('live-class-card');
-      const pvpCard = document.getElementById('pvp-arena-card');
-      const teacherCard = document.getElementById('teacher-setup-card');
+      ['quiz-card', 'live-class-card', 'pvp-arena-card', 'teacher-setup-card'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
 
-      quizCard.classList.add('hidden');
-      classCard.classList.add('hidden');
-      pvpCard.classList.add('hidden');
-      teacherCard.classList.add('hidden');
-
-      const navIds = ['nav-solo-btn', 'nav-class-btn', 'nav-pvp-btn', 'nav-teacher-btn'];
-      navIds.forEach(id => {
+      ['nav-solo-btn', 'nav-class-btn', 'nav-pvp-btn', 'nav-teacher-btn'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition flex items-center gap-1.5';
       });
 
-      const mobMap = {
-        solo: 'mob-solo-btn',
-        class: 'mob-class-btn',
-        pvp: 'mob-pvp-btn',
-        teacher: 'mob-teacher-btn'
-      };
+      const mobMap = { solo: 'mob-solo-btn', class: 'mob-class-btn', pvp: 'mob-pvp-btn', teacher: 'mob-teacher-btn' };
       Object.values(mobMap).forEach(id => {
         const el = document.getElementById(id);
         if (el) el.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0';
       });
-
       const activeMob = document.getElementById(mobMap[view]);
       if (activeMob) activeMob.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white shrink-0';
 
       if (view === 'solo') {
-        quizCard.classList.remove('hidden');
+        document.getElementById('quiz-card').classList.remove('hidden');
         document.getElementById('nav-solo-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
       } else if (view === 'class') {
-        classCard.classList.remove('hidden');
+        document.getElementById('live-class-card').classList.remove('hidden');
         document.getElementById('nav-class-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5';
       } else if (view === 'pvp') {
-        pvpCard.classList.remove('hidden');
+        document.getElementById('pvp-arena-card').classList.remove('hidden');
         document.getElementById('nav-pvp-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5';
         loadGradeLeaderboard();
       } else if (view === 'teacher') {
-        teacherCard.classList.remove('hidden');
+        document.getElementById('teacher-setup-card').classList.remove('hidden');
         document.getElementById('nav-teacher-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition';
-        fetchGroqKeyFromFirestore(false);
       }
     };
 
@@ -1744,26 +1738,19 @@
       document.querySelectorAll('.year-pill').forEach(btn => {
         const active = Number(btn.dataset.year) === state.year;
         btn.className = `year-pill px-2.5 py-1 rounded-lg text-xs font-bold transition shrink-0 ${
-          active
-            ? 'bg-indigo-600 text-white shadow-sm'
-            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+          active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
         }`;
       });
-
       document.querySelectorAll('.diff-btn').forEach(btn => {
         const active = btn.dataset.diff === state.difficulty;
         btn.className = `diff-btn px-3 py-1 rounded-lg text-xs font-bold transition ${
-          active
-            ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+          active ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
         }`;
       });
-
       document.getElementById('topic-year-badge').textContent = `Year ${state.year}`;
       document.querySelectorAll('.pvp-year-label').forEach(el => (el.textContent = state.year));
       document.getElementById('current-diff-pill').textContent = state.difficulty;
-      document.getElementById('mode-label').textContent =
-        state.answerMode === 'mc' ? 'Mode: Multiple Choice' : 'Mode: Type Answer';
+      document.getElementById('mode-label').textContent = state.answerMode === 'mc' ? 'Mode: Multiple Choice' : 'Mode: Type Answer';
     }
 
     function updateBuddyUI(announce = false) {
@@ -1784,7 +1771,6 @@
       state.questionCount++;
       state.answeredCurrent = false;
       state.currentQuestion = buildQuestion();
-
       const q = state.currentQuestion;
       document.getElementById('question-number').textContent = state.questionCount;
       document.getElementById('current-topic-pill').textContent = q.topicName;
@@ -1799,7 +1785,6 @@
         diagBox.innerHTML = '';
         diagBox.classList.add('hidden');
       }
-
       renderAnswerInputs();
       resetQuestionTimer();
     };
@@ -1817,12 +1802,8 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.onclick = () => evaluateAnswer(opt, btn);
-          btn.className = 'mc-opt-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-500 bg-slate-50/70 dark:bg-slate-800/50 text-left font-bold text-base transition flex items-center gap-3';
-          const letter = ['A', 'B', 'C', 'D'][idx];
-          btn.innerHTML = `
-            <span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-xs font-extrabold text-indigo-600 dark:text-indigo-300 shrink-0">${letter}</span>
-            <span class="font-mono">${opt}</span>
-          `;
+          btn.className = 'mc-opt-btn p-4 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 bg-slate-50/70 dark:bg-slate-800/50 text-left font-bold text-base transition flex items-center gap-3';
+          btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-xs font-extrabold text-indigo-600 dark:text-indigo-300 shrink-0">${['A','B','C','D'][idx]}</span><span class="font-mono">${escapeHTML(opt)}</span>`;
           mcGrid.appendChild(btn);
         });
       } else {
@@ -1841,10 +1822,7 @@
 
     window.submitTypedAnswer = function(e) {
       e.preventDefault();
-      if (state.answeredCurrent) {
-        nextQuestion();
-        return;
-      }
+      if (state.answeredCurrent) { nextQuestion(); return; }
       const val = document.getElementById('typed-answer-input').value;
       if (!val.trim()) return;
       evaluateAnswer(val, null);
@@ -1868,9 +1846,7 @@
         }
       });
 
-      if (state.answerMode === 'typed') {
-        document.getElementById('typed-answer-input').disabled = true;
-      }
+      if (state.answerMode === 'typed') document.getElementById('typed-answer-input').disabled = true;
 
       const banner = document.getElementById('feedback-banner');
       const title = document.getElementById('feedback-title');
@@ -1878,23 +1854,21 @@
       const nextBtn = document.getElementById('next-question-btn');
       banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:border-emerald-800', 'dark:text-emerald-200', 'bg-rose-50', 'border-rose-300', 'text-rose-900', 'dark:bg-rose-950/60', 'dark:border-rose-800', 'dark:text-rose-200');
 
-      const buddy = STUDY_BUDDIES[state.year];
-
       if (isCorrect) {
         state.solved++;
         state.streak++;
         const xpGain = (state.difficulty === 'easy' ? 10 : state.difficulty === 'medium' ? 20 : 35) + Math.min(state.streak * 2, 20);
+        const coinGain = state.streak % 3 === 0 ? 5 : 2;
         state.xp += xpGain;
+        state.coins += coinGain;
         state.level = Math.floor(state.xp / 100) + 1;
+        checkQuestMilestones();
         nextBtn.disabled = false;
+        nextBtn.textContent = 'Next →';
 
         banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:border-emerald-800', 'dark:text-emerald-200');
-        title.textContent = `✅ Spot on! +${xpGain} XP`;
+        title.textContent = `✅ Spot on! +${xpGain} XP • +${coinGain} 🪙`;
         expl.textContent = q.explanation;
-
-        if (state.streak > 0 && state.streak % 5 === 0) {
-          appendBuddyMessage(buddy.name, `🔥 ${state.streak} in a row! You're crushing Year ${state.year} math!`);
-        }
       } else {
         state.streak = 0;
         banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900', 'dark:bg-rose-950/60', 'dark:border-rose-800', 'dark:text-rose-200');
@@ -1903,7 +1877,6 @@
         document.getElementById('quiz-card').classList.add('animate-shake');
         setTimeout(() => document.getElementById('quiz-card').classList.remove('animate-shake'), 450);
 
-        // 2-second penalty before Next Question can be clicked
         state.penaltyActive = true;
         nextBtn.disabled = true;
         let remaining = 2.0;
@@ -1928,8 +1901,10 @@
 
     function updateStatsUI() {
       document.getElementById('streak-count').textContent = state.streak;
+      document.getElementById('user-coins').textContent = state.coins;
       document.getElementById('user-xp').textContent = state.xp;
       document.getElementById('user-level').textContent = state.level;
+      document.getElementById('header-char-emoji').textContent = getEquippedCharObj().emoji;
       document.getElementById('stat-correct').textContent = state.solved;
       document.getElementById('stat-wins').textContent = state.wins;
       const acc = state.attempted === 0 ? 100 : Math.round((state.solved / state.attempted) * 100);
@@ -1944,42 +1919,20 @@
       loadGradeLeaderboard();
       syncProgressToFirestore();
     };
-
-    window.setDifficulty = function(diff) {
-      state.difficulty = diff;
-      updateControlsUI();
-      nextQuestion();
-    };
-
-    window.selectTopic = function(topicId) {
-      state.topic = topicId;
-      renderTopicsSidebar();
-      nextQuestion();
-    };
-
-    window.toggleAnswerMode = function() {
-      state.answerMode = state.answerMode === 'mc' ? 'typed' : 'mc';
-      updateControlsUI();
-      renderAnswerInputs();
-    };
-
-    window.skipQuestion = function() {
-      nextQuestion();
-    };
+    window.setDifficulty = function(diff) { state.difficulty = diff; updateControlsUI(); nextQuestion(); };
+    window.selectTopic = function(topicId) { state.topic = topicId; renderTopicsSidebar(); nextQuestion(); };
+    window.toggleAnswerMode = function() { state.answerMode = state.answerMode === 'mc' ? 'typed' : 'mc'; updateControlsUI(); renderAnswerInputs(); };
+    window.skipQuestion = function() { nextQuestion(); };
 
     // =========================================================================
-    // 7B. KAHOOT / BLOOKET-STYLE LIVE CLASS ROOMS (FIRESTORE + 6-DIGIT CODE)
+    // 8. FULL-SCREEN LIVE CLASS ARENA WITH EQUIPPED CHARACTERS & 6-DIGIT CODE
     // =========================================================================
-    function generateSixDigitCode() {
-      return String(randInt(100000, 999999));
-    }
+    function generateSixDigitCode() { return String(randInt(100000, 999999)); }
 
     window.openFullScreenClassArena = function() {
       if (!state.activeClassCode) return;
       document.getElementById('fullscreen-class-arena').classList.remove('hidden');
-      if (state.latestClassDoc) {
-        renderLiveClassRoomState(state.latestClassDoc);
-      }
+      if (state.latestClassDoc) renderLiveClassRoomState(state.latestClassDoc);
     };
 
     window.minimizeFullScreenClassArena = function() {
@@ -1992,7 +1945,6 @@
       const clsTopic = document.getElementById('host-class-topic').value;
       const clsCount = parseInt(document.getElementById('host-class-count').value, 10);
       const btn = document.getElementById('create-class-btn');
-
       btn.disabled = true;
       btn.textContent = 'Creating Room...';
 
@@ -2004,37 +1956,31 @@
         state.topic = clsTopic;
         const questions = Array.from({ length: clsCount }, () => {
           const q = buildQuestion(clsTopic);
-          return {
-            topicName: q.topicName,
-            prompt: q.prompt,
-            answer: q.answer,
-            options: q.options
-          };
+          return { topicName: q.topicName, prompt: q.prompt, answer: q.answer, options: q.options };
         });
         state.year = prevYear;
         state.topic = prevTopic;
 
         const hostName = state.user?.username || 'Teacher';
-        const roomData = {
+        const charEmoji = getEquippedCharObj().emoji;
+        await setDoc(doc(db, 'live_classes', joinCode), {
           code: joinCode,
           hostUid: state.user?.uid || 'host',
           hostName,
           yearGroup: clsYear,
           topic: clsTopic,
-          status: 'lobby', // 'lobby' | 'question' | 'finished'
+          status: 'lobby',
           currentRound: 0,
           questions,
           createdAt: serverTimestamp()
-        };
-
-        await setDoc(doc(db, 'live_classes', joinCode), roomData);
+        });
 
         const playerId = state.user?.uid || ('host_' + Date.now());
         await setDoc(doc(db, 'live_classes', joinCode, 'players', playerId), {
           id: playerId,
           name: `${hostName} (Host)`,
+          characterEmoji: charEmoji,
           score: 0,
-          streak: 0,
           joinedAt: serverTimestamp()
         });
 
@@ -2046,8 +1992,7 @@
         switchMainView('class');
         openFullScreenClassArena();
       } catch (err) {
-        console.error('Failed to create live class room:', err);
-        appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not create live class room: ${err.message}`);
+        appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not create live class: ${err.message}`);
       } finally {
         btn.disabled = false;
         btn.textContent = '✨ Generate 6-Digit Join Code & Open Classroom';
@@ -2059,26 +2004,22 @@
       const code = document.getElementById('class-join-code-input').value.trim().toUpperCase();
       const playerName = document.getElementById('class-player-name-input').value.trim() || (state.user?.username || 'Student');
       const btn = document.getElementById('join-class-submit-btn');
-
       btn.disabled = true;
       btn.textContent = 'Joining Class...';
 
       try {
-        const roomRef = doc(db, 'live_classes', code);
-        const snap = await getDoc(roomRef);
+        const snap = await getDoc(doc(db, 'live_classes', code));
         if (!snap.exists()) {
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `No live class found with code "${code}". Check the 6-digit code and try again.`);
+          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `No live class found with code "${code}".`);
           return;
         }
-
         const roomData = snap.data();
         const playerId = (state.user && !state.user.isGuest) ? state.user.uid : ('stu_' + Date.now() + '_' + randInt(10, 99));
-
         await setDoc(doc(db, 'live_classes', code, 'players', playerId), {
           id: playerId,
           name: playerName,
+          characterEmoji: getEquippedCharObj().emoji,
           score: 0,
-          streak: 0,
           joinedAt: serverTimestamp()
         });
 
@@ -2089,7 +2030,6 @@
         attachLiveClassListeners(code);
         openFullScreenClassArena();
       } catch (err) {
-        console.error('Error joining class:', err);
         appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Error joining class: ${err.message}`);
       } finally {
         btn.disabled = false;
@@ -2132,7 +2072,6 @@
     function renderLiveClassRoomState(data) {
       document.getElementById('active-class-code').textContent = data.code;
       document.getElementById('fs-class-code').textContent = data.code;
-
       const topicObj = TOPICS.find(t => t.id === data.topic);
       const metaText = `Year ${data.yearGroup} • ${topicObj ? topicObj.name : data.topic}`;
       document.getElementById('active-class-meta').textContent = metaText;
@@ -2168,20 +2107,15 @@
         const q = questions[idx];
         document.getElementById('fs-class-status').textContent = `Live Round ${idx + 1} of ${total}`;
         fsQuestion.classList.remove('hidden');
-
         document.getElementById('fs-q-index').textContent = idx + 1;
         document.getElementById('fs-q-total').textContent = total;
         document.getElementById('fs-q-topic').textContent = q?.topicName || 'Math';
         document.getElementById('fs-q-prompt').textContent = q?.prompt || '';
-
-        const fb = document.getElementById('fs-q-feedback');
-        fb.classList.add('hidden');
+        document.getElementById('fs-q-feedback').classList.add('hidden');
 
         if (canControl) {
           fsHostNextWrap.classList.remove('hidden');
-          fsNextBtn.textContent = (idx + 1 < total)
-            ? `Next Question (${idx + 2} of ${total}) →`
-            : 'Finish & Show Final Podium 🏆';
+          fsNextBtn.textContent = (idx + 1 < total) ? `Next Question (${idx + 2} of ${total}) →` : 'Finish & Show Final Podium 🏆';
         } else {
           fsHostNextWrap.classList.add('hidden');
         }
@@ -2213,8 +2147,9 @@
     function renderLiveClassPlayers(players) {
       document.getElementById('fs-roster-count').textContent = players.length;
       document.getElementById('fs-roster-pills').innerHTML = players.map(p => `
-        <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
-          ${escapeHTML(p.name)}
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30 flex items-center gap-1.5">
+          <span>${escapeHTML(p.characterEmoji || '🦉')}</span>
+          <span>${escapeHTML(p.name)}</span>
         </span>
       `).join('');
 
@@ -2223,6 +2158,7 @@
         <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl ${i === 0 ? 'bg-amber-500/20 border border-amber-400/50' : 'bg-slate-900 border border-slate-800'}">
           <div class="flex items-center gap-2 min-w-0">
             <span class="font-black">${medals[i] || '#' + (i + 1)}</span>
+            <span class="text-base leading-none">${escapeHTML(p.characterEmoji || '🦉')}</span>
             <span class="font-bold truncate">${escapeHTML(p.name)}</span>
           </div>
           <span class="font-mono font-extrabold text-indigo-300 shrink-0">${p.score || 0} pts</span>
@@ -2238,14 +2174,10 @@
       const d = state.latestClassDoc;
       const total = (d.questions || []).length;
       let nextRound = 0;
-
       if (d.status === 'question') {
         const current = typeof d.currentRound === 'number' && d.currentRound >= 0 ? d.currentRound : 0;
         nextRound = current + 1;
-      } else if (d.status === 'finished') {
-        nextRound = 0;
       }
-
       const nextStatus = nextRound >= total ? 'finished' : 'question';
       const clampedRound = nextStatus === 'question' ? nextRound : 0;
 
@@ -2255,13 +2187,8 @@
       renderLiveClassRoomState(optimistic);
 
       try {
-        await updateDoc(doc(db, 'live_classes', state.activeClassCode), {
-          status: nextStatus,
-          currentRound: clampedRound
-        });
-      } catch (err) {
-        console.warn('Round update sync warning:', err);
-      }
+        await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: nextStatus, currentRound: clampedRound });
+      } catch (_) {}
     };
 
     window.hostEndClassGame = async function() {
@@ -2270,9 +2197,7 @@
         state.latestClassDoc = { ...state.latestClassDoc, status: 'finished' };
         renderLiveClassRoomState(state.latestClassDoc);
       }
-      try {
-        await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: 'finished' });
-      } catch (_) {}
+      try { await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: 'finished' }); } catch (_) {}
     };
 
     async function submitLiveClassAnswer(roundIdx, q, choice, btn) {
@@ -2286,13 +2211,10 @@
 
       if (isCorrect) {
         btn.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-900/60');
-        const pointsEarned = 150;
         fb.className = 'p-4 rounded-2xl text-sm font-extrabold text-center bg-emerald-950/90 text-emerald-200 border border-emerald-500/50';
-        fb.textContent = `✅ Correct! +${pointsEarned} points`;
+        fb.textContent = `✅ Correct! +150 points`;
         try {
-          await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), {
-            score: increment(pointsEarned)
-          });
+          await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), { score: increment(150) });
         } catch (_) {}
       } else {
         btn.classList.add('ring-4', 'ring-rose-500', 'bg-rose-950/70');
@@ -2300,7 +2222,6 @@
         let secLeft = 2.0;
         fb.className = 'p-4 rounded-2xl text-sm font-extrabold text-center bg-rose-950/90 text-rose-200 border border-rose-500/50';
         fb.textContent = `❌ Incorrect (Answer: ${q.answer}) — 0 pts • Cooldown ${secLeft.toFixed(1)}s`;
-
         clearInterval(state.penaltyTimer);
         state.penaltyTimer = setInterval(() => {
           secLeft = Math.max(0, secLeft - 0.1);
@@ -2316,8 +2237,7 @@
     }
 
     window.copyActiveClassCode = function() {
-      if (!state.activeClassCode) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
+      if (state.activeClassCode && navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(state.activeClassCode).catch(() => {});
       }
     };
@@ -2336,7 +2256,7 @@
     };
 
     // =========================================================================
-    // 8. FIRESTORE `api_key` COLLECTION LOADER & GROQ (openai/gpt-oss-120b) AI
+    // 9. FIRESTORE `api_key` LOADER, SECRET LUKE `24 x 54` PANEL & BUDDY DESK
     // =========================================================================
     async function fetchGroqKeyFromFirestore(notifyUser = false) {
       try {
@@ -2348,24 +2268,17 @@
             foundKey = d.api_key_id || d.apiKey || d.api_key || d.key || d.value || '';
           }
         });
-
-        state.firestoreKeyLoaded = true;
         if (foundKey && String(foundKey).trim().length > 4) {
           state.aiKey = String(foundKey).trim();
           state.aiProvider = 'groq';
           localStorage.setItem('mq_ai_key', state.aiKey);
           localStorage.setItem('mq_ai_provider', 'groq');
-          if (notifyUser) {
-            appendBuddyMessage(STUDY_BUDDIES[state.year].name, '✅ Loaded Groq API key from Firestore.');
-          }
+          if (notifyUser) appendBuddyMessage(STUDY_BUDDIES[state.year].name, '✅ Loaded Groq API key from Firestore.');
         } else if (notifyUser) {
           appendBuddyMessage(STUDY_BUDDIES[state.year].name, 'ℹ️ No key found in Firestore `api_key` yet.');
         }
       } catch (err) {
-        console.warn('Firestore api_key read skipped:', err);
-        if (notifyUser) {
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not read Firestore \`api_key\`: ${err.message}`);
-        }
+        if (notifyUser) appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Firestore api_key warning: ${err.message}`);
       }
     }
 
@@ -2383,13 +2296,9 @@
     window.updateAIProviderHint = function() {
       const p = document.getElementById('ai-provider-select').value;
       const guide = document.getElementById('ai-provider-guide');
-      if (p === 'groq') {
-        guide.innerHTML = 'Reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) and calls Groq model <code>openai/gpt-oss-120b</code>.';
-      } else if (p === 'gemini') {
-        guide.innerHTML = 'Uses Google AI Studio Gemini 2.5 Flash free tier.';
-      } else {
-        guide.innerHTML = 'Uses OpenRouter <code>:free</code> models.';
-      }
+      if (p === 'groq') guide.innerHTML = 'Reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) and calls Groq model <code>openai/gpt-oss-120b</code>.';
+      else if (p === 'gemini') guide.innerHTML = 'Uses Google AI Studio Gemini 2.5 Flash free tier.';
+      else guide.innerHTML = 'Uses OpenRouter <code>:free</code> models.';
     };
 
     window.saveAISettings = function() {
@@ -2398,8 +2307,7 @@
       localStorage.setItem('mq_ai_provider', state.aiProvider);
       localStorage.setItem('mq_ai_key', state.aiKey);
       closeSecretConfigModal();
-      const buddy = STUDY_BUDDIES[state.year];
-      appendBuddyMessage(buddy.name, state.aiKey ? '✨ Updated AI configuration.' : 'Cleared local AI key override.');
+      appendBuddyMessage(STUDY_BUDDIES[state.year].name, state.aiKey ? '✨ Updated AI configuration.' : 'Cleared local AI key override.');
     };
 
     window.clearAIKey = function() {
@@ -2410,21 +2318,15 @@
 
     async function callFreeAITutor(userPrompt) {
       const buddy = STUDY_BUDDIES[state.year];
-      const systemInstruction = `You are ${buddy.name}, a friendly, encouraging Year ${state.year} student study buddy on MathQuest Academy. Keep explanations clear, concise (under 120 words), age-appropriate for Year ${state.year}, and show step-by-step math reasoning.`;
+      const systemInstruction = `You are ${buddy.name}, a friendly Year ${state.year} study buddy on MathQuest Academy. Keep explanations clear and concise (under 120 words).`;
 
       if (state.aiProvider === 'groq') {
         const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${state.aiKey}`
-          },
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.aiKey}` },
           body: JSON.stringify({
             model: 'openai/gpt-oss-120b',
-            messages: [
-              { role: 'system', content: systemInstruction },
-              { role: 'user', content: userPrompt }
-            ],
+            messages: [{ role: 'system', content: systemInstruction }, { role: 'user', content: userPrompt }],
             max_tokens: 260
           })
         });
@@ -2437,9 +2339,7 @@
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.aiKey)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: `${systemInstruction}\n\nStudent asks: ${userPrompt}` }] }]
-          })
+          body: JSON.stringify({ contents: [{ parts: [{ text: `${systemInstruction}\n\n${userPrompt}` }] }] })
         });
         const data = await res.json();
         if (data.error) throw new Error(data.error.message);
@@ -2448,16 +2348,10 @@
 
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${state.aiKey}`
-        },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.aiKey}` },
         body: JSON.stringify({
           model: 'google/gemma-3-27b-it:free',
-          messages: [
-            { role: 'system', content: systemInstruction },
-            { role: 'user', content: userPrompt }
-          ]
+          messages: [{ role: 'system', content: systemInstruction }, { role: 'user', content: userPrompt }]
         })
       });
       const data = await res.json();
@@ -2469,31 +2363,26 @@
       const buddy = STUDY_BUDDIES[state.year];
       const q = state.currentQuestion;
       if (!q) return;
-
       if (!state.aiKey) {
         appendBuddyMessage(buddy.name, `📘 Step-by-Step Guide: ${q.hint} (${q.formula})`);
         return;
       }
-
       appendBuddyMessage(buddy.name, '✨ Working through the steps...');
       try {
         const reply = await callFreeAITutor(`Explain how to solve this Year ${state.year} problem clearly step by step: "${q.prompt}"`);
         appendBuddyMessage(buddy.name, reply);
-      } catch (err) {
+      } catch (_) {
         appendBuddyMessage(buddy.name, `📘 Step-by-Step Guide: ${q.hint} (${q.formula})`);
       }
     };
 
-    // =========================================================================
-    // 9. STUDY BUDDY INTERACTIVE DESK & SAFE EXPRESSION EVALUATOR
-    // =========================================================================
     function appendBuddyMessage(sender, text, isUser = false) {
       const log = document.getElementById('buddy-chat-log');
       const bubble = document.createElement('div');
       bubble.className = `p-2.5 rounded-xl leading-relaxed animate-pop ${
         isUser
           ? 'bg-indigo-600 text-white ml-6 text-right'
-          : 'bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 mr-4 shadow-2xs'
+          : 'bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-slate-800 dark:text-slate-100 mr-4'
       }`;
       bubble.innerHTML = isUser
         ? `<div class="text-[10px] font-bold opacity-75 mb-0.5">You</div><div>${escapeHTML(text)}</div>`
@@ -2514,14 +2403,12 @@
 
     window.askBuddyForHint = function() {
       const buddy = STUDY_BUDDIES[state.year];
-      if (!state.currentQuestion) return;
-      appendBuddyMessage(buddy.name, `💡 Hint: ${state.currentQuestion.hint}`);
+      if (state.currentQuestion) appendBuddyMessage(buddy.name, `💡 Hint: ${state.currentQuestion.hint}`);
     };
 
     window.askBuddyForFormula = function() {
       const buddy = STUDY_BUDDIES[state.year];
-      if (!state.currentQuestion) return;
-      appendBuddyMessage(buddy.name, `📐 Key Rule: ${state.currentQuestion.formula}`);
+      if (state.currentQuestion) appendBuddyMessage(buddy.name, `📐 Key Rule: ${state.currentQuestion.formula}`);
     };
 
     function executeSecretFunction(payload = {}) {
@@ -2531,10 +2418,6 @@
       }
     }
     window.executeSecretFunction = executeSecretFunction;
-
-    window.closeCustomModal = function() {
-      document.getElementById('custom-extension-modal').classList.add('hidden');
-    };
 
     function verifyCustomHookCondition(rawInput) {
       if (state.year !== 4) return false;
@@ -2555,18 +2438,13 @@
         .replace(/÷/g, '/')
         .replace(/\^/g, '**')
         .trim();
-
-      if (!/^[0-9+\-*/().\s]+$/.test(sanitized) || !/[0-9]/.test(sanitized)) {
-        return null;
-      }
+      if (!/^[0-9+\-*/().\s]+$/.test(sanitized) || !/[0-9]/.test(sanitized)) return null;
       try {
         const result = Function(`"use strict"; return (${sanitized});`)();
         if (typeof result === 'number' && Number.isFinite(result)) {
           return Number.isInteger(result) ? result : Number(result.toFixed(6));
         }
-      } catch (_) {
-        return null;
-      }
+      } catch (_) {}
       return null;
     }
 
@@ -2584,7 +2462,7 @@
         setTimeout(() => {
           appendBuddyMessage(buddy.name, `24 × 54 = 1,296!`);
           executeSecretFunction({ buddy: buddy.name, year: state.year, query: raw });
-        }, 250);
+        }, 220);
         return;
       }
 
@@ -2593,15 +2471,13 @@
           const aiReply = await callFreeAITutor(raw);
           appendBuddyMessage(buddy.name, aiReply);
           return;
-        } catch (err) {
-          // Graceful fallback to offline solver
-        }
+        } catch (_) {}
       }
 
       const evaluated = safeEvalMath(raw);
       setTimeout(() => {
         if (evaluated !== null) {
-          appendBuddyMessage(buddy.name, `Let's work that out: ${raw.replace(/\?+$/, '')} = ${evaluated}. Need help breaking down the steps?`);
+          appendBuddyMessage(buddy.name, `Let's work that out: ${raw.replace(/\?+$/, '')} = ${evaluated}.`);
         } else if (/hint|help|stuck|how/i.test(raw)) {
           askBuddyForHint();
         } else if (/formula|rule/i.test(raw)) {
@@ -2609,11 +2485,11 @@
         } else {
           appendBuddyMessage(buddy.name, `Try typing a math problem like "18 x 7" or ask for a hint or formula!`);
         }
-      }, 220);
+      }, 200);
     };
 
     // =========================================================================
-    // 10. 1V1 SAME-GRADE DUELS, LEADERBOARD, TIMER & THEME CONTROLS
+    // 10. 1V1 SAME-GRADE DUELS, LEADERBOARD, TIMER & THEME
     // =========================================================================
     window.loadGradeLeaderboard = async function() {
       const listEl = document.getElementById('grade-leaderboard-list');
@@ -2641,7 +2517,7 @@
           </div>
         `).join('');
       } catch (_) {
-        listEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Leaderboard available when signed in with Firestore.</div>`;
+        listEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Leaderboard ready with Firestore.</div>`;
       }
     };
 
@@ -2672,28 +2548,17 @@
       const myName = state.user?.username || 'Student';
 
       try {
-        const q = query(
-          collection(db, 'duels'),
-          where('yearGroup', '==', state.year),
-          where('status', '==', 'waiting'),
-          limit(5)
-        );
+        const q = query(collection(db, 'duels'), where('yearGroup', '==', state.year), where('status', '==', 'waiting'), limit(5));
         const snap = await getDocs(q);
         let openMatch = null;
         snap.forEach(d => {
           const data = d.data();
-          if (!openMatch && data.player1Uid !== myUid) {
-            openMatch = { id: d.id, ...data };
-          }
+          if (!openMatch && data.player1Uid !== myUid) openMatch = { id: d.id, ...data };
         });
 
         if (openMatch) {
           state.pvpMatchId = openMatch.id;
-          await updateDoc(doc(db, 'duels', openMatch.id), {
-            player2Uid: myUid,
-            player2Name: myName,
-            status: 'active'
-          });
+          await updateDoc(doc(db, 'duels', openMatch.id), { player2Uid: myUid, player2Name: myName, status: 'active' });
           attachPvPListener(openMatch.id, false);
         } else {
           const questions = Array.from({ length: 5 }, () => {
@@ -2715,8 +2580,7 @@
           state.pvpMatchId = docRef.id;
           attachPvPListener(docRef.id, true);
         }
-      } catch (err) {
-        console.warn('Firestore PvP fallback to bot duel:', err);
+      } catch (_) {
         startBotPracticeDuel();
       }
     };
@@ -2727,10 +2591,7 @@
       state.pvpUnsubscribe = onSnapshot(doc(db, 'duels', matchId), (snap) => {
         if (!snap.exists()) return;
         const d = snap.data();
-        if (d.status === 'cancelled') {
-          resetPvPToLobby();
-          return;
-        }
+        if (d.status === 'cancelled') { resetPvPToLobby(); return; }
         if (!started && d.status === 'active') {
           started = true;
           state.pvpIsBot = false;
@@ -2751,7 +2612,6 @@
     window.startBotPracticeDuel = function() {
       if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
       clearInterval(state.pvpBotInterval);
-
       const buddy = STUDY_BUDDIES[state.year];
       state.pvpIsBot = true;
       state.pvpOppName = `${buddy.name} (Yr ${state.year} Bot)`;
@@ -2762,19 +2622,12 @@
       state.pvpRound = 0;
       state.pvpMyScore = 0;
       state.pvpOppScore = 0;
-
       showPvPSubView('pvp-battle-view');
       renderPvPRound();
 
       state.pvpBotInterval = setInterval(() => {
-        if (state.pvpRound >= state.pvpQuestions.length) {
-          clearInterval(state.pvpBotInterval);
-          return;
-        }
-        if (Math.random() < 0.65) {
-          state.pvpOppScore += 100;
-          updatePvPScoreboardUI();
-        }
+        if (state.pvpRound >= state.pvpQuestions.length) { clearInterval(state.pvpBotInterval); return; }
+        if (Math.random() < 0.65) { state.pvpOppScore += 100; updatePvPScoreboardUI(); }
       }, 2800);
     };
 
@@ -2789,10 +2642,7 @@
     }
 
     function renderPvPRound() {
-      if (state.pvpRound >= state.pvpQuestions.length) {
-        finishPvPMatch();
-        return;
-      }
+      if (state.pvpRound >= state.pvpQuestions.length) { finishPvPMatch(); return; }
       const q = state.pvpQuestions[state.pvpRound];
       state.pvpRoundStartTime = Date.now();
       updatePvPScoreboardUI();
@@ -2831,11 +2681,7 @@
           } catch (_) {}
         }
       }
-
-      setTimeout(() => {
-        state.pvpRound++;
-        renderPvPRound();
-      }, 450);
+      setTimeout(() => { state.pvpRound++; renderPvPRound(); }, 450);
     }
 
     function finishPvPMatch() {
@@ -2847,11 +2693,12 @@
       if (won) {
         state.wins++;
         state.xp += 35;
+        state.coins += 15;
         state.level = Math.floor(state.xp / 100) + 1;
+        checkQuestMilestones();
         updateStatsUI();
         syncProgressToFirestore();
       }
-
       document.getElementById('pvp-result-emoji').textContent = won ? '🏆' : '💪';
       document.getElementById('pvp-result-title').textContent = won ? 'Duel Victory!' : 'Good Fight!';
       document.getElementById('pvp-result-subtitle').textContent = `Final Score — You: ${state.pvpMyScore} pts vs ${state.pvpOppName}: ${state.pvpOppScore} pts`;
@@ -2860,12 +2707,8 @@
     window.toggleTimer = function() {
       state.timerEnabled = !state.timerEnabled;
       const disp = document.getElementById('timer-display');
-      if (state.timerEnabled) {
-        resetQuestionTimer();
-      } else {
-        clearInterval(state.timerInterval);
-        disp.textContent = 'Off';
-      }
+      if (state.timerEnabled) resetQuestionTimer();
+      else { clearInterval(state.timerInterval); disp.textContent = 'Off'; }
     };
 
     function resetQuestionTimer() {
@@ -2893,6 +2736,7 @@
       initYearButtons();
       renderTopicsSidebar();
       updateControlsUI();
+      updateStatsUI();
       updateBuddyUI(false);
       nextQuestion();
       fetchGroqKeyFromFirestore(false);
