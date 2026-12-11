@@ -275,8 +275,8 @@
         <button onclick="openAISettingsModal()" id="ai-status-btn" class="px-2.5 py-1.5 rounded-xl bg-violet-50 dark:bg-violet-950/60 border border-violet-200 dark:border-violet-800/70 text-violet-700 dark:text-violet-300 text-xs font-bold hover:bg-violet-100 dark:hover:bg-violet-900/60 transition flex items-center gap-1.5" title="Configure Free AI API Key (Gemini / Groq / OpenRouter)">
           <span>✨</span>
           <span id="ai-btn-label" class="hidden sm:inline">Free AI Setup</span>
-        </button>
-
+      <!-- Progress / User Account Bar -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
         <!-- Streak Badge -->
         <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold" title="Current Correct Streak">
           <span>🔥</span>
@@ -507,62 +507,19 @@
 
         <!-- Live Class Lobby / Active Question / Podium Screen -->
         <div id="class-active-view" class="hidden flex-1 flex flex-col justify-between space-y-4">
-          <!-- Room Banner with Prominent Join Code -->
-          <div class="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex flex-wrap items-center justify-between gap-3 shadow-md">
+          <!-- Compact Lobby / Status Preview inside card (syncs with full-screen arena) -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white flex items-center justify-between gap-3">
             <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-100">Live Class Join Code</div>
-              <div class="flex items-center gap-2 mt-0.5">
-                <span id="active-class-code" class="font-mono text-2xl font-black tracking-widest">------</span>
-                <button type="button" onclick="copyActiveClassCode()" class="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 text-[11px] font-bold transition">
-                  Copy
-                </button>
-              </div>
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-100">Active Live Class</div>
+              <div class="font-mono text-2xl font-black tracking-widest" id="active-class-code">------</div>
             </div>
-            <div class="text-right">
-              <div id="active-class-meta" class="text-xs font-extrabold">Year 4 • Mixed</div>
-              <div id="active-class-status" class="text-[11px] text-indigo-100 font-semibold">Waiting in Lobby...</div>
-            </div>
+            <button type="button" onclick="openFullScreenClassArena()" class="px-4 py-2 rounded-xl bg-white text-indigo-700 text-xs font-extrabold shadow-sm hover:bg-indigo-50 transition">
+              Expand Full Screen ↗
+            </button>
           </div>
-
-          <!-- Status / Question Area -->
-          <div id="class-stage-lobby" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Class Roster (<span id="class-roster-count">0</span> joined)</span>
-              <span id="class-host-badge" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400"></span>
-            </div>
-            <div id="class-roster-pills" class="flex flex-wrap gap-1.5 min-h-[36px]"></div>
-            <div id="class-host-controls" class="hidden pt-2 border-t border-slate-200 dark:border-slate-700 flex flex-wrap gap-2">
-              <button type="button" onclick="hostStartOrAdvanceClassRound()" id="class-host-action-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition shadow-sm">
-                ▶️ Start Question 1
-              </button>
-              <button type="button" onclick="hostEndClassGame()" class="py-2.5 px-3 rounded-xl bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-bold hover:opacity-90 transition">
-                End Session
-              </button>
-            </div>
-          </div>
-
-          <div id="class-stage-question" class="hidden space-y-3">
-            <div class="flex items-center justify-between text-xs font-extrabold text-slate-400">
-              <span>QUESTION <span id="class-q-index">1</span> / <span id="class-q-total">5</span></span>
-              <span id="class-q-topic" class="text-indigo-600 dark:text-indigo-400">Math</span>
-            </div>
-            <div id="class-q-prompt" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white"></div>
-            <div id="class-q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-            <div id="class-q-feedback" class="hidden p-3 rounded-xl text-xs font-bold"></div>
-            <div id="class-host-next-wrap" class="hidden pt-1">
-              <button type="button" onclick="hostStartOrAdvanceClassRound()" id="class-next-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold transition">
-                Next Question / Show Podium →
-              </button>
-            </div>
-          </div>
-
-          <!-- Live Class Leaderboard -->
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">🏆 Live Class Leaderboard</h3>
-              <button type="button" onclick="leaveLiveClassRoom()" class="text-[11px] font-bold text-rose-500 hover:underline">Leave Room</button>
-            </div>
-            <div id="class-leaderboard-list" class="space-y-1.5 max-h-40 overflow-y-auto text-xs"></div>
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span id="active-class-meta">Year 4 • Mixed</span>
+            <button type="button" onclick="leaveLiveClassRoom()" class="font-bold text-rose-500 hover:underline">Leave Room</button>
           </div>
         </div>
       </div>
@@ -690,7 +647,7 @@
           </div>
 
           <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Create a Kahoot/Blooket-style live class room with a <strong>6-digit Join Code</strong> for your students, pick the Year Group and math section, and manage your Firestore <code>api_key</code> connection.
+            Create a Kahoot/Blooket-style live class room with a <strong>6-digit Join Code</strong> for your students and pick the Year Group, math section, and question count.
           </p>
 
           <!-- Create Live Class Room Form -->
@@ -742,12 +699,12 @@
               ✨ Generate 6-Digit Join Code & Open Classroom
             </button>
           </form>
+        </div>
+      </div>
 
-          <!-- Firestore api_key / api_key_id Status & Quick Sync -->
-          <div class="p-4 rounded-2xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-800/60 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold text-violet-700 dark:text-violet-300">2. Firestore <code>api_key</code> Collection (Groq AI)</span>
-              <span id="teacher-firestore-key-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300">Checking...</span>
+    </section>
+
+    <!-- Right Column: Student Study Companion & Tutor Panel (4 cols on lg) -->
             </div>
             <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
               Reads <code>api_key / {doc} → api_key_id</code> automatically from Firestore and uses Groq model <code>openai/gpt-oss-120b</code>.
@@ -789,10 +746,7 @@
           <div class="mt-4">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Study Desk with <span class="buddy-name-inline">Maddy</span></span>
-              <div class="flex items-center gap-2">
-                <span id="ai-mode-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">Built-in Tutor</span>
-                <button onclick="clearBuddyChat()" class="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">Clear</button>
-              </div>
+              <button onclick="clearBuddyChat()" class="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">Clear</button>
             </div>
             <div id="buddy-chat-log" class="h-60 sm:h-64 overflow-y-auto space-y-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm">
               <!-- Messages appear here -->
@@ -807,8 +761,8 @@
             <button onclick="askBuddyForFormula()" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 text-xs font-semibold transition border border-slate-200/70 dark:border-slate-700/70">
               📐 Formula
             </button>
-            <button onclick="explainCurrentWithAI()" class="px-2.5 py-1 rounded-lg bg-violet-50 dark:bg-violet-950/50 hover:bg-violet-100 dark:hover:bg-violet-900/60 text-violet-700 dark:text-violet-300 text-xs font-semibold transition border border-violet-200/70 dark:border-violet-800/60">
-              ✨ AI Explain
+            <button onclick="explainCurrentWithAI()" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold transition border border-indigo-200/70 dark:border-indigo-800/60">
+              ✨ Step-by-Step Help
             </button>
           </div>
         </div>
@@ -837,54 +791,148 @@
   </main>
 
   <!-- ======================================================================= -->
-  <!-- FREE AI API KEY CONFIGURATION MODAL (GEMINI / GROQ / OPENROUTER)        -->
+  <!-- FULL-SCREEN DEDICATED LIVE CLASS ARENA (KAHOOT / BLOOKET STYLE)       -->
   <!-- ======================================================================= -->
-  <div id="ai-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-pop">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-violet-600/15 text-violet-600 dark:text-violet-400 flex items-center justify-center text-lg">✨</span>
-          <div>
-            <h3 class="font-extrabold text-base">Connect a 100% Free AI API Key</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">No credit card needed — use free-tier AI models for step-by-step tutoring</p>
+  <div id="fullscreen-class-arena" class="hidden fixed inset-0 z-50 w-screen h-screen bg-slate-950 text-white flex flex-col justify-between overflow-y-auto p-4 sm:p-8">
+    <!-- Top Arena Bar -->
+    <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+      <div class="flex items-center gap-4">
+        <div class="px-4 py-2 rounded-2xl bg-indigo-600/25 border border-indigo-400/40">
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-300">Join Code</div>
+          <div class="flex items-center gap-2">
+            <span id="fs-class-code" class="font-mono text-2xl sm:text-3xl font-black tracking-widest text-white">------</span>
+            <button type="button" onclick="copyActiveClassCode()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+              Copy
+            </button>
           </div>
         </div>
-        <button onclick="closeAISettingsModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none">&times;</button>
+        <div>
+          <div id="fs-class-meta" class="text-sm sm:text-base font-extrabold text-white">Year 4 • Mixed Challenge</div>
+          <div id="fs-class-status" class="text-xs font-semibold text-indigo-300">Waiting in Lobby...</div>
+        </div>
       </div>
 
-      <div class="space-y-4 text-xs">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="minimizeFullScreenClassArena()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">
+          Minimize
+        </button>
+        <button type="button" onclick="leaveLiveClassRoom()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-extrabold text-white transition">
+          Exit Room
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Stage: Lobby / Active Question / Final Podium -->
+    <div class="max-w-5xl w-full mx-auto my-auto py-6 flex-1 flex flex-col justify-center">
+      <!-- Lobby Stage -->
+      <div id="fs-stage-lobby" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
         <div>
-          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">1. AI Provider (Default: Groq + Firestore <code>api_key</code>)</label>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Live Classroom Lobby</span>
+          <h2 class="text-2xl sm:text-4xl font-black mt-3">Students Joined: <span id="fs-roster-count" class="text-indigo-400">0</span></h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Share the 6-digit Join Code above so everyone can join in.</p>
+        </div>
+        <div id="fs-roster-pills" class="flex flex-wrap justify-center gap-2 min-h-[44px]"></div>
+        <div id="fs-host-controls" class="hidden pt-2 flex flex-wrap justify-center gap-3">
+          <button type="button" onclick="hostStartOrAdvanceClassRound()" id="fs-host-action-btn" class="px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-sm sm:text-base font-black shadow-lg shadow-emerald-500/25 transition">
+            ▶️ Start Question 1
+          </button>
+          <button type="button" onclick="hostEndClassGame()" class="px-5 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-rose-400 text-xs sm:text-sm font-extrabold transition">
+            End Game
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Question Stage -->
+      <div id="fs-stage-question" class="hidden bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 space-y-6 shadow-2xl">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+          <span class="text-indigo-400">Question <span id="fs-q-index">1</span> of <span id="fs-q-total">5</span></span>
+          <span id="fs-q-topic" class="px-3 py-1 rounded-full bg-slate-800 text-slate-300">Math</span>
+        </div>
+
+        <div id="fs-q-prompt" class="text-2xl sm:text-4xl font-black text-white leading-tight text-center py-2"></div>
+
+        <div id="fs-q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <!-- Feedback & 2-Second Wrong-Answer Cooldown Banner -->
+        <div id="fs-q-feedback" class="hidden p-4 rounded-2xl text-sm font-extrabold text-center"></div>
+
+        <div id="fs-host-next-wrap" class="hidden pt-2 flex justify-center">
+          <button type="button" onclick="hostStartOrAdvanceClassRound()" id="fs-next-btn" class="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-black shadow-lg transition">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- Final Podium Stage -->
+      <div id="fs-stage-podium" class="hidden bg-slate-900/90 border border-amber-500/30 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
+        <div class="text-5xl">🏆</div>
+        <h2 class="text-3xl sm:text-4xl font-black">Live Class Podium</h2>
+        <div id="fs-podium-list" class="max-w-xl mx-auto space-y-2.5 text-left"></div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" onclick="hostStartOrAdvanceClassRound()" id="fs-replay-btn" class="hidden px-6 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs sm:text-sm font-black transition">
+            🔄 Play Again (Question 1)
+          </button>
+          <button type="button" onclick="leaveLiveClassRoom()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-extrabold transition">
+            Back to Academy
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Live Leaderboard Strip -->
+    <div class="max-w-6xl w-full mx-auto pt-4 border-t border-slate-800">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">🏆 Live Class Standings</div>
+      <div id="fs-leaderboard-strip" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- SECRET / HIDDEN CONFIGURATION & SYSTEM PANEL (TRIGGERED VIA LUKE 24x54) -->
+  <!-- ======================================================================= -->
+  <div id="secret-config-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-pop text-xs">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Luke's Secret Panel</span>
+          <h3 class="font-extrabold text-base text-slate-900 dark:text-white mt-1">AI & Firestore System Configuration</h3>
+        </div>
+        <button onclick="closeSecretConfigModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-3.5">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-slate-800 dark:text-slate-200">Firestore <code>api_key</code> Collection</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Reads <code>api_key_id</code> for Groq <code>openai/gpt-oss-120b</code></div>
+          </div>
+          <button type="button" onclick="fetchGroqKeyFromFirestore(true)" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">
+            Sync Key
+          </button>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">AI Provider</label>
           <select id="ai-provider-select" onchange="updateAIProviderHint()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold">
-            <option value="groq" selected>Groq Cloud — openai/gpt-oss-120b (Fast Free Tier)</option>
-            <option value="gemini">Google AI Studio — Gemini 2.5 Flash (Free Tier, No Card)</option>
-            <option value="openrouter">OpenRouter — Free Community Models (:free)</option>
+            <option value="groq" selected>Groq Cloud — openai/gpt-oss-120b</option>
+            <option value="gemini">Google AI Studio — Gemini 2.5 Flash</option>
+            <option value="openrouter">OpenRouter — Free Models (:free)</option>
           </select>
         </div>
 
         <div id="ai-provider-guide" class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-slate-700 dark:text-slate-300 leading-relaxed">
-          Automatically reads your key from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) using model <code>openai/gpt-oss-120b</code>, or paste/override a key below.
+          Reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) and calls Groq model <code>openai/gpt-oss-120b</code>.
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">2. Groq / AI API Key (Optional Local Override)</label>
+          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">API Key Override</label>
           <input id="ai-api-key-input" type="password" placeholder="gsk_... or AIzaSy... or sk-or-..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono" />
         </div>
 
-        <div id="ai-provider-guide" class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-slate-700 dark:text-slate-300 leading-relaxed">
-          Get a free key in 10 seconds at <strong>aistudio.google.com</strong> → "Get API Key". Stored locally in your browser only.
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">2. Paste Your Free API Key</label>
-          <input id="ai-api-key-input" type="password" placeholder="AIzaSy... or gsk_... or sk-or-..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono" />
-        </div>
-
         <div class="flex items-center justify-between pt-2">
-          <button type="button" onclick="clearAIKey()" class="text-rose-500 hover:underline font-bold">Remove Key</button>
+          <button type="button" onclick="clearAIKey()" class="text-rose-500 hover:underline font-bold">Clear Key</button>
           <div class="flex gap-2">
-            <button type="button" onclick="closeAISettingsModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Cancel</button>
-            <button type="button" onclick="saveAISettings()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm">Save & Activate</button>
+            <button type="button" onclick="closeSecretConfigModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Close</button>
+            <button type="button" onclick="saveAISettings()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm">Save</button>
           </div>
         </div>
       </div>
@@ -1034,6 +1082,8 @@
       aiProvider: localStorage.getItem('mq_ai_provider') || 'groq',
       aiKey: localStorage.getItem('mq_ai_key') || '',
       firestoreKeyLoaded: false,
+      penaltyActive: false,
+      penaltyTimer: null,
       // Live Class (Kahoot/Blooket mode) State
       activeClassCode: null,
       isClassHost: false,
@@ -1801,7 +1851,7 @@
     };
 
     function evaluateAnswer(userChoice, clickedBtn) {
-      if (state.answeredCurrent) return;
+      if (state.answeredCurrent || state.penaltyActive) return;
       state.answeredCurrent = true;
       state.attempted++;
 
@@ -1825,6 +1875,7 @@
       const banner = document.getElementById('feedback-banner');
       const title = document.getElementById('feedback-title');
       const expl = document.getElementById('feedback-explanation');
+      const nextBtn = document.getElementById('next-question-btn');
       banner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:border-emerald-800', 'dark:text-emerald-200', 'bg-rose-50', 'border-rose-300', 'text-rose-900', 'dark:bg-rose-950/60', 'dark:border-rose-800', 'dark:text-rose-200');
 
       const buddy = STUDY_BUDDIES[state.year];
@@ -1835,6 +1886,7 @@
         const xpGain = (state.difficulty === 'easy' ? 10 : state.difficulty === 'medium' ? 20 : 35) + Math.min(state.streak * 2, 20);
         state.xp += xpGain;
         state.level = Math.floor(state.xp / 100) + 1;
+        nextBtn.disabled = false;
 
         banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'dark:bg-emerald-950/60', 'dark:border-emerald-800', 'dark:text-emerald-200');
         title.textContent = `✅ Spot on! +${xpGain} XP`;
@@ -1850,6 +1902,24 @@
         expl.textContent = q.explanation;
         document.getElementById('quiz-card').classList.add('animate-shake');
         setTimeout(() => document.getElementById('quiz-card').classList.remove('animate-shake'), 450);
+
+        // 2-second penalty before Next Question can be clicked
+        state.penaltyActive = true;
+        nextBtn.disabled = true;
+        let remaining = 2.0;
+        nextBtn.textContent = `Wait ${remaining.toFixed(1)}s`;
+        clearInterval(state.penaltyTimer);
+        state.penaltyTimer = setInterval(() => {
+          remaining = Math.max(0, remaining - 0.1);
+          if (remaining <= 0.05) {
+            clearInterval(state.penaltyTimer);
+            state.penaltyActive = false;
+            nextBtn.disabled = false;
+            nextBtn.textContent = 'Next →';
+          } else {
+            nextBtn.textContent = `Wait ${remaining.toFixed(1)}s`;
+          }
+        }, 100);
       }
 
       updateStatsUI();
@@ -1904,6 +1974,18 @@
       return String(randInt(100000, 999999));
     }
 
+    window.openFullScreenClassArena = function() {
+      if (!state.activeClassCode) return;
+      document.getElementById('fullscreen-class-arena').classList.remove('hidden');
+      if (state.latestClassDoc) {
+        renderLiveClassRoomState(state.latestClassDoc);
+      }
+    };
+
+    window.minimizeFullScreenClassArena = function() {
+      document.getElementById('fullscreen-class-arena').classList.add('hidden');
+    };
+
     window.createLiveClassRoom = async function(e) {
       e.preventDefault();
       const clsYear = parseInt(document.getElementById('host-class-year').value, 10);
@@ -1940,7 +2022,7 @@
           yearGroup: clsYear,
           topic: clsTopic,
           status: 'lobby', // 'lobby' | 'question' | 'finished'
-          currentRound: -1,
+          currentRound: 0,
           questions,
           createdAt: serverTimestamp()
         };
@@ -1959,11 +2041,13 @@
         state.isClassHost = true;
         state.classPlayerId = playerId;
         state.classPlayerName = `${hostName} (Host)`;
+        state.classAnsweredRound = -1;
         attachLiveClassListeners(joinCode);
         switchMainView('class');
+        openFullScreenClassArena();
       } catch (err) {
         console.error('Failed to create live class room:', err);
-        appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not create live class room in Firestore: ${err.message}`);
+        appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not create live class room: ${err.message}`);
       } finally {
         btn.disabled = false;
         btn.textContent = '✨ Generate 6-Digit Join Code & Open Classroom';
@@ -1983,7 +2067,7 @@
         const roomRef = doc(db, 'live_classes', code);
         const snap = await getDoc(roomRef);
         if (!snap.exists()) {
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `No live class found with code "${code}". Double-check the 6-digit code with your teacher!`);
+          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `No live class found with code "${code}". Check the 6-digit code and try again.`);
           return;
         }
 
@@ -2001,7 +2085,9 @@
         state.isClassHost = roomData.hostUid === (state.user?.uid || '');
         state.classPlayerId = playerId;
         state.classPlayerName = playerName;
+        state.classAnsweredRound = -1;
         attachLiveClassListeners(code);
+        openFullScreenClassArena();
       } catch (err) {
         console.error('Error joining class:', err);
         appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Error joining class: ${err.message}`);
@@ -2020,6 +2106,12 @@
       state.classUnsubscribe = onSnapshot(doc(db, 'live_classes', code), (snap) => {
         if (!snap.exists()) return;
         const data = snap.data();
+        const roundChanged = !state.latestClassDoc || state.latestClassDoc.currentRound !== data.currentRound || state.latestClassDoc.status !== data.status;
+        if (roundChanged && data.status === 'question') {
+          state.classAnsweredRound = -1;
+          state.penaltyActive = false;
+          clearInterval(state.penaltyTimer);
+        }
         state.latestClassDoc = data;
         renderLiveClassRoomState(data);
       });
@@ -2039,140 +2131,187 @@
 
     function renderLiveClassRoomState(data) {
       document.getElementById('active-class-code').textContent = data.code;
+      document.getElementById('fs-class-code').textContent = data.code;
+
       const topicObj = TOPICS.find(t => t.id === data.topic);
-      document.getElementById('active-class-meta').textContent = `Year ${data.yearGroup} • ${topicObj ? topicObj.name : data.topic}`;
+      const metaText = `Year ${data.yearGroup} • ${topicObj ? topicObj.name : data.topic}`;
+      document.getElementById('active-class-meta').textContent = metaText;
+      document.getElementById('fs-class-meta').textContent = metaText;
 
-      const hostControls = document.getElementById('class-host-controls');
-      const hostBadge = document.getElementById('class-host-badge');
-      if (state.isClassHost) {
-        hostControls.classList.remove('hidden');
-        hostBadge.textContent = 'You are Host';
-      } else {
-        hostControls.classList.add('hidden');
-        hostBadge.textContent = `Host: ${data.hostName || 'Teacher'}`;
-      }
+      const fsLobby = document.getElementById('fs-stage-lobby');
+      const fsQuestion = document.getElementById('fs-stage-question');
+      const fsPodium = document.getElementById('fs-stage-podium');
+      const fsHostControls = document.getElementById('fs-host-controls');
+      const fsHostActionBtn = document.getElementById('fs-host-action-btn');
+      const fsHostNextWrap = document.getElementById('fs-host-next-wrap');
+      const fsNextBtn = document.getElementById('fs-next-btn');
+      const fsReplayBtn = document.getElementById('fs-replay-btn');
 
-      const stageLobby = document.getElementById('class-stage-lobby');
-      const stageQuestion = document.getElementById('class-stage-question');
-      const hostActionBtn = document.getElementById('class-host-action-btn');
-      const hostNextWrap = document.getElementById('class-host-next-wrap');
-      const nextBtn = document.getElementById('class-next-btn');
+      fsLobby.classList.add('hidden');
+      fsQuestion.classList.add('hidden');
+      fsPodium.classList.add('hidden');
+
+      const canControl = Boolean(state.isClassHost || (state.user && state.user.isGuest));
+      fsHostControls.classList.toggle('hidden', !canControl);
+      fsReplayBtn.classList.toggle('hidden', !canControl);
+
+      const questions = data.questions || [];
+      const total = questions.length || 1;
+      const rawRound = typeof data.currentRound === 'number' && data.currentRound >= 0 ? data.currentRound : 0;
+      const idx = Math.min(rawRound, total - 1);
 
       if (data.status === 'lobby') {
-        document.getElementById('active-class-status').textContent = 'Lobby Open — Waiting for Host';
-        stageLobby.classList.remove('hidden');
-        stageQuestion.classList.add('hidden');
-        hostActionBtn.textContent = '▶️ Start Question 1';
+        document.getElementById('fs-class-status').textContent = 'Lobby Ready — Starting at Question 1';
+        fsLobby.classList.remove('hidden');
+        fsHostActionBtn.textContent = '▶️ Start Question 1';
       } else if (data.status === 'question') {
-        const idx = data.currentRound || 0;
-        const questions = data.questions || [];
         const q = questions[idx];
-        document.getElementById('active-class-status').textContent = `Question ${idx + 1} of ${questions.length} Live!`;
-        stageLobby.classList.add('hidden');
-        stageQuestion.classList.remove('hidden');
+        document.getElementById('fs-class-status').textContent = `Live Round ${idx + 1} of ${total}`;
+        fsQuestion.classList.remove('hidden');
 
-        document.getElementById('class-q-index').textContent = idx + 1;
-        document.getElementById('class-q-total').textContent = questions.length;
-        document.getElementById('class-q-topic').textContent = q?.topicName || 'Math';
-        document.getElementById('class-q-prompt').textContent = q?.prompt || '';
+        document.getElementById('fs-q-index').textContent = idx + 1;
+        document.getElementById('fs-q-total').textContent = total;
+        document.getElementById('fs-q-topic').textContent = q?.topicName || 'Math';
+        document.getElementById('fs-q-prompt').textContent = q?.prompt || '';
 
-        const fb = document.getElementById('class-q-feedback');
+        const fb = document.getElementById('fs-q-feedback');
         fb.classList.add('hidden');
 
-        if (state.isClassHost) {
-          hostNextWrap.classList.remove('hidden');
-          nextBtn.textContent = (idx + 1 < questions.length) ? `Next Question (${idx + 2}/${questions.length}) →` : 'Finish & Show Final Podium 🏆';
+        if (canControl) {
+          fsHostNextWrap.classList.remove('hidden');
+          fsNextBtn.textContent = (idx + 1 < total)
+            ? `Next Question (${idx + 2} of ${total}) →`
+            : 'Finish & Show Final Podium 🏆';
         } else {
-          hostNextWrap.classList.add('hidden');
+          fsHostNextWrap.classList.add('hidden');
         }
 
-        const optGrid = document.getElementById('class-q-options');
+        const optGrid = document.getElementById('fs-q-options');
         optGrid.innerHTML = '';
         const alreadyAnsweredThisRound = state.classAnsweredRound === idx;
+        const tileColors = [
+          'border-rose-500/50 hover:border-rose-400 bg-rose-950/30',
+          'border-sky-500/50 hover:border-sky-400 bg-sky-950/30',
+          'border-amber-500/50 hover:border-amber-400 bg-amber-950/30',
+          'border-emerald-500/50 hover:border-emerald-400 bg-emerald-950/30'
+        ];
         (q?.options || []).forEach((opt, oIdx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.disabled = alreadyAnsweredThisRound;
-          btn.className = 'p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 bg-slate-50 dark:bg-slate-800/60 text-left font-bold text-sm transition flex items-center gap-2.5 disabled:opacity-60';
-          btn.innerHTML = `<span class="w-6 h-6 rounded-md bg-white dark:bg-slate-700 flex items-center justify-center text-xs font-extrabold text-indigo-600">${['A','B','C','D'][oIdx]}</span><span class="font-mono">${escapeHTML(opt)}</span>`;
+          btn.disabled = alreadyAnsweredThisRound || state.penaltyActive;
+          btn.className = `p-4 sm:p-5 rounded-2xl border-2 ${tileColors[oIdx % 4]} text-left font-extrabold text-base sm:text-lg transition flex items-center gap-3.5 disabled:opacity-50`;
+          btn.innerHTML = `<span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-sm font-black shrink-0">${['A','B','C','D'][oIdx]}</span><span class="font-mono">${escapeHTML(opt)}</span>`;
           btn.onclick = () => submitLiveClassAnswer(idx, q, opt, btn);
           optGrid.appendChild(btn);
         });
       } else if (data.status === 'finished') {
-        document.getElementById('active-class-status').textContent = '🏆 Final Class Podium!';
-        stageLobby.classList.remove('hidden');
-        stageQuestion.classList.add('hidden');
-        hostActionBtn.textContent = '🔄 Play Again (Question 1)';
+        document.getElementById('fs-class-status').textContent = '🏆 Session Complete';
+        fsPodium.classList.remove('hidden');
       }
     }
 
     function renderLiveClassPlayers(players) {
-      document.getElementById('class-roster-count').textContent = players.length;
-      document.getElementById('class-roster-pills').innerHTML = players.map(p => `
-        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/50">
+      document.getElementById('fs-roster-count').textContent = players.length;
+      document.getElementById('fs-roster-pills').innerHTML = players.map(p => `
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
           ${escapeHTML(p.name)}
         </span>
       `).join('');
 
       const medals = ['🥇', '🥈', '🥉'];
-      document.getElementById('class-leaderboard-list').innerHTML = players.map((p, i) => `
-        <div class="flex items-center justify-between px-3 py-2 rounded-xl ${i === 0 ? 'bg-amber-50 dark:bg-amber-950/40 border border-amber-300/70 dark:border-amber-700/60' : 'bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60'}">
+      const standingsHTML = players.map((p, i) => `
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl ${i === 0 ? 'bg-amber-500/20 border border-amber-400/50' : 'bg-slate-900 border border-slate-800'}">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="font-extrabold">${medals[i] || '#' + (i + 1)}</span>
+            <span class="font-black">${medals[i] || '#' + (i + 1)}</span>
             <span class="font-bold truncate">${escapeHTML(p.name)}</span>
           </div>
-          <span class="font-mono font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0">${p.score || 0} pts</span>
+          <span class="font-mono font-extrabold text-indigo-300 shrink-0">${p.score || 0} pts</span>
         </div>
       `).join('');
+
+      document.getElementById('fs-leaderboard-strip').innerHTML = standingsHTML;
+      document.getElementById('fs-podium-list').innerHTML = standingsHTML;
     }
 
     window.hostStartOrAdvanceClassRound = async function() {
-      if (!state.activeClassCode || !state.latestClassDoc) return;
+      if (!state.activeClassCode || !state.latestClassDoc || state.penaltyActive) return;
       const d = state.latestClassDoc;
       const total = (d.questions || []).length;
       let nextRound = 0;
+
       if (d.status === 'question') {
-        nextRound = (d.currentRound || 0) + 1;
+        const current = typeof d.currentRound === 'number' && d.currentRound >= 0 ? d.currentRound : 0;
+        nextRound = current + 1;
+      } else if (d.status === 'finished') {
+        nextRound = 0;
       }
 
-      if (nextRound >= total) {
-        await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: 'finished' });
-      } else {
+      const nextStatus = nextRound >= total ? 'finished' : 'question';
+      const clampedRound = nextStatus === 'question' ? nextRound : 0;
+
+      state.classAnsweredRound = -1;
+      const optimistic = { ...d, status: nextStatus, currentRound: clampedRound };
+      state.latestClassDoc = optimistic;
+      renderLiveClassRoomState(optimistic);
+
+      try {
         await updateDoc(doc(db, 'live_classes', state.activeClassCode), {
-          status: 'question',
-          currentRound: nextRound
+          status: nextStatus,
+          currentRound: clampedRound
         });
+      } catch (err) {
+        console.warn('Round update sync warning:', err);
       }
     };
 
     window.hostEndClassGame = async function() {
       if (!state.activeClassCode) return;
-      await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: 'finished' });
+      if (state.latestClassDoc) {
+        state.latestClassDoc = { ...state.latestClassDoc, status: 'finished' };
+        renderLiveClassRoomState(state.latestClassDoc);
+      }
+      try {
+        await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: 'finished' });
+      } catch (_) {}
     };
 
     async function submitLiveClassAnswer(roundIdx, q, choice, btn) {
-      if (!state.activeClassCode || !state.classPlayerId || state.classAnsweredRound === roundIdx) return;
+      if (!state.activeClassCode || !state.classPlayerId || state.classAnsweredRound === roundIdx || state.penaltyActive) return;
       state.classAnsweredRound = roundIdx;
-      document.querySelectorAll('#class-q-options button').forEach(b => (b.disabled = true));
+      document.querySelectorAll('#fs-q-options button').forEach(b => (b.disabled = true));
 
       const isCorrect = normalizeMathStr(choice) === normalizeMathStr(q.answer);
-      const fb = document.getElementById('class-q-feedback');
+      const fb = document.getElementById('fs-q-feedback');
       fb.classList.remove('hidden');
 
       if (isCorrect) {
-        btn.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60');
+        btn.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-900/60');
         const pointsEarned = 150;
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 border border-emerald-300 dark:border-emerald-800';
-        fb.textContent = `✅ Correct! +${pointsEarned} class points`;
+        fb.className = 'p-4 rounded-2xl text-sm font-extrabold text-center bg-emerald-950/90 text-emerald-200 border border-emerald-500/50';
+        fb.textContent = `✅ Correct! +${pointsEarned} points`;
         try {
           await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), {
             score: increment(pointsEarned)
           });
         } catch (_) {}
       } else {
-        btn.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60');
-        fb.className = 'p-3 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800';
-        fb.textContent = `❌ Not quite — Answer was ${q.answer}`;
+        btn.classList.add('ring-4', 'ring-rose-500', 'bg-rose-950/70');
+        state.penaltyActive = true;
+        let secLeft = 2.0;
+        fb.className = 'p-4 rounded-2xl text-sm font-extrabold text-center bg-rose-950/90 text-rose-200 border border-rose-500/50';
+        fb.textContent = `❌ Incorrect (Answer: ${q.answer}) — 0 pts • Cooldown ${secLeft.toFixed(1)}s`;
+
+        clearInterval(state.penaltyTimer);
+        state.penaltyTimer = setInterval(() => {
+          secLeft = Math.max(0, secLeft - 0.1);
+          if (secLeft <= 0.05) {
+            clearInterval(state.penaltyTimer);
+            state.penaltyActive = false;
+            fb.textContent = `❌ Incorrect (Answer: ${q.answer}) — 0 pts • Ready for next round`;
+          } else {
+            fb.textContent = `❌ Incorrect (Answer: ${q.answer}) — 0 pts • Cooldown ${secLeft.toFixed(1)}s`;
+          }
+        }, 100);
       }
     }
 
@@ -2185,9 +2324,13 @@
 
     window.leaveLiveClassRoom = function() {
       detachLiveClassListeners();
+      minimizeFullScreenClassArena();
       state.activeClassCode = null;
       state.isClassHost = false;
+      state.latestClassDoc = null;
       state.classAnsweredRound = -1;
+      state.penaltyActive = false;
+      clearInterval(state.penaltyTimer);
       document.getElementById('class-active-view').classList.add('hidden');
       document.getElementById('class-join-view').classList.remove('hidden');
     };
@@ -2196,7 +2339,6 @@
     // 8. FIRESTORE `api_key` COLLECTION LOADER & GROQ (openai/gpt-oss-120b) AI
     // =========================================================================
     async function fetchGroqKeyFromFirestore(notifyUser = false) {
-      const badge = document.getElementById('teacher-firestore-key-badge');
       try {
         const snap = await getDocs(query(collection(db, 'api_key'), limit(10)));
         let foundKey = '';
@@ -2213,60 +2355,29 @@
           state.aiProvider = 'groq';
           localStorage.setItem('mq_ai_key', state.aiKey);
           localStorage.setItem('mq_ai_provider', 'groq');
-          if (badge) {
-            badge.textContent = 'Connected (Firestore)';
-            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
-          }
           if (notifyUser) {
-            appendBuddyMessage(STUDY_BUDDIES[state.year].name, '✅ Loaded Groq API key from Firestore collection `api_key` (`api_key_id`)!');
+            appendBuddyMessage(STUDY_BUDDIES[state.year].name, '✅ Loaded Groq API key from Firestore.');
           }
-        } else {
-          if (badge) {
-            badge.textContent = state.aiKey ? 'Local Override Active' : 'No Key in api_key';
-            badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';
-          }
-          if (notifyUser) {
-            appendBuddyMessage(STUDY_BUDDIES[state.year].name, 'ℹ️ Checked Firestore `api_key` collection (`api_key_id` field). Add a document with `api_key_id` or paste a key in AI Setup.');
-          }
+        } else if (notifyUser) {
+          appendBuddyMessage(STUDY_BUDDIES[state.year].name, 'ℹ️ No key found in Firestore `api_key` yet.');
         }
-        updateAIStatusUI();
       } catch (err) {
-        console.warn('Firestore api_key read skipped/restricted:', err);
-        if (badge) {
-          badge.textContent = state.aiKey ? 'Local Key Active' : 'Offline Fallback';
-          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
-        }
+        console.warn('Firestore api_key read skipped:', err);
         if (notifyUser) {
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not read Firestore \`api_key\` collection (${err.message}). Check Firestore rules or set a key in Free AI Setup.`);
+          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not read Firestore \`api_key\`: ${err.message}`);
         }
       }
     }
 
-    function updateAIStatusUI() {
-      const hasKey = Boolean(state.aiKey && state.aiKey.trim().length > 4);
-      const label = document.getElementById('ai-btn-label');
-      const pill = document.getElementById('ai-mode-pill');
-      if (hasKey) {
-        const names = { groq: 'Groq gpt-oss-120b', gemini: 'Gemini Flash AI', openrouter: 'OpenRouter AI' };
-        label.textContent = names[state.aiProvider] || 'AI Active';
-        pill.textContent = `✨ ${names[state.aiProvider]}`;
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300';
-      } else {
-        label.textContent = 'Free AI Setup';
-        pill.textContent = 'Built-in Tutor';
-        pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
-      }
-    }
-
-    window.openAISettingsModal = function() {
+    window.openSecretConfigModal = function() {
       document.getElementById('ai-provider-select').value = state.aiProvider;
       document.getElementById('ai-api-key-input').value = state.aiKey;
       updateAIProviderHint();
-      document.getElementById('ai-settings-modal').classList.remove('hidden');
+      document.getElementById('secret-config-modal').classList.remove('hidden');
     };
 
-    window.closeAISettingsModal = function() {
-      document.getElementById('ai-settings-modal').classList.add('hidden');
+    window.closeSecretConfigModal = function() {
+      document.getElementById('secret-config-modal').classList.add('hidden');
     };
 
     window.updateAIProviderHint = function() {
@@ -2275,9 +2386,9 @@
       if (p === 'groq') {
         guide.innerHTML = 'Reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) and calls Groq model <code>openai/gpt-oss-120b</code>.';
       } else if (p === 'gemini') {
-        guide.innerHTML = 'Get a 100% free key (no credit card) at <strong>aistudio.google.com</strong> → Click <em>"Create API Key"</em>.';
+        guide.innerHTML = 'Uses Google AI Studio Gemini 2.5 Flash free tier.';
       } else {
-        guide.innerHTML = 'Get a free key at <strong>openrouter.ai/keys</strong> → Automatically routes to <code>:free</code> models at zero cost.';
+        guide.innerHTML = 'Uses OpenRouter <code>:free</code> models.';
       }
     };
 
@@ -2286,17 +2397,15 @@
       state.aiKey = document.getElementById('ai-api-key-input').value.trim();
       localStorage.setItem('mq_ai_provider', state.aiProvider);
       localStorage.setItem('mq_ai_key', state.aiKey);
-      updateAIStatusUI();
-      closeAISettingsModal();
+      closeSecretConfigModal();
       const buddy = STUDY_BUDDIES[state.year];
-      appendBuddyMessage(buddy.name, state.aiKey ? `✨ AI Tutor connected (${state.aiProvider})! Ask me any math question for a step-by-step walkthrough.` : 'Switched back to the built-in offline math tutor.');
+      appendBuddyMessage(buddy.name, state.aiKey ? '✨ Updated AI configuration.' : 'Cleared local AI key override.');
     };
 
     window.clearAIKey = function() {
       state.aiKey = '';
       localStorage.removeItem('mq_ai_key');
       document.getElementById('ai-api-key-input').value = '';
-      updateAIStatusUI();
     };
 
     async function callFreeAITutor(userPrompt) {
@@ -2337,7 +2446,6 @@
         return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Let us break that down step by step!';
       }
 
-      // OpenRouter Free Tier
       const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: {
@@ -2363,16 +2471,16 @@
       if (!q) return;
 
       if (!state.aiKey) {
-        appendBuddyMessage(buddy.name, `📘 Step-by-Step Guide: ${q.hint} (${q.formula}). Want full AI explanations? Click "Free AI Setup" in the top bar!`);
+        appendBuddyMessage(buddy.name, `📘 Step-by-Step Guide: ${q.hint} (${q.formula})`);
         return;
       }
 
-      appendBuddyMessage(buddy.name, '✨ Thinking through the steps...');
+      appendBuddyMessage(buddy.name, '✨ Working through the steps...');
       try {
-        const reply = await callFreeAITutor(`Explain how to solve this Year ${state.year} problem without giving away the final number immediately if possible, or show clear steps: "${q.prompt}"`);
-        appendBuddyMessage(`${buddy.name} (AI)`, reply);
+        const reply = await callFreeAITutor(`Explain how to solve this Year ${state.year} problem clearly step by step: "${q.prompt}"`);
+        appendBuddyMessage(buddy.name, reply);
       } catch (err) {
-        appendBuddyMessage(buddy.name, `⚠️ AI API note: ${err.message}. Falling back to built-in hint: ${q.hint}`);
+        appendBuddyMessage(buddy.name, `📘 Step-by-Step Guide: ${q.hint} (${q.formula})`);
       }
     };
 
@@ -2416,12 +2524,8 @@
       appendBuddyMessage(buddy.name, `📐 Key Rule: ${state.currentQuestion.formula}`);
     };
 
-    // Modular hook invoked when specialized condition matches
     function executeSecretFunction(payload = {}) {
-      const modal = document.getElementById('custom-extension-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-      }
+      openSecretConfigModal();
       if (typeof window.onCustomModuleTriggered === 'function') {
         window.onCustomModuleTriggered(payload);
       }
@@ -2487,10 +2591,10 @@
       if (state.aiKey) {
         try {
           const aiReply = await callFreeAITutor(raw);
-          appendBuddyMessage(`${buddy.name} (AI)`, aiReply);
+          appendBuddyMessage(buddy.name, aiReply);
           return;
         } catch (err) {
-          // Graceful fallback to offline solver if key quota/network fails
+          // Graceful fallback to offline solver
         }
       }
 
@@ -2503,14 +2607,256 @@
         } else if (/formula|rule/i.test(raw)) {
           askBuddyForFormula();
         } else {
-          appendBuddyMessage(buddy.name, `Try typing an arithmetic problem (like "18 x 7"), or connect a free AI key in "Free AI Setup" for full conversational tutoring!`);
+          appendBuddyMessage(buddy.name, `Try typing a math problem like "18 x 7" or ask for a hint or formula!`);
         }
       }, 220);
     };
 
     // =========================================================================
-    // 10. TIMER & THEME CONTROLS
+    // 10. 1V1 SAME-GRADE DUELS, LEADERBOARD, TIMER & THEME CONTROLS
     // =========================================================================
+    window.loadGradeLeaderboard = async function() {
+      const listEl = document.getElementById('grade-leaderboard-list');
+      if (!listEl) return;
+      try {
+        const q = query(collection(db, 'users'), where('yearGroup', '==', state.year), limit(10));
+        const snap = await getDocs(q);
+        const rows = [];
+        snap.forEach(d => rows.push(d.data()));
+        rows.sort((a, b) => (b.xp || 0) - (a.xp || 0));
+
+        if (!rows.length) {
+          listEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">No Year ${state.year} players yet.</div>`;
+          return;
+        }
+
+        const medals = ['🥇', '🥈', '🥉'];
+        listEl.innerHTML = rows.slice(0, 5).map((r, i) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/60 dark:border-slate-700/60">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-extrabold">${medals[i] || '#' + (i + 1)}</span>
+              <span class="font-bold truncate">${escapeHTML(r.username || 'Student')}</span>
+            </div>
+            <span class="font-mono font-extrabold text-indigo-600 dark:text-indigo-400 shrink-0">${r.xp || 0} XP</span>
+          </div>
+        `).join('');
+      } catch (_) {
+        listEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Leaderboard available when signed in with Firestore.</div>`;
+      }
+    };
+
+    function showPvPSubView(subId) {
+      ['pvp-lobby-view', 'pvp-searching-view', 'pvp-battle-view', 'pvp-result-view'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== subId);
+      });
+    }
+
+    window.resetPvPToLobby = function() {
+      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      clearInterval(state.pvpBotInterval);
+      state.pvpMatchId = null;
+      showPvPSubView('pvp-lobby-view');
+      loadGradeLeaderboard();
+    };
+
+    window.cancelMatchmaking = async function() {
+      if (state.pvpMatchId) {
+        try { await updateDoc(doc(db, 'duels', state.pvpMatchId), { status: 'cancelled' }); } catch (_) {}
+      }
+      resetPvPToLobby();
+    };
+
+    window.startSameGradeMatchmaking = async function() {
+      showPvPSubView('pvp-searching-view');
+      const myUid = state.user?.uid || ('guest_' + Date.now());
+      const myName = state.user?.username || 'Student';
+
+      try {
+        const q = query(
+          collection(db, 'duels'),
+          where('yearGroup', '==', state.year),
+          where('status', '==', 'waiting'),
+          limit(5)
+        );
+        const snap = await getDocs(q);
+        let openMatch = null;
+        snap.forEach(d => {
+          const data = d.data();
+          if (!openMatch && data.player1Uid !== myUid) {
+            openMatch = { id: d.id, ...data };
+          }
+        });
+
+        if (openMatch) {
+          state.pvpMatchId = openMatch.id;
+          await updateDoc(doc(db, 'duels', openMatch.id), {
+            player2Uid: myUid,
+            player2Name: myName,
+            status: 'active'
+          });
+          attachPvPListener(openMatch.id, false);
+        } else {
+          const questions = Array.from({ length: 5 }, () => {
+            const qObj = buildQuestion('mixed');
+            return { topicName: qObj.topicName, prompt: qObj.prompt, answer: qObj.answer, options: qObj.options };
+          });
+          const docRef = await addDoc(collection(db, 'duels'), {
+            yearGroup: state.year,
+            status: 'waiting',
+            player1Uid: myUid,
+            player1Name: myName,
+            player1Score: 0,
+            player2Uid: '',
+            player2Name: '',
+            player2Score: 0,
+            questions,
+            createdAt: serverTimestamp()
+          });
+          state.pvpMatchId = docRef.id;
+          attachPvPListener(docRef.id, true);
+        }
+      } catch (err) {
+        console.warn('Firestore PvP fallback to bot duel:', err);
+        startBotPracticeDuel();
+      }
+    };
+
+    function attachPvPListener(matchId, isPlayer1) {
+      if (state.pvpUnsubscribe) state.pvpUnsubscribe();
+      let started = false;
+      state.pvpUnsubscribe = onSnapshot(doc(db, 'duels', matchId), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        if (d.status === 'cancelled') {
+          resetPvPToLobby();
+          return;
+        }
+        if (!started && d.status === 'active') {
+          started = true;
+          state.pvpIsBot = false;
+          state.pvpQuestions = d.questions || [];
+          state.pvpRound = 0;
+          state.pvpMyScore = 0;
+          state.pvpOppScore = 0;
+          state.pvpOppName = isPlayer1 ? (d.player2Name || 'Challenger') : (d.player1Name || 'Challenger');
+          showPvPSubView('pvp-battle-view');
+          renderPvPRound();
+        } else if (started) {
+          state.pvpOppScore = isPlayer1 ? (d.player2Score || 0) : (d.player1Score || 0);
+          updatePvPScoreboardUI();
+        }
+      });
+    }
+
+    window.startBotPracticeDuel = function() {
+      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      clearInterval(state.pvpBotInterval);
+
+      const buddy = STUDY_BUDDIES[state.year];
+      state.pvpIsBot = true;
+      state.pvpOppName = `${buddy.name} (Yr ${state.year} Bot)`;
+      state.pvpQuestions = Array.from({ length: 5 }, () => {
+        const qObj = buildQuestion('mixed');
+        return { topicName: qObj.topicName, prompt: qObj.prompt, answer: qObj.answer, options: qObj.options };
+      });
+      state.pvpRound = 0;
+      state.pvpMyScore = 0;
+      state.pvpOppScore = 0;
+
+      showPvPSubView('pvp-battle-view');
+      renderPvPRound();
+
+      state.pvpBotInterval = setInterval(() => {
+        if (state.pvpRound >= state.pvpQuestions.length) {
+          clearInterval(state.pvpBotInterval);
+          return;
+        }
+        if (Math.random() < 0.65) {
+          state.pvpOppScore += 100;
+          updatePvPScoreboardUI();
+        }
+      }, 2800);
+    };
+
+    function updatePvPScoreboardUI() {
+      document.getElementById('pvp-me-name').textContent = state.user?.username || 'You';
+      document.getElementById('pvp-opp-name').textContent = state.pvpOppName;
+      document.getElementById('pvp-me-score').textContent = state.pvpMyScore;
+      document.getElementById('pvp-opp-score').textContent = state.pvpOppScore;
+      const maxPts = Math.max(500, state.pvpMyScore, state.pvpOppScore);
+      document.getElementById('pvp-me-bar').style.width = `${Math.min(100, (state.pvpMyScore / maxPts) * 100)}%`;
+      document.getElementById('pvp-opp-bar').style.width = `${Math.min(100, (state.pvpOppScore / maxPts) * 100)}%`;
+    }
+
+    function renderPvPRound() {
+      if (state.pvpRound >= state.pvpQuestions.length) {
+        finishPvPMatch();
+        return;
+      }
+      const q = state.pvpQuestions[state.pvpRound];
+      state.pvpRoundStartTime = Date.now();
+      updatePvPScoreboardUI();
+      document.getElementById('pvp-round-num').textContent = state.pvpRound + 1;
+      document.getElementById('pvp-q-topic').textContent = q.topicName;
+      document.getElementById('pvp-question-text').textContent = q.prompt;
+
+      const grid = document.getElementById('pvp-options-grid');
+      grid.innerHTML = '';
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 bg-slate-50 dark:bg-slate-800/60 text-left font-bold text-sm transition flex items-center gap-2.5';
+        btn.innerHTML = `<span class="w-6 h-6 rounded-md bg-white dark:bg-slate-700 flex items-center justify-center text-xs font-extrabold text-indigo-600">${['A','B','C','D'][idx]}</span><span class="font-mono">${escapeHTML(opt)}</span>`;
+        btn.onclick = () => handlePvPAnswer(opt, q.answer);
+        grid.appendChild(btn);
+      });
+    }
+
+    async function handlePvPAnswer(choice, correctAnswer) {
+      document.querySelectorAll('#pvp-options-grid button').forEach(b => (b.disabled = true));
+      if (normalizeMathStr(choice) === normalizeMathStr(correctAnswer)) {
+        const elapsedSec = (Date.now() - state.pvpRoundStartTime) / 1000;
+        const speedBonus = Math.max(0, Math.round((10 - Math.min(10, elapsedSec)) * 5));
+        state.pvpMyScore += 100 + speedBonus;
+        updatePvPScoreboardUI();
+
+        if (!state.pvpIsBot && state.pvpMatchId) {
+          try {
+            const snap = await getDoc(doc(db, 'duels', state.pvpMatchId));
+            if (snap.exists()) {
+              const d = snap.data();
+              const isP1 = d.player1Uid === (state.user?.uid || '');
+              await updateDoc(doc(db, 'duels', state.pvpMatchId), isP1 ? { player1Score: state.pvpMyScore } : { player2Score: state.pvpMyScore });
+            }
+          } catch (_) {}
+        }
+      }
+
+      setTimeout(() => {
+        state.pvpRound++;
+        renderPvPRound();
+      }, 450);
+    }
+
+    function finishPvPMatch() {
+      clearInterval(state.pvpBotInterval);
+      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      showPvPSubView('pvp-result-view');
+
+      const won = state.pvpMyScore >= state.pvpOppScore;
+      if (won) {
+        state.wins++;
+        state.xp += 35;
+        state.level = Math.floor(state.xp / 100) + 1;
+        updateStatsUI();
+        syncProgressToFirestore();
+      }
+
+      document.getElementById('pvp-result-emoji').textContent = won ? '🏆' : '💪';
+      document.getElementById('pvp-result-title').textContent = won ? 'Duel Victory!' : 'Good Fight!';
+      document.getElementById('pvp-result-subtitle').textContent = `Final Score — You: ${state.pvpMyScore} pts vs ${state.pvpOppName}: ${state.pvpOppScore} pts`;
+    }
+
     window.toggleTimer = function() {
       state.timerEnabled = !state.timerEnabled;
       const disp = document.getElementById('timer-display');
@@ -2547,7 +2893,6 @@
       initYearButtons();
       renderTopicsSidebar();
       updateControlsUI();
-      updateAIStatusUI();
       updateBuddyUI(false);
       nextQuestion();
       fetchGroqKeyFromFirestore(false);
