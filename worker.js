@@ -7,17 +7,61 @@
  */
 
 const DEFAULT_TARGETS = {
+  // 1. KickMX
+  kickmx: {
+    origin: "https://www.kickmx.com",
+    allowedHosts: ["kickmx.com", "www.kickmx.com"]
+  },
+  // 2. LarpGPT
+  larpgpt: {
+    origin: "https://larpgpt.com",
+    allowedHosts: ["larpgpt.com", "www.larpgpt.com"]
+  },
+  // 3. Cork7
+  cork7: {
+    origin: "https://cork7.com",
+    allowedHosts: ["cork7.com", "www.cork7.com"]
+  },
+  // 4. Coolmath Games
   coolmath: {
     origin: "https://www.coolmathgames.com",
     allowedHosts: ["coolmathgames.com", "www.coolmathgames.com"]
   },
-  desmos: {
-    origin: "https://www.desmos.com",
-    allowedHosts: ["desmos.com", "www.desmos.com"]
+  // 5. Jackson Hagen
+  jacksonhagen: {
+    origin: "https://jacksonhagen.vercel.app",
+    allowedHosts: ["jacksonhagen.vercel.app"]
   },
-  geogebra: {
-    origin: "https://www.geogebra.org",
-    allowedHosts: ["geogebra.org", "www.geogebra.org"]
+  // 6. Classroom Games
+  classroomgames: {
+    origin: "https://classroomgame.github.io",
+    allowedHosts: ["classroomgame.github.io"]
+  },
+  // 7. BFCM Skate
+  bfcmskate: {
+    origin: "https://bfcm.shopify.com/skate",
+    allowedHosts: ["bfcm.shopify.com"]
+  },
+  // 8. Ragdoll Drop
+  ragdolldrop: {
+    origin: "https://ragdolldrop.io/",
+    allowedHosts: ["ragdolldrop.io", "www.ragdolldrop.io"]
+  },
+  // 9. Free Web Games
+  freewebgames: {
+    origin: "https://freewebgames.io/",
+    allowedHosts: ["freewebgames.io", "www.freewebgames.io"]
+  },
+  // 10. Funny School
+  funnyschool: {
+    origin: "https://funny-school.github.io/",
+    allowedHosts: ["funny-school.github.io"]
+  },
+  // 11. VC FivePlay (GTA V or GTA IV will most likely not load)
+  vcfiveplay: {
+    origin: "https://vc.fiveplay.lol/",
+    allowedHosts: ["vc.fiveplay.lol"],
+    warningNote: "GTA V or GTA IV will most likely not load in this web/proxy environment."
   }
 };
 
