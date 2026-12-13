@@ -53,29 +53,28 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
 
   <!-- ======================================================================= -->
-  <!-- AUTHENTICATION GATEWAY (FIREBASE SIGN IN / SIGN UP + GUEST FALLBACK)    -->
+  <!-- FIREBASE AUTHENTICATION & SIGN-UP GATEWAY                               -->
   <!-- ======================================================================= -->
-  <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 overflow-y-auto flex items-center justify-center p-4">
-    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-pop">
+  <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden grid grid-cols-1 md:grid-cols-12 animate-pop my-auto">
 
-      <!-- Left Brand Showcase Panel -->
-      <div class="lg:col-span-5 bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-8 text-white flex flex-col justify-between relative overflow-hidden">
-        <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
-        <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-amber-300/15 blur-xl pointer-events-none"></div>
+      <!-- Left Brand & Pi Mascot Showcase -->
+      <div class="md:col-span-5 bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-6 sm:p-8 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-bold tracking-wide mb-5">
+            <span>🦉</span>
+            <span>MATHQUEST ACADEMY</span>
+          </div>
 
-        <div>
-          <!-- Pi the Math Owl Mascot Emblem -->
-          <div class="w-20 h-20 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 p-2 shadow-xl mb-6 flex items-center justify-center">
-            <svg viewBox="0 0 120 120" class="w-full h-full">
+          <div class="w-28 h-28 mx-auto my-2 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 p-2 shadow-xl flex items-center justify-center animate-bounce-slow">
+            <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Pi the Math Owl Mascot">
               <polygon points="60,8 106,26 60,42 14,26" fill="#1e1b4b" />
-              <rect x="42" y="32" width="36" height="10" rx="4" fill="#312e81" />
-              <line x1="96" y1="29" x2="102" y2="48" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
-              <circle cx="102" cy="50" r="3.5" fill="#fbbf24" />
-              <path d="M28 45 L22 30 L40 38 Z" fill="#6366f1" />
-              <path d="M92 45 L98 30 L80 38 Z" fill="#6366f1" />
-              <ellipse cx="60" cy="72" rx="36" ry="38" fill="#818cf8" />
-              <ellipse cx="60" cy="78" rx="24" ry="26" fill="#e0e7ff" />
-              <text x="60" y="92" text-anchor="middle" fill="#4338ca" font-size="22" font-weight="900" font-family="Georgia, serif">π</text>
+              <rect x="42" y="32" width="36" height="9" rx="4" fill="#312e81" />
+              <line x1="96" y1="29" x2="102" y2="47" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+              <circle cx="102" cy="49" r="3.5" fill="#fbbf24" />
+              <ellipse cx="60" cy="72" rx="36" ry="38" fill="#a5b4fc" />
+              <ellipse cx="60" cy="79" rx="23" ry="25" fill="#eef2ff" />
+              <text x="60" y="92" text-anchor="middle" fill="#4338ca" font-size="21" font-weight="900" font-family="Georgia, serif">π</text>
               <circle cx="44" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
               <circle cx="76" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
               <line x1="58" y1="58" x2="62" y2="58" stroke="#1e1b4b" stroke-width="3.5" />
@@ -84,93 +83,81 @@
               <circle cx="48" cy="55" r="2.2" fill="#ffffff" />
               <circle cx="76" cy="55" r="2.2" fill="#ffffff" />
               <polygon points="55,66 65,66 60,75" fill="#f59e0b" />
-              <ellipse cx="45" cy="109" rx="8" ry="4" fill="#f59e0b" />
-              <ellipse cx="75" cy="109" rx="8" ry="4" fill="#f59e0b" />
             </svg>
           </div>
 
-          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide uppercase mb-3">100% Free & Unlimited</span>
-          <h1 class="text-3xl font-extrabold tracking-tight leading-tight">MathQuest Academy</h1>
-          <p class="text-indigo-100 text-sm mt-3 leading-relaxed">
-            Master Year 1–12 math with dedicated student study buddies, real-time 1v1 same-grade duels, XP Quest coins, and live classes.
+          <h1 class="text-2xl font-black tracking-tight text-center mt-3">Meet Pi the Math Owl</h1>
+          <p class="text-indigo-100 text-xs sm:text-sm text-center mt-2 leading-relaxed">
+            Study with dedicated buddies from <strong>Year 1 to Year 12</strong>, earn <strong>Quest Coins</strong>, unlock <strong>Live Class characters</strong>, and battle classmates in 1v1 duels or live classrooms.
           </p>
         </div>
 
-        <div class="mt-8 space-y-2.5 text-xs text-indigo-100">
-          <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">⚔️</span>
-            <span>Real-time 1v1 duels matched by your exact grade</span>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">🪙</span>
-            <span>Earn Quest Coins from XP & unlock Live Class characters</span>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <span class="w-6 h-6 rounded-lg bg-white/15 flex items-center justify-center font-bold">🏫</span>
-            <span>Kahoot & Blooket-style Live Classrooms with 6-digit codes</span>
-          </div>
+        <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-indigo-100 font-medium">
+          <span>✓ Years 1–12 Buddies</span>
+          <span>✓ 1v1 & Live Class</span>
+          <span>✓ Quest Coins</span>
         </div>
       </div>
 
-      <!-- Right Auth Form Panel -->
-      <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
-        <div class="flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 mb-6">
-          <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
-            Create Account
-          </button>
-          <button type="button" id="tab-signin" onclick="switchAuthTab('signin')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition">
-            Sign In
-          </button>
+      <!-- Right Auth Forms -->
+      <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+        <div class="flex items-center justify-between mb-5">
+          <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-full max-w-xs">
+            <button id="tab-signup" type="button" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
+              Sign Up
+            </button>
+            <button id="tab-signin" type="button" onclick="switchAuthTab('signin')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition">
+              Sign In
+            </button>
+          </div>
         </div>
 
-        <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
+        <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
 
         <!-- Sign Up Form -->
         <form id="signup-form" onsubmit="handleFirebaseSignUp(event)" class="space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <div>
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Username</label>
-              <input id="signup-username" type="text" required minlength="2" maxlength="20" placeholder="e.g. MathWizard99" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+              <label for="signup-username" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Username</label>
+              <input id="signup-username" type="text" required minlength="2" maxlength="24" placeholder="e.g. MathWizard99" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-medium" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Age & Year Group</label>
+              <label for="signup-year" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Age / Year Group</label>
               <select id="signup-year" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold">
-                <option value="1">Age 6–7 • Year 1 (Buddy: Maddy)</option>
-                <option value="2">Age 7–8 • Year 2 (Buddy: Lucas)</option>
-                <option value="3">Age 8–9 • Year 3 (Buddy: Sofia)</option>
-                <option value="4" selected>Age 9–10 • Year 4 (Buddy: Luke)</option>
-                <option value="5">Age 10–11 • Year 5 (Buddy: Chloe)</option>
-                <option value="6">Age 11–12 • Year 6 (Buddy: Ethan)</option>
-                <option value="7">Age 12–13 • Year 7 (Buddy: Maya)</option>
-                <option value="8">Age 13–14 • Year 8 (Buddy: Noah)</option>
-                <option value="9">Age 14–15 • Year 9 (Buddy: Ava)</option>
-                <option value="10">Age 15–16 • Year 10 (Buddy: Liam)</option>
-                <option value="11">Age 16–17 • Year 11 (Buddy: Zara)</option>
-                <option value="12">Age 17–18 • Year 12 (Buddy: Leo)</option>
+                <option value="1">Year 1 (Age ~6)</option>
+                <option value="2">Year 2 (Age ~7)</option>
+                <option value="3">Year 3 (Age ~8)</option>
+                <option value="4" selected>Year 4 (Age ~9)</option>
+                <option value="5">Year 5 (Age ~10)</option>
+                <option value="6">Year 6 (Age ~11)</option>
+                <option value="7">Year 7 (Age ~12)</option>
+                <option value="8">Year 8 (Age ~13)</option>
+                <option value="9">Year 9 (Age ~14)</option>
+                <option value="10">Year 10 (Age ~15)</option>
+                <option value="11">Year 11 (Age ~16)</option>
+                <option value="12">Year 12 (Age ~17)</option>
               </select>
             </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Account Role</label>
+              <label for="signup-role" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Account Role</label>
               <select id="signup-role" onchange="handleSignupRoleChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold">
-                <option value="student" selected>🎓 Student</option>
-                <option value="teacher">👩‍🏫 Teacher (Host Live Classes)</option>
+                <option value="student" selected>Student</option>
+                <option value="teacher">Teacher</option>
               </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Email Address</label>
-              <input id="signup-email" type="email" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
             </div>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Password (min 6 characters)</label>
-            <input id="signup-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+            <label for="signup-email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+            <input id="signup-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
           </div>
 
-          <button type="submit" id="signup-submit-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
+          <div>
+            <label for="signup-password" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Password</label>
+            <input id="signup-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+          </div>
+
+          <button id="signup-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
             Create Student Profile & Start →
           </button>
         </form>
@@ -178,26 +165,267 @@
         <!-- Sign In Form -->
         <form id="signin-form" onsubmit="handleFirebaseSignIn(event)" class="hidden space-y-4">
           <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Email Address</label>
-            <input id="signin-email" type="email" required placeholder="student@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+            <label for="signin-email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+            <input id="signin-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Password</label>
-            <input id="signin-password" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
+            <label for="signin-password" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Password</label>
+            <input id="signin-password" type="password" required placeholder="Your password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
           </div>
 
-          <button type="submit" id="signin-submit-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
+          <button id="signin-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
             Sign In to Academy →
           </button>
         </form>
 
-        <!-- Instant Guest Fallback -->
-        <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span class="text-xs text-slate-400">Want to jump straight in?</span>
-          <button type="button" onclick="continueAsGuest()" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
-            Continue as Guest (Instant Access) →
+        <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <span>Want to jump straight in?</span>
+          <button type="button" onclick="continueAsGuest()" class="font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">
+            Continue as Guest →
           </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- ADMIN LOGIN GATE & HIGH-RANKING OFFICIALS PORTAL (VIA LUKE "24 x 54")   -->
+  <!-- ======================================================================= -->
+  <div id="secret-config-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-4xl w-full shadow-2xl animate-pop text-xs overflow-hidden my-auto">
+
+      <div class="px-6 py-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-xl">🛡️</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">Restricted Access</span>
+              <span id="admin-session-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Verified Official</span>
+            </div>
+            <h3 id="admin-modal-heading" class="font-black text-base sm:text-lg tracking-tight mt-0.5">High-Ranking Officials Login</h3>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="admin-logout-btn" onclick="logoutAdminPortal()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white text-[11px] font-extrabold transition">
+            Lock Portal
+          </button>
+          <button type="button" onclick="closeSecretConfigModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center transition">&times;</button>
+        </div>
+      </div>
+
+      <!-- Admin Login Form -->
+      <div id="admin-login-gate" class="p-6 sm:p-8 max-w-md mx-auto space-y-4">
+        <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-slate-700 dark:text-slate-300 leading-relaxed">
+          Enter authorized official credentials verified against Firestore collection <code class="font-mono font-bold text-indigo-600 dark:text-indigo-400">admin / high_ranking_officials</code> (<code class="font-mono">email</code>, <code class="font-mono">password</code>, <code class="font-mono">username</code>).
+        </div>
+
+        <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold"></div>
+
+        <form onsubmit="verifyAdminOfficialLogin(event)" class="space-y-3.5">
+          <div>
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Official Username</label>
+            <input id="admin-login-username" type="text" required autocomplete="off" placeholder="Official username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Official Email</label>
+            <input id="admin-login-email" type="email" required autocomplete="off" placeholder="official@mathsquestacademy.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Official Password</label>
+            <input id="admin-login-password" type="password" required autocomplete="off" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono" />
+          </div>
+          <button type="submit" id="admin-login-submit-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-indigo-500/25 transition">
+            🔓 Authenticate & Unlock Control Center
+          </button>
+        </form>
+      </div>
+
+      <!-- Authenticated Control Center -->
+      <div id="admin-control-center" class="hidden flex-col">
+        <div class="px-6 pt-3 pb-2 bg-slate-100 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
+          <button type="button" onclick="switchAdminTab('proxy')" data-admin-tab="proxy" class="admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-indigo-600 text-white transition">
+            🌐 Reverse Proxy Portal
+          </button>
+          <button type="button" onclick="switchAdminTab('sites')" data-admin-tab="sites" class="admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">
+            🗂️ Proxied Websites
+          </button>
+          <button type="button" onclick="switchAdminTab('users')" data-admin-tab="users" class="admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">
+            👥 Manage People & Access
+          </button>
+          <button type="button" onclick="switchAdminTab('system')" data-admin-tab="system" class="admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">
+            ⚙️ System & AI Config
+          </button>
+        </div>
+
+        <div class="p-6 max-h-[76vh] overflow-y-auto space-y-5">
+          <!-- TAB 1: REVERSE PROXY PORTAL -->
+          <div id="admin-panel-proxy" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div class="md:col-span-5">
+                <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Worker Base URL</label>
+                <div class="flex gap-1.5">
+                  <input id="proxy-worker-base-input" type="url" placeholder="https://mqa.harrythesnacker.workers.dev" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[11px]" />
+                  <button type="button" onclick="saveProxyWorkerBase()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold">Save</button>
+                </div>
+              </div>
+
+              <div class="md:col-span-4">
+                <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Active Proxy Target</label>
+                <select id="proxy-target-select" onchange="updateProxyRoutePreview()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold"></select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Sub-path</label>
+                <input id="proxy-subpath-input" type="text" value="/" oninput="updateProxyRoutePreview()" placeholder="/" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[11px]" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Resolved Route</div>
+                <div id="proxy-resolved-url" class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 truncate mt-0.5">/go/coolmath/</div>
+                <div id="proxy-access-status" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">✓ Access Permitted</div>
+              </div>
+              <div class="flex flex-wrap gap-2 shrink-0">
+                <button type="button" onclick="launchProxiedTargetInFrame()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm transition">
+                  ▶ Load in Viewport
+                </button>
+                <button type="button" onclick="openProxiedTargetNewTab()" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-extrabold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                  ↗ Open Tab
+                </button>
+              </div>
+            </div>
+
+            <div id="proxy-quick-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+
+            <div class="rounded-2xl border border-slate-300 dark:border-slate-700 overflow-hidden bg-slate-950">
+              <div class="px-4 py-2 bg-slate-900 text-slate-300 flex items-center justify-between border-b border-slate-800">
+                <span class="font-mono text-[11px] truncate" id="proxy-frame-bar">Viewport Idle</span>
+                <button type="button" onclick="clearProxyFrame()" class="text-[11px] font-bold text-rose-400 hover:underline">Close Frame</button>
+              </div>
+              <iframe id="proxy-sandbox-frame" title="Reverse Proxy Viewport" class="w-full h-72 sm:h-80 bg-white hidden" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+              <div id="proxy-frame-placeholder" class="h-40 flex flex-col items-center justify-center text-center p-6 text-slate-400">
+                <div class="text-2xl mb-1">🌐</div>
+                <div class="font-bold text-slate-300">Reverse Proxy Sandbox Ready</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: MANAGE PROXIED WEBSITES -->
+          <div id="admin-panel-sites" class="hidden space-y-4">
+            <form onsubmit="addProxiedWebsite(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="font-extrabold text-sm text-slate-900 dark:text-white">Add Proxied Target Website</div>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                <div>
+                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Target Key</label>
+                  <input id="site-key-input" type="text" required pattern="[a-zA-Z0-9_-]{2,24}" placeholder="desmos" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Display Name</label>
+                  <input id="site-name-input" type="text" required placeholder="Desmos" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Origin URL</label>
+                  <input id="site-origin-input" type="url" required placeholder="https://www.desmos.com" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Allowed Hosts</label>
+                  <input id="site-hosts-input" type="text" required placeholder="desmos.com, www.desmos.com" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+                </div>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm transition">
+                + Add Target Website
+              </button>
+            </form>
+            <div id="proxied-sites-list" class="space-y-2"></div>
+          </div>
+
+          <!-- TAB 3: MANAGE PEOPLE & ACCESS -->
+          <div id="admin-panel-users" class="hidden space-y-4">
+            <form onsubmit="addManagedPerson(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="font-extrabold text-sm text-slate-900 dark:text-white">Add Person / Access Rule</div>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+                <div>
+                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Name</label>
+                  <input id="person-name-input" type="text" required placeholder="Alex Taylor" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Username</label>
+                  <input id="person-username-input" type="text" required placeholder="alex_t" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">ID / IP / Email</label>
+                  <input id="person-id-input" type="text" required placeholder="STU-1042" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Access Status</label>
+                  <select id="person-status-input" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold">
+                    <option value="allowed" selected>✅ Allowed</option>
+                    <option value="blocked">⛔ Blocked</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm transition">
+                + Add Person
+              </button>
+            </form>
+
+            <input id="person-search-input" type="text" oninput="renderManagedPeopleList()" placeholder="Filter people..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs" />
+            <div id="managed-people-list" class="space-y-2"></div>
+          </div>
+
+          <!-- TAB 4: SYSTEM & AI CONFIG -->
+          <div id="admin-panel-system" class="hidden space-y-4">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-slate-800 dark:text-slate-200">Firestore <code>api_key</code> Collection</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Reads <code>api_key_id</code> for Groq <code>openai/gpt-oss-120b</code></div>
+              </div>
+              <button type="button" onclick="fetchGroqKeyFromFirestore(true)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">
+                Sync Key
+              </button>
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">AI Provider</label>
+              <select id="ai-provider-select" onchange="updateAIProviderHint()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold">
+                <option value="groq" selected>Groq Cloud — openai/gpt-oss-120b</option>
+                <option value="gemini">Google AI Studio — Gemini 2.5 Flash</option>
+                <option value="openrouter">OpenRouter — Free Models (:free)</option>
+              </select>
+            </div>
+
+            <div id="ai-provider-guide" class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-slate-700 dark:text-slate-300 leading-relaxed">
+              Reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) and calls Groq model <code>openai/gpt-oss-120b</code>.
+            </div>
+
+            <div>
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">API Key Override</label>
+              <input id="ai-api-key-input" type="password" placeholder="gsk_... or AIzaSy... or sk-or-..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono" />
+            </div>
+
+            <div class="flex items-center justify-between">
+              <button type="button" onclick="clearAIKey()" class="text-rose-500 hover:underline font-bold">Clear Key</button>
+              <button type="button" onclick="saveAISettings()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm">Save AI Settings</button>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="exportAdminPortalJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-extrabold transition">
+                ⬇ Export JSON
+              </button>
+              <label class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-extrabold cursor-pointer transition">
+                ⬆ Import JSON
+                <input type="file" accept="application/json" onchange="importAdminPortalJSON(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="syncAdminPortalToFirestore(true)" class="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 font-extrabold transition">
+                ☁️ Sync Firestore
+              </button>
+            </div>
+            <span id="admin-persist-status" class="text-[11px] text-slate-400 font-semibold">Ready</span>
+          </div>
         </div>
       </div>
     </div>
@@ -208,7 +436,6 @@
   <!-- ======================================================================= -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <!-- Brand with Pi the Math Owl Mascot Logo -->
       <div class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-600 p-1 flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
           <svg viewBox="0 0 120 120" class="w-full h-full">
@@ -235,7 +462,6 @@
         </div>
       </div>
 
-      <!-- Mode Navigation Switcher -->
       <div class="hidden md:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
         <button id="nav-solo-btn" onclick="switchMainView('solo')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
           📚 Solo Study
@@ -253,34 +479,28 @@
         </button>
       </div>
 
-      <!-- Progress, Quest Coins, Profile & Theme Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Streak Badge -->
-        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold" title="Current Correct Streak">
+        <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold">
           <span>🔥</span>
           <span id="streak-count">0</span>
         </div>
 
-        <!-- Quest Coins Pill (Opens Quest & Character Shop) -->
         <button onclick="openQuestCharacterModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-yellow-50 dark:bg-yellow-950/50 border border-yellow-300/80 dark:border-yellow-700/60 text-yellow-700 dark:text-yellow-300 text-xs font-extrabold hover:bg-yellow-100 dark:hover:bg-yellow-900/50 transition" title="Quest Coins & Live Class Character Shop">
           <span>🪙</span>
           <span id="user-coins" class="font-mono">0</span>
         </button>
 
-        <!-- XP & Level -->
         <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
           <span>⭐ Lvl <span id="user-level">1</span></span>
           <span class="text-indigo-400">|</span>
           <span class="font-mono"><span id="user-xp">0</span> XP</span>
         </div>
 
-        <!-- Profile & Character Button -->
         <button onclick="openQuestCharacterModal()" id="user-profile-btn" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex items-center gap-1.5 transition" title="Quest Progress, Character Shop & Account">
           <span id="header-char-emoji" class="text-sm leading-none">🦉</span>
           <span id="header-username" class="max-w-[80px] truncate hidden sm:inline">Guest</span>
         </button>
 
-        <!-- Theme Toggle -->
         <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" aria-label="Toggle Dark Mode">
           <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -288,7 +508,6 @@
       </div>
     </div>
 
-    <!-- Mobile View Switcher Bar -->
     <div class="flex md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 gap-1.5 overflow-x-auto">
       <button id="mob-solo-btn" onclick="switchMainView('solo')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white shrink-0">📚 Solo</button>
       <button id="mob-class-btn" onclick="switchMainView('class')" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0">🏫 Class</button>
@@ -331,7 +550,6 @@
   <!-- ======================================================================= -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-    <!-- Left Column: Math Topics & Stats (3 cols) -->
     <aside class="lg:col-span-3 flex flex-col gap-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
         <div class="flex items-center justify-between mb-3">
@@ -360,10 +578,9 @@
       </div>
     </aside>
 
-    <!-- Center Column: Active Arena (5 cols) -->
     <section class="lg:col-span-5 flex flex-col gap-4">
 
-      <!-- VIEW A: SOLO PRACTICE QUIZ CARD -->
+      <!-- VIEW A: SOLO QUIZ CARD -->
       <div id="quiz-card" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -426,7 +643,7 @@
         </div>
       </div>
 
-      <!-- VIEW B: KAHOOT / BLOOKET-STYLE LIVE CLASS ARENA -->
+      <!-- VIEW B: LIVE CLASS -->
       <div id="live-class-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
         <div id="class-join-view" class="space-y-4">
           <div class="flex items-center justify-between">
@@ -436,10 +653,6 @@
             </div>
             <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl">🏫</div>
           </div>
-
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Enter a <strong>6-digit Join Code</strong> and your player name to jump into the live class with your equipped character!
-          </p>
 
           <form onsubmit="joinLiveClassByCode(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -484,7 +697,7 @@
         </div>
       </div>
 
-      <!-- VIEW C: 1v1 SAME-GRADE MULTIPLAYER ARENA -->
+      <!-- VIEW C: 1v1 DUEL -->
       <div id="pvp-arena-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-col justify-between">
         <div id="pvp-lobby-view" class="space-y-5">
           <div class="flex items-center justify-between">
@@ -494,10 +707,6 @@
             </div>
             <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center text-2xl">⚔️</div>
           </div>
-
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Race another student in <strong>Year <span class="pvp-year-label">4</span></strong> across 5 synchronized math challenges! Faster answers earn bonus points.
-          </p>
 
           <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-3">
             <button onclick="startSameGradeMatchmaking()" id="find-match-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
@@ -513,9 +722,7 @@
               <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">🏆 Year <span class="pvp-year-label">4</span> Top Students</h3>
               <button onclick="loadGradeLeaderboard()" class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Refresh</button>
             </div>
-            <div id="grade-leaderboard-list" class="space-y-1.5 max-h-44 overflow-y-auto text-xs">
-              <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Loading Year leaderboard...</div>
-            </div>
+            <div id="grade-leaderboard-list" class="space-y-1.5 max-h-44 overflow-y-auto text-xs"></div>
           </div>
         </div>
 
@@ -523,11 +730,11 @@
           <div class="w-20 h-20 mx-auto rounded-full bg-indigo-600/15 border-2 border-indigo-500 flex items-center justify-center text-3xl animate-pulse-ring">📡</div>
           <div>
             <h3 class="text-lg font-extrabold">Searching Year <span class="pvp-year-label">4</span> Lobby...</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Waiting for another Year <span class="pvp-year-label">4</span> challenger to join...</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Waiting for another Year <span class="pvp-year-label">4</span> challenger...</p>
           </div>
           <div class="flex flex-col sm:flex-row justify-center gap-2 pt-2">
             <button onclick="startBotPracticeDuel()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">
-              🤖 Play Year <span class="pvp-year-label">4</span> Bot Instead
+              🤖 Play Bot Instead
             </button>
             <button onclick="cancelMatchmaking()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold hover:opacity-80 transition">Cancel</button>
           </div>
@@ -577,7 +784,7 @@
         </div>
       </div>
 
-      <!-- VIEW D: TEACHER SETUP CONSOLE -->
+      <!-- VIEW D: TEACHER SETUP -->
       <div id="teacher-setup-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm flex-col justify-between space-y-5">
         <div class="space-y-4">
           <div class="flex items-center justify-between">
@@ -587,10 +794,6 @@
             </div>
             <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl">👩‍🏫</div>
           </div>
-
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            Generate a <strong>6-digit Join Code</strong> for your whole class and launch a full-screen live quiz session.
-          </p>
 
           <form onsubmit="createLiveClassRoom(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -644,7 +847,7 @@
 
     </section>
 
-    <!-- Right Column: Student Study Companion & Tutor Panel (4 cols) -->
+    <!-- Right Column: Year 1-12 Study Buddy -->
     <section class="lg:col-span-4 flex flex-col gap-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between">
         <div>
@@ -704,7 +907,7 @@
   </main>
 
   <!-- ======================================================================= -->
-  <!-- FULL-SCREEN DEDICATED LIVE CLASS ARENA (KAHOOT / BLOOKET STYLE)       -->
+  <!-- FULL-SCREEN LIVE CLASS ARENA                                             -->
   <!-- ======================================================================= -->
   <div id="fullscreen-class-arena" class="hidden fixed inset-0 z-50 w-screen h-screen bg-slate-950 text-white flex flex-col justify-between overflow-y-auto p-4 sm:p-8">
     <div class="max-w-6xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
@@ -736,12 +939,10 @@
     </div>
 
     <div class="max-w-5xl w-full mx-auto my-auto py-6 flex-1 flex flex-col justify-center">
-      <!-- Lobby Stage -->
       <div id="fs-stage-lobby" class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
         <div>
           <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Live Classroom Lobby</span>
           <h2 class="text-2xl sm:text-4xl font-black mt-3">Students Joined: <span id="fs-roster-count" class="text-indigo-400">0</span></h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Share the 6-digit Join Code above so everyone can join with their character.</p>
         </div>
         <div id="fs-roster-pills" class="flex flex-wrap justify-center gap-2 min-h-[44px]"></div>
         <div id="fs-host-controls" class="hidden pt-2 flex flex-wrap justify-center gap-3">
@@ -754,7 +955,6 @@
         </div>
       </div>
 
-      <!-- Active Question Stage -->
       <div id="fs-stage-question" class="hidden bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 space-y-6 shadow-2xl">
         <div class="flex items-center justify-between text-xs sm:text-sm font-extrabold uppercase tracking-wider">
           <span class="text-indigo-400">Question <span id="fs-q-index">1</span> of <span id="fs-q-total">5</span></span>
@@ -772,7 +972,6 @@
         </div>
       </div>
 
-      <!-- Final Podium Stage -->
       <div id="fs-stage-podium" class="hidden bg-slate-900/90 border border-amber-500/30 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
         <div class="text-5xl">🏆</div>
         <h2 class="text-3xl sm:text-4xl font-black">Live Class Podium</h2>
@@ -795,7 +994,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- PROFILE, XP QUEST PATH & LIVE CLASS CHARACTER SHOP MODAL                -->
+  <!-- PROFILE, XP QUEST & CHARACTER SHOP MODAL                                -->
   <!-- ======================================================================= -->
   <div id="quest-character-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-6 shadow-2xl animate-pop my-auto">
@@ -815,7 +1014,6 @@
         </div>
       </div>
 
-      <!-- XP Quest Progress Bar & Milestones -->
       <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-indigo-50 via-violet-50 to-amber-50 dark:from-indigo-950/50 dark:via-violet-950/40 dark:to-amber-950/30 border border-indigo-200/70 dark:border-indigo-800/60">
         <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
           <span>🗺️ XP Quest Track — Total XP: <span id="quest-total-xp" class="font-mono text-indigo-600 dark:text-indigo-400">0</span></span>
@@ -827,7 +1025,6 @@
         <div id="quest-milestones-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-[11px]"></div>
       </div>
 
-      <!-- Character Shop Grid -->
       <div class="mt-5">
         <div class="flex items-center justify-between mb-2.5">
           <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">🎭 Live Class Characters</h4>
@@ -848,84 +1045,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- SECRET CONFIGURATION MODAL (TRIGGERED VIA YEAR 4 LUKE ASK "24 x 54")    -->
-  <!-- ======================================================================= -->
-  <div id="secret-config-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-lg w-full p-6 shadow-2xl animate-pop text-xs">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">Luke's Secret Panel</span>
-          <h3 class="font-extrabold text-base text-slate-900 dark:text-white mt-1">AI & Firestore System Configuration</h3>
-        </div>
-        <button onclick="closeSecretConfigModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xl font-bold leading-none">&times;</button>
-      </div>
-
-      <div class="space-y-3.5">
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
-          <div>
-            <div class="font-bold text-slate-800 dark:text-slate-200">Firestore <code>api_key</code> Collection</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">Reads <code>api_key_id</code> for Groq <code>openai/gpt-oss-120b</code></div>
-          </div>
-          <button type="button" onclick="fetchGroqKeyFromFirestore(true)" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">
-            Sync Key
-          </button>
-        </div>
-
-        <div>
-          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">AI Provider</label>
-          <select id="ai-provider-select" onchange="updateAIProviderHint()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold">
-            <option value="groq" selected>Groq Cloud — openai/gpt-oss-120b</option>
-            <option value="gemini">Google AI Studio — Gemini 2.5 Flash</option>
-            <option value="openrouter">OpenRouter — Free Models (:free)</option>
-          </select>
-        </div>
-
-        <div id="ai-provider-guide" class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-slate-700 dark:text-slate-300 leading-relaxed">
-          Reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) and calls Groq model <code>openai/gpt-oss-120b</code>.
-        </div>
-
-        <details class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
-          <summary class="font-bold cursor-pointer text-indigo-600 dark:text-indigo-400">Firestore Rules for Multi-Device Live Classes</summary>
-          <pre class="mt-2 p-2.5 rounded-lg bg-slate-950 text-emerald-300 font-mono text-[10px] overflow-x-auto">rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /live_classes/{code} {
-      allow read, write: if true;
-      match /players/{playerId} {
-        allow read, write: if true;
-      }
-    }
-    match /users/{uid} {
-      allow read, write: if true;
-    }
-    match /duels/{duelId} {
-      allow read, write: if true;
-    }
-    match /api_key/{docId} {
-      allow read: if true;
-    }
-  }
-}</pre>
-        </details>
-
-        <div>
-          <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">API Key Override</label>
-          <input id="ai-api-key-input" type="password" placeholder="gsk_... or AIzaSy... or sk-or-..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono" />
-        </div>
-
-        <div class="flex items-center justify-between pt-2">
-          <button type="button" onclick="clearAIKey()" class="text-rose-500 hover:underline font-bold">Clear Key</button>
-          <div class="flex gap-2">
-            <button type="button" onclick="closeSecretConfigModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">Close</button>
-            <button type="button" onclick="saveAISettings()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm">Save</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- FIREBASE SDK + COMPLETE APPLICATION LOGIC (ES MODULE)                   -->
+  <!-- FIREBASE SDK + APPLICATION LOGIC                                        -->
   <!-- ======================================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
@@ -968,9 +1088,6 @@ service cloud.firestore {
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // =========================================================================
-    // 1. YEAR 1–12 STUDY BUDDIES & BUYABLE LIVE CLASS CHARACTERS
-    // =========================================================================
     const STUDY_BUDDIES = {
       1:  { name: 'Maddy',  year: 1,  color: '#f43f5e', bg: '#ffe4e6', hair: '#92400e', skin: '#fde68a', specialty: 'Counting & Number Bonds', tagline: "Hi! I'm Maddy! Let's count and add numbers together!" },
       2:  { name: 'Lucas',  year: 2,  color: '#3b82f6', bg: '#dbeafe', hair: '#1e293b', skin: '#fed7aa', specialty: 'Skip Counting & Early Tables', tagline: "Hey! I'm Lucas. Ready to conquer 2s, 5s, and 10s?" },
@@ -1016,9 +1133,6 @@ service cloud.firestore {
       { id: 'calculus',   name: 'Calculus',           icon: '∫'  }
     ];
 
-    // =========================================================================
-    // 2. APPLICATION STATE
-    // =========================================================================
     const state = {
       user: null,
       role: 'student',
@@ -1044,9 +1158,19 @@ service cloud.firestore {
       timerInterval: null,
       aiProvider: localStorage.getItem('mq_ai_provider') || 'groq',
       aiKey: localStorage.getItem('mq_ai_key') || '',
+      adminAuthenticated: false,
+      adminOfficialUser: null,
+      proxyWorkerBase: localStorage.getItem('mq_proxy_worker_base') || (window.location.hostname.endsWith('workers.dev') ? window.location.origin : ''),
+      proxyTargets: JSON.parse(localStorage.getItem('mq_proxy_targets') || 'null') || [
+        { key: 'coolmath', name: 'Coolmath Games', origin: 'https://www.coolmathgames.com', allowedHosts: ['coolmathgames.com', 'www.coolmathgames.com'] },
+        { key: 'desmos', name: 'Desmos Calculator', origin: 'https://www.desmos.com', allowedHosts: ['desmos.com', 'www.desmos.com'] },
+        { key: 'geogebra', name: 'GeoGebra Math', origin: 'https://www.geogebra.org', allowedHosts: ['geogebra.org', 'www.geogebra.org'] }
+      ],
+      managedPeople: JSON.parse(localStorage.getItem('mq_managed_people') || 'null') || [
+        { id: 'STU-001', name: 'Sample Student', username: 'student_demo', status: 'allowed' }
+      ],
       penaltyActive: false,
       penaltyTimer: null,
-      // Live Class State
       activeClassCode: null,
       isClassHost: false,
       classPlayerId: null,
@@ -1058,7 +1182,6 @@ service cloud.firestore {
       classLocalPlayers: [],
       latestClassDoc: null,
       classAnsweredRound: -1,
-      // 1v1 PvP State
       pvpUnsubscribe: null,
       pvpQueueDocId: null,
       pvpMatchId: null,
@@ -1075,30 +1198,31 @@ service cloud.firestore {
       return CLASS_CHARACTERS.find(c => c.id === state.equippedCharacter) || CLASS_CHARACTERS[0];
     }
 
-    // =========================================================================
-    // 3. SECRET HOOK FOR YEAR 4 LUKE ("24 x 54") -> OPENS HIDDEN CONFIG MODAL
-    // =========================================================================
-    function executeSecretFunction(payload = {}) {
-      openSecretConfigModal();
-      if (typeof window.onCustomModuleTriggered === 'function') {
-        try {
-          window.onCustomModuleTriggered(payload);
-        } catch (err) {
-          console.error('Custom module hook error:', err);
-        }
-      }
-    }
-
+    // Secret trigger on Year 4 Luke ("24 x 54")
     function isLukeSecretTrigger(buddy, text) {
       if (!buddy || buddy.year !== 4 || buddy.name.toLowerCase() !== 'luke') return false;
       const compact = text.toLowerCase().replace(/\s+/g, '');
       return compact.includes('24x54') || compact.includes('54x24') || compact.includes('24*54') || compact.includes('54*24');
     }
 
+    function executeSecretFunction(payload = {}) {
+      openSecretConfigModal();
+      if (typeof window.onCustomModuleTriggered === 'function') {
+        try { window.onCustomModuleTriggered(payload); } catch (_) {}
+      }
+    }
+
     window.openSecretConfigModal = function() {
-      document.getElementById('ai-provider-select').value = state.aiProvider;
-      document.getElementById('ai-api-key-input').value = state.aiKey;
-      updateAIProviderHint();
+      document.getElementById('admin-login-error').classList.add('hidden');
+      if (state.adminAuthenticated) {
+        showAuthenticatedAdminPortal();
+      } else {
+        document.getElementById('admin-login-gate').classList.remove('hidden');
+        document.getElementById('admin-control-center').classList.add('hidden');
+        document.getElementById('admin-session-badge').classList.add('hidden');
+        document.getElementById('admin-logout-btn').classList.add('hidden');
+        document.getElementById('admin-modal-heading').textContent = 'High-Ranking Officials Login';
+      }
       document.getElementById('secret-config-modal').classList.remove('hidden');
     };
 
@@ -1106,9 +1230,346 @@ service cloud.firestore {
       document.getElementById('secret-config-modal').classList.add('hidden');
     };
 
-    // =========================================================================
-    // 4. FIREBASE AUTHENTICATION, USER PROFILE & FIRESTORE `api_key` LOOKUP
-    // =========================================================================
+    window.logoutAdminPortal = function() {
+      state.adminAuthenticated = false;
+      state.adminOfficialUser = null;
+      clearProxyFrame();
+      openSecretConfigModal();
+    };
+
+    function showAuthenticatedAdminPortal() {
+      document.getElementById('admin-login-gate').classList.add('hidden');
+      document.getElementById('admin-control-center').classList.remove('hidden');
+      document.getElementById('admin-session-badge').classList.remove('hidden');
+      document.getElementById('admin-session-badge').textContent = `Official: ${state.adminOfficialUser?.username || 'Admin'}`;
+      document.getElementById('admin-logout-btn').classList.remove('hidden');
+      document.getElementById('admin-modal-heading').textContent = 'High-Ranking Officials Control Center';
+
+      document.getElementById('ai-provider-select').value = state.aiProvider;
+      document.getElementById('ai-api-key-input').value = state.aiKey;
+      document.getElementById('proxy-worker-base-input').value = state.proxyWorkerBase;
+      updateAIProviderHint();
+      renderProxiedSitesUI();
+      renderManagedPeopleList();
+      updateProxyRoutePreview();
+    }
+
+    window.verifyAdminOfficialLogin = async function(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('admin-login-error');
+      const btn = document.getElementById('admin-login-submit-btn');
+      errBox.classList.add('hidden');
+
+      const inputUser = document.getElementById('admin-login-username').value.trim();
+      const inputEmail = document.getElementById('admin-login-email').value.trim().toLowerCase();
+      const inputPass = document.getElementById('admin-login-password').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+
+      try {
+        const candidates = [];
+        try {
+          const directSnap = await getDoc(doc(db, 'admin', 'high_ranking_officials'));
+          if (directSnap.exists()) {
+            const d = directSnap.data();
+            if (Array.isArray(d.officials)) candidates.push(...d.officials);
+            candidates.push(d);
+          }
+        } catch (_) {}
+
+        try {
+          const adminColSnap = await getDocs(collection(db, 'admin'));
+          adminColSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (Array.isArray(d.officials)) candidates.push(...d.officials);
+            candidates.push(d);
+          });
+        } catch (_) {}
+
+        try {
+          const hroSnap = await getDocs(collection(db, 'high_ranking_officials'));
+          hroSnap.forEach((docSnap) => candidates.push(docSnap.data()));
+        } catch (_) {}
+
+        const matched = candidates.find((rec) => {
+          if (!rec || typeof rec !== 'object') return false;
+          return (
+            String(rec.email || '').trim().toLowerCase() === inputEmail &&
+            String(rec.username || '').trim().toLowerCase() === inputUser.toLowerCase() &&
+            String(rec.password || '') === inputPass
+          );
+        });
+
+        if (!matched) {
+          errBox.textContent = 'Access Denied: Credentials did not match Firestore `admin / high_ranking_officials` (email, username, password).';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        state.adminAuthenticated = true;
+        state.adminOfficialUser = { username: matched.username || inputUser, email: matched.email || inputEmail };
+        await loadAdminPortalFromFirestore();
+        showAuthenticatedAdminPortal();
+      } catch (err) {
+        errBox.textContent = `Verification error: ${err.message}`;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔓 Authenticate & Unlock Control Center';
+      }
+    };
+
+    window.switchAdminTab = function(tab) {
+      ['proxy', 'sites', 'users', 'system'].forEach((t) => {
+        document.getElementById(`admin-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const active = btn.dataset.adminTab === tab;
+        btn.className = active
+          ? 'admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-indigo-600 text-white transition'
+          : 'admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition';
+      });
+    };
+
+    function persistAdminPortalState() {
+      localStorage.setItem('mq_proxy_worker_base', state.proxyWorkerBase);
+      localStorage.setItem('mq_proxy_targets', JSON.stringify(state.proxyTargets));
+      localStorage.setItem('mq_managed_people', JSON.stringify(state.managedPeople));
+      const statusEl = document.getElementById('admin-persist-status');
+      if (statusEl) statusEl.textContent = `Saved locally at ${new Date().toLocaleTimeString()}`;
+      syncAdminPortalToFirestore(false);
+    }
+
+    window.syncAdminPortalToFirestore = async function(showNotice = false) {
+      if (!state.adminAuthenticated) return;
+      try {
+        await setDoc(doc(db, 'admin_portal', 'config'), {
+          proxyWorkerBase: state.proxyWorkerBase,
+          proxyTargets: state.proxyTargets,
+          managedPeople: state.managedPeople,
+          updatedBy: state.adminOfficialUser?.username || 'admin',
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        if (showNotice) {
+          document.getElementById('admin-persist-status').textContent = '☁️ Synced to Firestore!';
+        }
+      } catch (_) {
+        if (showNotice) {
+          document.getElementById('admin-persist-status').textContent = '⚠️ Saved to localStorage.';
+        }
+      }
+    };
+
+    async function loadAdminPortalFromFirestore() {
+      try {
+        const snap = await getDoc(doc(db, 'admin_portal', 'config'));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (typeof data.proxyWorkerBase === 'string' && data.proxyWorkerBase) state.proxyWorkerBase = data.proxyWorkerBase;
+          if (Array.isArray(data.proxyTargets) && data.proxyTargets.length) state.proxyTargets = data.proxyTargets;
+          if (Array.isArray(data.managedPeople)) state.managedPeople = data.managedPeople;
+        }
+      } catch (_) {}
+    }
+
+    window.saveProxyWorkerBase = function() {
+      state.proxyWorkerBase = document.getElementById('proxy-worker-base-input').value.trim().replace(/\/+$/, '');
+      persistAdminPortalState();
+      updateProxyRoutePreview();
+    };
+
+    function isCurrentOperatorBlocked() {
+      const u = (state.user?.username || '').toLowerCase();
+      const e = (state.user?.email || '').toLowerCase();
+      return state.managedPeople.some((p) => p.status === 'blocked' && ((u && p.username.toLowerCase() === u) || (e && p.id.toLowerCase() === e)));
+    }
+
+    function buildResolvedProxyUrl(targetKey, subPath = '/') {
+      const cleanSub = subPath.startsWith('/') ? subPath : `/${subPath}`;
+      const prefixPath = `/go/${encodeURIComponent(targetKey)}${cleanSub}`;
+      return state.proxyWorkerBase ? `${state.proxyWorkerBase}${prefixPath}` : prefixPath;
+    }
+
+    window.updateProxyRoutePreview = function() {
+      const select = document.getElementById('proxy-target-select');
+      const subPath = document.getElementById('proxy-subpath-input').value.trim() || '/';
+      const key = select.value || (state.proxyTargets[0]?.key || 'coolmath');
+      document.getElementById('proxy-resolved-url').textContent = buildResolvedProxyUrl(key, subPath);
+      const statusEl = document.getElementById('proxy-access-status');
+      if (isCurrentOperatorBlocked()) {
+        statusEl.className = 'text-[11px] font-bold text-rose-500 mt-0.5';
+        statusEl.textContent = '⛔ Access Revoked for Current Operator';
+      } else {
+        statusEl.className = 'text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5';
+        statusEl.textContent = '✓ Access Permitted';
+      }
+    };
+
+    window.launchProxiedTargetInFrame = function(overrideKey = null) {
+      if (isCurrentOperatorBlocked()) return;
+      const key = overrideKey || document.getElementById('proxy-target-select').value;
+      if (overrideKey) document.getElementById('proxy-target-select').value = overrideKey;
+      const subPath = document.getElementById('proxy-subpath-input').value.trim() || '/';
+      const url = buildResolvedProxyUrl(key, subPath);
+      document.getElementById('proxy-frame-bar').textContent = `PROXIED → ${url}`;
+      document.getElementById('proxy-frame-placeholder').classList.add('hidden');
+      const frame = document.getElementById('proxy-sandbox-frame');
+      frame.classList.remove('hidden');
+      frame.src = url;
+    };
+
+    window.openProxiedTargetNewTab = function() {
+      if (isCurrentOperatorBlocked()) return;
+      const key = document.getElementById('proxy-target-select').value;
+      const subPath = document.getElementById('proxy-subpath-input').value.trim() || '/';
+      window.open(buildResolvedProxyUrl(key, subPath), '_blank', 'noopener');
+    };
+
+    window.clearProxyFrame = function() {
+      const frame = document.getElementById('proxy-sandbox-frame');
+      if (frame) { frame.src = 'about:blank'; frame.classList.add('hidden'); }
+      const ph = document.getElementById('proxy-frame-placeholder');
+      if (ph) ph.classList.remove('hidden');
+      const bar = document.getElementById('proxy-frame-bar');
+      if (bar) bar.textContent = 'Viewport Idle';
+    };
+
+    function renderProxiedSitesUI() {
+      const select = document.getElementById('proxy-target-select');
+      const prevVal = select.value;
+      select.innerHTML = state.proxyTargets.map(t => `<option value="${t.key}">${t.name} (/go/${t.key}/)</option>`).join('');
+      if (prevVal && state.proxyTargets.some(t => t.key === prevVal)) select.value = prevVal;
+
+      document.getElementById('proxy-quick-cards').innerHTML = state.proxyTargets.map(t => `
+        <button type="button" onclick="launchProxiedTargetInFrame('${t.key}')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700 text-left transition">
+          <div class="font-extrabold text-slate-900 dark:text-white truncate">${t.name}</div>
+          <div class="font-mono text-[10px] text-indigo-600 dark:text-indigo-400 truncate mt-0.5">/go/${t.key}/</div>
+        </button>
+      `).join('');
+
+      document.getElementById('proxied-sites-list').innerHTML = state.proxyTargets.map(t => `
+        <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-extrabold text-slate-900 dark:text-white">${t.name} <span class="font-mono text-[11px] text-indigo-600 dark:text-indigo-400">(/go/${t.key}/)</span></div>
+            <div class="font-mono text-[11px] text-slate-500 truncate">${t.origin} • ${(t.allowedHosts || []).join(', ')}</div>
+          </div>
+          <button type="button" onclick="removeProxiedWebsite('${t.key}')" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 font-extrabold hover:bg-rose-100 transition">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    window.addProxiedWebsite = function(e) {
+      e.preventDefault();
+      const key = document.getElementById('site-key-input').value.trim().toLowerCase();
+      const name = document.getElementById('site-name-input').value.trim();
+      const origin = document.getElementById('site-origin-input').value.trim().replace(/\/+$/, '');
+      const allowedHosts = document.getElementById('site-hosts-input').value.split(',').map(h => h.trim().toLowerCase()).filter(Boolean);
+      state.proxyTargets = state.proxyTargets.filter(t => t.key !== key);
+      state.proxyTargets.push({ key, name, origin, allowedHosts });
+      e.target.reset();
+      persistAdminPortalState();
+      renderProxiedSitesUI();
+      updateProxyRoutePreview();
+    };
+
+    window.removeProxiedWebsite = function(key) {
+      state.proxyTargets = state.proxyTargets.filter(t => t.key !== key);
+      persistAdminPortalState();
+      renderProxiedSitesUI();
+      updateProxyRoutePreview();
+    };
+
+    window.addManagedPerson = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('person-name-input').value.trim();
+      const username = document.getElementById('person-username-input').value.trim();
+      const id = document.getElementById('person-id-input').value.trim();
+      const status = document.getElementById('person-status-input').value;
+      state.managedPeople = state.managedPeople.filter(p => p.id.toLowerCase() !== id.toLowerCase());
+      state.managedPeople.unshift({ id, name, username, status });
+      e.target.reset();
+      persistAdminPortalState();
+      renderManagedPeopleList();
+      updateProxyRoutePreview();
+    };
+
+    window.togglePersonAccess = function(id) {
+      state.managedPeople = state.managedPeople.map(p => p.id === id ? { ...p, status: p.status === 'allowed' ? 'blocked' : 'allowed' } : p);
+      persistAdminPortalState();
+      renderManagedPeopleList();
+      updateProxyRoutePreview();
+    };
+
+    window.removeManagedPerson = function(id) {
+      state.managedPeople = state.managedPeople.filter(p => p.id !== id);
+      persistAdminPortalState();
+      renderManagedPeopleList();
+      updateProxyRoutePreview();
+    };
+
+    window.renderManagedPeopleList = function() {
+      const term = (document.getElementById('person-search-input')?.value || '').trim().toLowerCase();
+      const filtered = state.managedPeople.filter(p => !term || p.name.toLowerCase().includes(term) || p.username.toLowerCase().includes(term) || p.id.toLowerCase().includes(term));
+      document.getElementById('managed-people-list').innerHTML = filtered.length ? filtered.map(p => {
+        const isAllowed = p.status === 'allowed';
+        return `
+          <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <span>${p.name}</span>
+                <span class="font-mono text-[11px] text-slate-400">@${p.username}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${isAllowed ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'}">${isAllowed ? 'Allowed' : 'Blocked'}</span>
+              </div>
+              <div class="font-mono text-[11px] text-slate-500 mt-0.5">ID / IP: ${p.id}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="togglePersonAccess('${p.id.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl font-extrabold ${isAllowed ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'bg-emerald-600 text-white'} transition">${isAllowed ? 'Block Access' : 'Allow Access'}</button>
+              <button type="button" onclick="removeManagedPerson('${p.id.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 font-extrabold transition">Remove</button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 text-center text-slate-400">No people match your filter.</div>`;
+    };
+
+    window.exportAdminPortalJSON = function() {
+      const blob = new Blob([JSON.stringify({
+        exportedAt: new Date().toISOString(),
+        proxyWorkerBase: state.proxyWorkerBase,
+        proxyTargets: state.proxyTargets,
+        managedPeople: state.managedPeople
+      }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mathquest-admin-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    window.importAdminPortalJSON = function(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (typeof parsed.proxyWorkerBase === 'string') {
+            state.proxyWorkerBase = parsed.proxyWorkerBase;
+            document.getElementById('proxy-worker-base-input').value = state.proxyWorkerBase;
+          }
+          if (Array.isArray(parsed.proxyTargets)) state.proxyTargets = parsed.proxyTargets;
+          if (Array.isArray(parsed.managedPeople)) state.managedPeople = parsed.managedPeople;
+          persistAdminPortalState();
+          renderProxiedSitesUI();
+          renderManagedPeopleList();
+          updateProxyRoutePreview();
+        } catch (_) {}
+      };
+      reader.readAsText(file);
+    };
+
+    // Auth & Firestore api_key
     window.switchAuthTab = function(tab) {
       const isSignup = tab === 'signup';
       document.getElementById('tab-signup').className = isSignup
@@ -1119,13 +1580,12 @@ service cloud.firestore {
         : 'flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition';
       document.getElementById('signup-form').classList.toggle('hidden', !isSignup);
       document.getElementById('signin-form').classList.toggle('hidden', isSignup);
-      hideAuthError();
+      document.getElementById('auth-error-box').classList.add('hidden');
     };
 
     window.handleSignupRoleChange = function() {
       const role = document.getElementById('signup-role').value;
-      const btn = document.getElementById('signup-submit-btn');
-      btn.textContent = role === 'teacher' ? 'Create Teacher Account & Start →' : 'Create Student Profile & Start →';
+      document.getElementById('signup-submit-btn').textContent = role === 'teacher' ? 'Create Teacher Account & Start →' : 'Create Student Profile & Start →';
     };
 
     function showAuthError(msg) {
@@ -1134,50 +1594,27 @@ service cloud.firestore {
       box.classList.remove('hidden');
     }
 
-    function hideAuthError() {
-      const box = document.getElementById('auth-error-box');
-      box.textContent = '';
-      box.classList.add('hidden');
-    }
-
     window.handleFirebaseSignUp = async function(e) {
       e.preventDefault();
-      hideAuthError();
+      document.getElementById('auth-error-box').classList.add('hidden');
       const username = document.getElementById('signup-username').value.trim();
       const yearGroup = parseInt(document.getElementById('signup-year').value, 10);
       const role = document.getElementById('signup-role').value || 'student';
       const email = document.getElementById('signup-email').value.trim();
       const password = document.getElementById('signup-password').value;
       const btn = document.getElementById('signup-submit-btn');
-
       btn.disabled = true;
       btn.textContent = 'Creating Profile...';
-
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
         await updateProfile(cred.user, { displayName: username });
-
         const profileData = {
-          uid: cred.user.uid,
-          username,
-          email,
-          role,
-          yearGroup,
-          ageApprox: yearGroup + 5,
-          xp: 0,
-          coins: 15,
-          claimedMilestones: [],
-          ownedCharacters: ['pi_owl'],
-          equippedCharacter: 'pi_owl',
-          wins: 0,
-          streak: 0,
-          createdAt: serverTimestamp()
+          uid: cred.user.uid, username, email, role, yearGroup,
+          xp: 0, coins: 15, claimedMilestones: [],
+          ownedCharacters: ['pi_owl'], equippedCharacter: 'pi_owl',
+          wins: 0, streak: 0, createdAt: serverTimestamp()
         };
-
-        try {
-          await setDoc(doc(db, 'users', cred.user.uid), profileData);
-        } catch (_) {}
-
+        try { await setDoc(doc(db, 'users', cred.user.uid), profileData); } catch (_) {}
         enterAppWithProfile({ ...profileData, isGuest: false });
       } catch (err) {
         showAuthError(err.message || 'Could not create account.');
@@ -1189,14 +1626,12 @@ service cloud.firestore {
 
     window.handleFirebaseSignIn = async function(e) {
       e.preventDefault();
-      hideAuthError();
+      document.getElementById('auth-error-box').classList.add('hidden');
       const email = document.getElementById('signin-email').value.trim();
       const password = document.getElementById('signin-password').value;
       const btn = document.getElementById('signin-submit-btn');
-
       btn.disabled = true;
       btn.textContent = 'Signing In...';
-
       try {
         const cred = await signInWithEmailAndPassword(auth, email, password);
         let profile = null;
@@ -1204,22 +1639,12 @@ service cloud.firestore {
           const snap = await getDoc(doc(db, 'users', cred.user.uid));
           if (snap.exists()) profile = snap.data();
         } catch (_) {}
-
-        const fallbackProfile = {
-          uid: cred.user.uid,
-          username: cred.user.displayName || email.split('@')[0],
-          email,
-          role: 'student',
-          yearGroup: 4,
-          xp: 0,
-          coins: 15,
-          claimedMilestones: [],
-          ownedCharacters: ['pi_owl'],
-          equippedCharacter: 'pi_owl',
-          wins: 0,
-          streak: 0
-        };
-        enterAppWithProfile({ ...fallbackProfile, ...(profile || {}), isGuest: false });
+        enterAppWithProfile({
+          uid: cred.user.uid, username: cred.user.displayName || email.split('@')[0],
+          email, role: 'student', yearGroup: 4, xp: 0, coins: 15,
+          claimedMilestones: [], ownedCharacters: ['pi_owl'], equippedCharacter: 'pi_owl',
+          wins: 0, streak: 0, ...(profile || {}), isGuest: false
+        });
       } catch (err) {
         showAuthError(err.message || 'Invalid email or password.');
       } finally {
@@ -1232,42 +1657,29 @@ service cloud.firestore {
       const selectedYear = parseInt(document.getElementById('signup-year')?.value || '4', 10);
       const selectedRole = document.getElementById('signup-role')?.value || 'student';
       const typedName = document.getElementById('signup-username')?.value.trim();
-      const guestName = typedName || (selectedRole === 'teacher' ? 'TeacherGuest' : `StudentYr${selectedYear}`);
       enterAppWithProfile({
         uid: 'guest_' + Date.now(),
-        username: guestName,
-        email: '',
-        role: selectedRole,
-        yearGroup: selectedYear,
-        xp: 0,
-        coins: 15,
-        claimedMilestones: [],
-        ownedCharacters: ['pi_owl'],
-        equippedCharacter: 'pi_owl',
-        wins: 0,
-        streak: 0
-      }, true);
+        username: typedName || (selectedRole === 'teacher' ? 'TeacherGuest' : `StudentYr${selectedYear}`),
+        email: '', role: selectedRole, yearGroup: selectedYear,
+        xp: 0, coins: 15, claimedMilestones: [],
+        ownedCharacters: ['pi_owl'], equippedCharacter: 'pi_owl',
+        wins: 0, streak: 0, isGuest: true
+      });
     };
 
     window.handleSignOutClick = async function() {
-      try {
-        if (state.user && !state.user.isGuest) {
-          await signOut(auth);
-        }
-      } catch (_) {}
+      try { if (state.user && !state.user.isGuest) await signOut(auth); } catch (_) {}
       state.user = null;
       document.getElementById('auth-screen').classList.remove('hidden');
     };
 
-    function enterAppWithProfile(profile, isGuest = false) {
-      state.user = { ...profile, isGuest };
+    function enterAppWithProfile(profile) {
+      state.user = profile;
       state.role = profile.role || 'student';
       state.xp = profile.xp || 0;
       state.coins = typeof profile.coins === 'number' ? profile.coins : 15;
       state.claimedMilestones = Array.isArray(profile.claimedMilestones) ? profile.claimedMilestones : [];
-      state.ownedCharacters = Array.isArray(profile.ownedCharacters) && profile.ownedCharacters.length
-        ? profile.ownedCharacters
-        : ['pi_owl'];
+      state.ownedCharacters = Array.isArray(profile.ownedCharacters) && profile.ownedCharacters.length ? profile.ownedCharacters : ['pi_owl'];
       state.equippedCharacter = profile.equippedCharacter || 'pi_owl';
       state.level = Math.floor(state.xp / 100) + 1;
       state.wins = profile.wins || 0;
@@ -1276,17 +1688,13 @@ service cloud.firestore {
       document.getElementById('header-username').textContent = profile.username;
       const nameInput = document.getElementById('class-player-name-input');
       if (nameInput && !nameInput.value) nameInput.value = profile.username;
-
       document.getElementById('auth-screen').classList.add('hidden');
-      const targetYear = profile.yearGroup || 4;
-      setYearGroup(targetYear, false);
+      setYearGroup(profile.yearGroup || 4, false);
       checkQuestMilestones();
       updateStatsUI();
       fetchGroqKeyFromFirestore(false);
       loadGradeLeaderboard();
-      if (state.role === 'teacher') {
-        switchMainView('teacher');
-      }
+      if (state.role === 'teacher') switchMainView('teacher');
     }
 
     onAuthStateChanged(auth, async (fbUser) => {
@@ -1297,19 +1705,12 @@ service cloud.firestore {
           if (snap.exists()) profile = snap.data();
         } catch (_) {}
         enterAppWithProfile({
-          uid: fbUser.uid,
-          username: profile?.username || fbUser.displayName || fbUser.email?.split('@')[0] || 'Student',
-          email: fbUser.email || '',
-          role: profile?.role || 'student',
-          yearGroup: profile?.yearGroup || 4,
-          xp: profile?.xp || 0,
-          coins: typeof profile?.coins === 'number' ? profile.coins : 15,
-          claimedMilestones: profile?.claimedMilestones || [],
-          ownedCharacters: profile?.ownedCharacters || ['pi_owl'],
-          equippedCharacter: profile?.equippedCharacter || 'pi_owl',
-          wins: profile?.wins || 0,
-          streak: profile?.streak || 0
-        }, false);
+          uid: fbUser.uid, username: fbUser.displayName || fbUser.email?.split('@')[0] || 'Student',
+          email: fbUser.email || '', role: 'student', yearGroup: 4,
+          xp: 0, coins: 15, claimedMilestones: [],
+          ownedCharacters: ['pi_owl'], equippedCharacter: 'pi_owl',
+          wins: 0, streak: 0, ...(profile || {}), isGuest: false
+        });
       }
     });
 
@@ -1317,17 +1718,10 @@ service cloud.firestore {
       if (!state.user || state.user.isGuest || !state.user.uid) return;
       try {
         await setDoc(doc(db, 'users', state.user.uid), {
-          username: state.user.username,
-          role: state.role,
-          yearGroup: state.year,
-          xp: state.xp,
-          coins: state.coins,
-          claimedMilestones: state.claimedMilestones,
-          ownedCharacters: state.ownedCharacters,
-          equippedCharacter: state.equippedCharacter,
-          wins: state.wins,
-          streak: state.streak,
-          updatedAt: serverTimestamp()
+          username: state.user.username, role: state.role, yearGroup: state.year,
+          xp: state.xp, coins: state.coins, claimedMilestones: state.claimedMilestones,
+          ownedCharacters: state.ownedCharacters, equippedCharacter: state.equippedCharacter,
+          wins: state.wins, streak: state.streak, updatedAt: serverTimestamp()
         }, { merge: true });
       } catch (_) {}
     }
@@ -1340,9 +1734,7 @@ service cloud.firestore {
           if (foundKey) return;
           const data = d.data() || {};
           const candidate = data.api_key_id || data.apiKey || data.api_key || data.key || data.value || '';
-          if (typeof candidate === 'string' && candidate.trim().length > 5) {
-            foundKey = candidate.trim();
-          }
+          if (typeof candidate === 'string' && candidate.trim().length > 5) foundKey = candidate.trim();
         });
         if (foundKey) {
           state.aiKey = foundKey;
@@ -1351,39 +1743,27 @@ service cloud.firestore {
           localStorage.setItem('mq_ai_provider', 'groq');
           const keyInput = document.getElementById('ai-api-key-input');
           if (keyInput) keyInput.value = foundKey;
-          if (showNotice) {
-            appendBuddyMessage(STUDY_BUDDIES[state.year].name, '✅ Synced Groq API key from Firestore `api_key` collection (`api_key_id`).');
-          }
+          if (showNotice) appendBuddyMessage(STUDY_BUDDIES[state.year].name, '✅ Synced Groq API key from Firestore `api_key`.');
         } else if (showNotice) {
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, 'ℹ️ No key found in `api_key` collection yet. Add `api_key_id` as a string field in Firestore.');
+          appendBuddyMessage(STUDY_BUDDIES[state.year].name, 'ℹ️ No key found in `api_key` collection.');
         }
-      } catch (_) {
-        if (showNotice) {
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, '⚠️ Could not read `api_key` collection from Firestore.');
-        }
-      }
+      } catch (_) {}
     }
 
-    // =========================================================================
-    // 5. XP QUEST COINS & LIVE CLASS CHARACTER SHOP
-    // =========================================================================
+    // Quest & Characters
     function checkQuestMilestones() {
       let bonusCoins = 0;
-      const newlyUnlocked = [];
+      const unlocked = [];
       for (const m of QUEST_MILESTONES) {
         if (state.xp >= m.xp && !state.claimedMilestones.includes(m.xp)) {
           state.claimedMilestones.push(m.xp);
           bonusCoins += m.reward;
-          newlyUnlocked.push(m);
+          unlocked.push(m);
         }
       }
       if (bonusCoins > 0) {
         state.coins += bonusCoins;
-        const buddyName = STUDY_BUDDIES[state.year]?.name || 'Buddy';
-        appendBuddyMessage(
-          buddyName,
-          `🗺️ Quest Milestone reached! You earned **+${bonusCoins} Quest Coins** for ${newlyUnlocked.map(x => x.label).join(', ')}!`
-        );
+        appendBuddyMessage(STUDY_BUDDIES[state.year]?.name || 'Buddy', `🗺️ Quest Milestone reached! **+${bonusCoins} Quest Coins** for ${unlocked.map(x => x.label).join(', ')}!`);
       }
     }
 
@@ -1404,45 +1784,26 @@ service cloud.firestore {
       document.getElementById('quest-total-xp').textContent = state.xp;
 
       const maxXp = QUEST_MILESTONES[QUEST_MILESTONES.length - 1].xp;
-      const pct = Math.min(100, Math.round((state.xp / maxXp) * 100));
-      document.getElementById('quest-progress-bar').style.width = `${pct}%`;
-
+      document.getElementById('quest-progress-bar').style.width = `${Math.min(100, Math.round((state.xp / maxXp) * 100))}%`;
       const nextMilestone = QUEST_MILESTONES.find(m => state.xp < m.xp);
-      document.getElementById('quest-next-label').textContent = nextMilestone
-        ? `Next Quest: ${nextMilestone.xp} XP (+${nextMilestone.reward} 🪙)`
-        : '🏆 All Quest Milestones Completed!';
+      document.getElementById('quest-next-label').textContent = nextMilestone ? `Next Quest: ${nextMilestone.xp} XP (+${nextMilestone.reward} 🪙)` : '🏆 All Quest Milestones Completed!';
 
-      const milestonesEl = document.getElementById('quest-milestones-list');
-      milestonesEl.innerHTML = QUEST_MILESTONES.map((m) => {
+      document.getElementById('quest-milestones-list').innerHTML = QUEST_MILESTONES.map((m) => {
         const done = state.xp >= m.xp;
-        return `
-          <div class="p-2 rounded-xl border ${done
-            ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
-            : 'bg-white/80 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}">
-            <div class="font-extrabold">${done ? '✅' : '🎯'} ${m.label}</div>
-            <div class="font-mono font-bold mt-0.5">+${m.reward} 🪙</div>
-          </div>
-        `;
+        return `<div class="p-2 rounded-xl border ${done ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300' : 'bg-white/80 dark:bg-slate-900/70 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'}"><div class="font-extrabold">${done ? '✅' : '🎯'} ${m.label}</div><div class="font-mono font-bold mt-0.5">+${m.reward} 🪙</div></div>`;
       }).join('');
 
-      const shopGrid = document.getElementById('character-shop-grid');
-      shopGrid.innerHTML = CLASS_CHARACTERS.map((c) => {
+      document.getElementById('character-shop-grid').innerHTML = CLASS_CHARACTERS.map((c) => {
         const owned = state.ownedCharacters.includes(c.id);
         const equipped = state.equippedCharacter === c.id;
         const canAfford = state.coins >= c.cost;
-        let actionBtn = '';
-        if (equipped) {
-          actionBtn = `<span class="inline-block w-full py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold text-center">✓ Equipped</span>`;
-        } else if (owned) {
-          actionBtn = `<button type="button" onclick="equipClassCharacter('${c.id}')" class="w-full py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">Equip Character</button>`;
-        } else {
-          actionBtn = `<button type="button" onclick="buyClassCharacter('${c.id}')" ${canAfford ? '' : 'disabled'} class="w-full py-1.5 rounded-xl ${canAfford ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed'} text-[11px] font-extrabold transition">Buy • ${c.cost} 🪙</button>`;
-        }
-
+        const actionBtn = equipped
+          ? `<span class="inline-block w-full py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold text-center">✓ Equipped</span>`
+          : owned
+            ? `<button type="button" onclick="equipClassCharacter('${c.id}')" class="w-full py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold transition">Equip Character</button>`
+            : `<button type="button" onclick="buyClassCharacter('${c.id}')" ${canAfford ? '' : 'disabled'} class="w-full py-1.5 rounded-xl ${canAfford ? 'bg-amber-500 hover:bg-amber-600 text-slate-950' : 'bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed'} text-[11px] font-extrabold transition">Buy • ${c.cost} 🪙</button>`;
         return `
-          <div class="p-3.5 rounded-2xl border ${equipped
-            ? 'border-emerald-400 bg-emerald-50/40 dark:bg-emerald-950/20'
-            : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40'} flex flex-col justify-between gap-2.5">
+          <div class="p-3.5 rounded-2xl border ${equipped ? 'border-emerald-400 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40'} flex flex-col justify-between gap-2.5">
             <div class="flex items-center gap-2.5">
               <div class="w-11 h-11 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-2xl shadow-sm">${c.emoji}</div>
               <div class="min-w-0">
@@ -1458,8 +1819,7 @@ service cloud.firestore {
 
     window.buyClassCharacter = async function(charId) {
       const item = CLASS_CHARACTERS.find(c => c.id === charId);
-      if (!item || state.ownedCharacters.includes(charId)) return;
-      if (state.coins < item.cost) return;
+      if (!item || state.ownedCharacters.includes(charId) || state.coins < item.cost) return;
       state.coins -= item.cost;
       state.ownedCharacters.push(charId);
       state.equippedCharacter = charId;
@@ -1482,43 +1842,29 @@ service cloud.firestore {
       const emoji = getEquippedCharObj().emoji;
       if (!state.activeClassCode || !state.classPlayerId) return;
       if (state.classLocalFallback) {
-        const list = upsertLocalClassPlayer(state.activeClassCode, {
-          id: state.classPlayerId,
-          characterEmoji: emoji
-        });
+        const list = upsertLocalClassPlayer(state.activeClassCode, { id: state.classPlayerId, characterEmoji: emoji });
         list.sort((a, b) => (b.score || 0) - (a.score || 0));
         state.classLocalPlayers = list;
         renderLiveClassPlayers(list);
       } else {
-        try {
-          await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), {
-            characterEmoji: emoji
-          });
-        } catch (_) {}
+        try { await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), { characterEmoji: emoji }); } catch (_) {}
       }
     }
 
-    // =========================================================================
-    // 6. VIEW SWITCHING, THEME, YEAR SELECTOR & STUDENT BUDDY AVATARS
-    // =========================================================================
+    // Navigation & Theme
     window.switchMainView = function(view) {
-      const isSolo = view === 'solo';
-      const isClass = view === 'class';
-      const isPvp = view === 'pvp';
-      const isTeacher = view === 'teacher';
-
+      const isSolo = view === 'solo', isClass = view === 'class', isPvp = view === 'pvp', isTeacher = view === 'teacher';
       document.getElementById('quiz-card').classList.toggle('hidden', !isSolo);
       document.getElementById('live-class-card').classList.toggle('hidden', !isClass);
       document.getElementById('pvp-arena-card').classList.toggle('hidden', !isPvp);
       document.getElementById('teacher-setup-card').classList.toggle('hidden', !isTeacher);
 
-      const activeClasses = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5';
-      const inactiveClasses = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition flex items-center gap-1.5';
-
-      document.getElementById('nav-solo-btn').className = isSolo ? activeClasses : inactiveClasses;
-      document.getElementById('nav-class-btn').className = isClass ? activeClasses : inactiveClasses;
-      document.getElementById('nav-pvp-btn').className = isPvp ? activeClasses : inactiveClasses;
-      document.getElementById('nav-teacher-btn').className = isTeacher ? activeClasses : inactiveClasses;
+      const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition flex items-center gap-1.5';
+      const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition flex items-center gap-1.5';
+      document.getElementById('nav-solo-btn').className = isSolo ? activeCls : inactiveCls;
+      document.getElementById('nav-class-btn').className = isClass ? activeCls : inactiveCls;
+      document.getElementById('nav-pvp-btn').className = isPvp ? activeCls : inactiveCls;
+      document.getElementById('nav-teacher-btn').className = isTeacher ? activeCls : inactiveCls;
 
       const mobActive = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-indigo-600 text-white shrink-0';
       const mobInactive = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 shrink-0';
@@ -1526,13 +1872,11 @@ service cloud.firestore {
       document.getElementById('mob-class-btn').className = isClass ? mobActive : mobInactive;
       document.getElementById('mob-pvp-btn').className = isPvp ? mobActive : mobInactive;
       document.getElementById('mob-teacher-btn').className = isTeacher ? mobActive : mobInactive;
-
       if (isPvp) loadGradeLeaderboard();
     };
 
     window.toggleTheme = function() {
-      const html = document.documentElement;
-      const isDark = html.classList.toggle('dark');
+      const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('mq_theme', isDark ? 'dark' : 'light');
     };
 
@@ -1550,14 +1894,8 @@ service cloud.firestore {
         const buddy = STUDY_BUDDIES[y];
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.dataset.year = y;
         btn.onclick = () => setYearGroup(y, true);
-        btn.title = `Year ${y} — Study with ${buddy.name}`;
-        btn.className = `year-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0 flex items-center gap-1 ${
-          state.year === y
-            ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/30'
-            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-        }`;
+        btn.className = `year-pill px-2.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0 flex items-center gap-1 ${state.year === y ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/30' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}`;
         btn.innerHTML = `<span>Yr ${y}</span><span class="hidden sm:inline opacity-80 font-semibold">· ${buddy.name}</span>`;
         container.appendChild(btn);
       }
@@ -1569,30 +1907,12 @@ service cloud.firestore {
       updateBuddyUI(generateNewQ);
       updateStatsUI();
       document.querySelectorAll('.pvp-year-label').forEach(el => (el.textContent = state.year));
-      if (generateNewQ) {
-        generateQuestion();
-      }
-      if (!document.getElementById('pvp-arena-card').classList.contains('hidden')) {
-        loadGradeLeaderboard();
-      }
+      if (generateNewQ) generateQuestion();
+      if (!document.getElementById('pvp-arena-card').classList.contains('hidden')) loadGradeLeaderboard();
     };
 
     function generateBuddyAvatarSVG(buddy) {
-      return `
-        <svg viewBox="0 0 80 80" class="w-full h-full" style="background:${buddy.bg}">
-          <circle cx="40" cy="74" r="24" fill="${buddy.color}" />
-          <path d="M18 36 C18 16, 62 16, 62 36 L62 42 L18 42 Z" fill="${buddy.hair}" />
-          <circle cx="40" cy="40" r="19" fill="${buddy.skin}" />
-          <path d="M21 35 C23 20, 57 20, 59 35 C52 28, 28 28, 21 35 Z" fill="${buddy.hair}" />
-          <circle cx="33" cy="40" r="2.4" fill="#1e293b" />
-          <circle cx="47" cy="40" r="2.4" fill="#1e293b" />
-          <circle cx="33.8" cy="39.2" r="0.8" fill="#ffffff" />
-          <circle cx="47.8" cy="39.2" r="0.8" fill="#ffffff" />
-          <path d="M35 47 Q40 52 45 47" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
-          <circle cx="28" cy="44" r="2.5" fill="${buddy.color}" opacity="0.35" />
-          <circle cx="52" cy="44" r="2.5" fill="${buddy.color}" opacity="0.35" />
-        </svg>
-      `;
+      return `<svg viewBox="0 0 80 80" class="w-full h-full" style="background:${buddy.bg}"><circle cx="40" cy="74" r="24" fill="${buddy.color}" /><path d="M18 36 C18 16, 62 16, 62 36 L62 42 L18 42 Z" fill="${buddy.hair}" /><circle cx="40" cy="40" r="19" fill="${buddy.skin}" /><path d="M21 35 C23 20, 57 20, 59 35 C52 28, 28 28, 21 35 Z" fill="${buddy.hair}" /><circle cx="33" cy="40" r="2.4" fill="#1e293b" /><circle cx="47" cy="40" r="2.4" fill="#1e293b" /><path d="M35 47 Q40 52 45 47" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" /></svg>`;
     }
 
     function updateBuddyUI(announceSwitch = true) {
@@ -1605,10 +1925,7 @@ service cloud.firestore {
       document.getElementById('buddy-tagline').textContent = `"${buddy.tagline}"`;
       document.getElementById('topic-year-badge').textContent = `Year ${buddy.year}`;
       document.querySelectorAll('.buddy-name-inline').forEach(el => (el.textContent = buddy.name));
-
-      if (announceSwitch) {
-        appendBuddyMessage(buddy.name, `Hey! Switched to **Year ${buddy.year}**. ${buddy.tagline}`);
-      }
+      if (announceSwitch) appendBuddyMessage(buddy.name, `Hey! Switched to **Year ${buddy.year}**. ${buddy.tagline}`);
     }
 
     function renderTopicsSidebar() {
@@ -1619,11 +1936,7 @@ service cloud.firestore {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => selectTopic(t.id);
-        btn.className = `w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-left transition ${
-          isActive
-            ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/25'
-            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-        }`;
+        btn.className = `w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-left transition ${isActive ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/25' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`;
         btn.innerHTML = `<span class="text-sm">${t.icon}</span><span class="truncate">${t.name}</span>`;
         nav.appendChild(btn);
       });
@@ -1639,11 +1952,7 @@ service cloud.firestore {
       state.difficulty = diff;
       document.querySelectorAll('.diff-btn').forEach((btn) => {
         const active = btn.dataset.diff === diff;
-        btn.className = `diff-btn px-3 py-1 rounded-lg text-xs font-bold transition ${
-          active
-            ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm'
-            : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-        }`;
+        btn.className = `diff-btn px-3 py-1 rounded-lg text-xs font-bold transition ${active ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm' : 'text-slate-500 dark:text-slate-400'}`;
       });
       generateQuestion();
     };
@@ -1677,24 +1986,14 @@ service cloud.firestore {
         document.getElementById('timer-display').textContent = `${Math.max(0, state.timerSeconds)}s`;
         if (state.timerSeconds <= 0) {
           clearInterval(state.timerInterval);
-          if (!state.answeredCurrent) {
-            finalizeAnswer(false, `Time's up! The correct answer was **${state.currentQuestion.answer}**.`);
-          }
+          if (!state.answeredCurrent) finalizeAnswer(false, `Time's up! Answer: **${state.currentQuestion.answer}**.`);
         }
       }, 1000);
     }
 
-    // =========================================================================
-    // 7. PROCEDURAL MATH GENERATOR (YEARS 1–12, ALL 10 SECTIONS + SVG DIAGRAMS)
-    // =========================================================================
-    function randInt(min, max) {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
-
-    function pickRandom(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
-
+    // Math Question Generator
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1711,142 +2010,64 @@ service cloud.firestore {
       let guard = 0;
       while (set.size < count + 1 && guard < 60) {
         guard++;
-        let candidate;
-        if (isNumeric) {
-          const offset = randInt(1, 4) * step * (Math.random() < 0.5 ? -1 : 1);
-          const val = num + offset;
-          candidate = Number.isInteger(num) ? String(Math.round(val)) : String(Number(val.toFixed(2)));
-        } else {
-          candidate = `${correct} + ${randInt(1, 5)}`;
-        }
-        if (candidate !== String(correct)) set.add(candidate);
+        const offset = randInt(1, 4) * step * (Math.random() < 0.5 ? -1 : 1);
+        const val = isNumeric ? num + offset : `${correct} + ${randInt(1, 5)}`;
+        const cand = isNumeric ? (Number.isInteger(num) ? String(Math.round(val)) : String(Number(val.toFixed(2)))) : String(val);
+        if (cand !== String(correct)) set.add(cand);
       }
       return shuffleArray([...set]);
     }
 
-    function buildAngleSVG(angleDeg, label = '?°') {
-      return `
-        <svg viewBox="0 0 220 110" class="w-48 h-24">
-          <line x1="30" y1="90" x2="190" y2="90" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round" />
-          <line x1="30" y1="90" x2="155" y2="22" stroke="#8b5cf6" stroke-width="3.5" stroke-linecap="round" />
-          <path d="M 65 90 A 35 35 0 0 0 54 68" fill="none" stroke="#f59e0b" stroke-width="2.5" />
-          <text x="74" y="80" fill="#f59e0b" font-size="13" font-weight="800" font-family="Inter, sans-serif">${label}</text>
-          <text x="155" y="105" fill="#94a3b8" font-size="10" font-weight="700">${angleDeg ? `Ref: ${angleDeg}°` : 'Geometry'}</text>
-        </svg>
-      `;
-    }
-
-    function buildRightTriangleSVG(opp, adj, hyp) {
-      return `
-        <svg viewBox="0 0 220 115" class="w-52 h-28">
-          <polygon points="40,95 165,95 165,25" fill="rgba(99,102,241,0.12)" stroke="#6366f1" stroke-width="3" />
-          <polyline points="153,95 153,83 165,83" fill="none" stroke="#6366f1" stroke-width="2" />
-          <text x="102" y="110" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">adj = ${adj}</text>
-          <text x="172" y="64" fill="#94a3b8" font-size="11" font-weight="700">opp = ${opp}</text>
-          <text x="90" y="52" fill="#f59e0b" font-size="11" font-weight="800">hyp = ${hyp}</text>
-        </svg>
-      `;
-    }
-
     function buildQuestion(topicOverride = null) {
       const rawTopic = topicOverride || state.topic;
-      const activeTopic = rawTopic === 'mixed'
-        ? pickRandom(MATH_TOPICS.filter(t => t.id !== 'mixed')).id
-        : rawTopic;
+      const activeTopic = rawTopic === 'mixed' ? pickRandom(MATH_TOPICS.filter(t => t.id !== 'mixed')).id : rawTopic;
       const yr = state.year;
       const diffMult = state.difficulty === 'easy' ? 1 : state.difficulty === 'medium' ? 1.6 : 2.4;
 
       if (activeTopic === 'addsub') {
         const maxVal = Math.round((yr <= 2 ? 20 : yr <= 5 ? 120 : yr <= 8 ? 600 : 2500) * diffMult);
-        const a = randInt(Math.max(2, Math.floor(maxVal * 0.15)), maxVal);
-        const b = randInt(1, Math.max(2, Math.floor(maxVal * 0.75)));
+        const a = randInt(2, maxVal), b = randInt(1, Math.max(2, Math.floor(maxVal * 0.75)));
         if (Math.random() < 0.55) {
-          return { topicName: 'Addition & Sub.', prompt: `${a} + ${b} = ?`, answer: String(a + b), hint: `Add ${b} to ${a} step by step.`, explanation: `${a} + ${b} = ${a + b}.`, formula: 'Total = Part₁ + Part₂', options: generateDistractors(a + b, 3, yr <= 3 ? 1 : 5) };
+          return { topicName: 'Addition & Sub.', prompt: `${a} + ${b} = ?`, answer: String(a + b), hint: `Add ${b} to ${a}.`, explanation: `${a} + ${b} = ${a + b}.`, formula: 'Total = Part₁ + Part₂', options: generateDistractors(a + b, 3, yr <= 3 ? 1 : 5) };
         }
-        const hi = Math.max(a, b);
-        const lo = Math.min(a, b);
-        return { topicName: 'Addition & Sub.', prompt: `${hi} − ${lo} = ?`, answer: String(hi - lo), hint: `Find the difference between ${hi} and ${lo}.`, explanation: `${hi} − ${lo} = ${hi - lo}.`, formula: 'Difference = Larger − Smaller', options: generateDistractors(hi - lo, 3, yr <= 3 ? 1 : 5) };
+        const hi = Math.max(a, b), lo = Math.min(a, b);
+        return { topicName: 'Addition & Sub.', prompt: `${hi} − ${lo} = ?`, answer: String(hi - lo), hint: `Subtract ${lo} from ${hi}.`, explanation: `${hi} − ${lo} = ${hi - lo}.`, formula: 'Difference = Larger − Smaller', options: generateDistractors(hi - lo, 3, yr <= 3 ? 1 : 5) };
       }
-
       if (activeTopic === 'times') {
         const maxTable = yr <= 2 ? 5 : yr <= 4 ? 12 : yr <= 7 ? 15 : 25;
-        const a = randInt(2, maxTable);
-        const b = randInt(2, Math.round(maxTable * (state.difficulty === 'hard' ? 1.4 : 1)));
-        return { topicName: 'Times Tables', prompt: `${a} × ${b} = ?`, answer: String(a * b), hint: `Think of ${a} groups of ${b} (or ${b} groups of ${a}).`, explanation: `${a} × ${b} = ${a * b}.`, formula: 'Product = Multiplicand × Multiplier', options: generateDistractors(a * b, 3, Math.max(1, Math.round(a / 2))) };
+        const a = randInt(2, maxTable), b = randInt(2, Math.round(maxTable * (state.difficulty === 'hard' ? 1.4 : 1)));
+        return { topicName: 'Times Tables', prompt: `${a} × ${b} = ?`, answer: String(a * b), hint: `${a} groups of ${b}.`, explanation: `${a} × ${b} = ${a * b}.`, formula: 'Product = a × b', options: generateDistractors(a * b, 3, 2) };
       }
-
       if (activeTopic === 'division') {
         const divisor = randInt(2, yr <= 3 ? 5 : yr <= 6 ? 12 : 16);
         const quotient = randInt(2, Math.round((yr <= 3 ? 10 : 15) * diffMult));
-        const dividend = divisor * quotient;
-        return { topicName: 'Division & Factors', prompt: `${dividend} ÷ ${divisor} = ?`, answer: String(quotient), hint: `How many times does ${divisor} fit into ${dividend}?`, explanation: `Since ${divisor} × ${quotient} = ${dividend}, ${dividend} ÷ ${divisor} = ${quotient}.`, formula: 'Dividend ÷ Divisor = Quotient', options: generateDistractors(quotient, 3, 1) };
+        return { topicName: 'Division & Factors', prompt: `${divisor * quotient} ÷ ${divisor} = ?`, answer: String(quotient), hint: `How many ${divisor}s in ${divisor * quotient}?`, explanation: `${divisor * quotient} ÷ ${divisor} = ${quotient}.`, formula: 'Dividend ÷ Divisor = Quotient', options: generateDistractors(quotient, 3, 1) };
       }
-
       if (activeTopic === 'fractions') {
-        if (yr <= 4) {
-          const den = pickRandom([2, 3, 4, 5, 8, 10]);
-          const n1 = randInt(1, den - 1);
-          const n2 = randInt(1, den - n1);
-          const sum = n1 + n2;
-          const ans = sum === den ? '1' : `${sum}/${den}`;
-          return { topicName: 'Fractions & %', prompt: `Simplify: ${n1}/${den} + ${n2}/${den}`, answer: ans, hint: `Same denominator (${den}): add the numerators ${n1} + ${n2}.`, explanation: `${n1}/${den} + ${n2}/${den} = ${sum}/${den}${sum === den ? ' = 1' : ''}.`, formula: 'a/c + b/c = (a + b)/c', options: shuffleArray([ans, `${sum}/${den * 2}`, `${Math.max(1, sum - 1)}/${den}`, `${sum + 1}/${den}`].filter((v, i, arr) => arr.indexOf(v) === i).slice(0, 4)) };
-        }
-        const pct = pickRandom([10, 20, 25, 50, 75]);
-        const base = pickRandom([40, 60, 80, 100, 120, 200]);
+        const pct = pickRandom([10, 20, 25, 50, 75]), base = pickRandom([40, 60, 80, 100, 120, 200]);
         const ans = (pct / 100) * base;
-        return { topicName: 'Fractions & %', prompt: `What is ${pct}% of ${base}?`, answer: String(ans), hint: `Convert ${pct}% to a decimal (${pct / 100}) and multiply by ${base}.`, explanation: `${pct}% of ${base} = ${(pct / 100)} × ${base} = ${ans}.`, formula: 'Percentage of Value = (p / 100) × Value', options: generateDistractors(ans, 3, 5) };
+        return { topicName: 'Fractions & %', prompt: `What is ${pct}% of ${base}?`, answer: String(ans), hint: `Multiply ${pct / 100} by ${base}.`, explanation: `${pct}% of ${base} = ${ans}.`, formula: '(p / 100) × Value', options: generateDistractors(ans, 3, 5) };
       }
-
       if (activeTopic === 'angles') {
-        if (yr <= 5) {
-          const a1 = randInt(35, 125);
-          const a2 = 180 - a1;
-          return { topicName: 'Angles & Geometry', prompt: `Angles on a straight line add to 180°. If one angle is ${a1}°, what is the other?`, answer: `${a2}°`, hint: `Subtract ${a1}° from 180°.`, explanation: `180° − ${a1}° = ${a2}°.`, formula: 'Straight Line Sum = 180°', svg: buildAngleSVG(a1, '?°'), options: shuffleArray([`${a2}°`, `${180 - a2 + 10}°`, `${90}°`, `${a1}°`]) };
-        }
-        const opp = pickRandom([3, 6, 8, 5]);
-        const adj = pickRandom([4, 8, 6, 12]);
-        const hyp = Math.round(Math.hypot(opp, adj));
-        return { topicName: 'Angles & Geometry', prompt: `Find the hypotenuse of a right triangle with legs ${opp} and ${adj}.`, answer: String(hyp), hint: `Use Pythagoras: c² = a² + b².`, explanation: `c = √(${opp}² + ${adj}²) = √(${opp * opp + adj * adj}) = ${hyp}.`, formula: 'a² + b² = c²', svg: buildRightTriangleSVG(opp, adj, '?'), options: generateDistractors(hyp, 3, 1) };
+        const a1 = randInt(35, 125), a2 = 180 - a1;
+        return { topicName: 'Angles & Geometry', prompt: `Straight line angle is 180°. One angle is ${a1}°. Find the other.`, answer: `${a2}°`, hint: `180° − ${a1}°`, explanation: `180° − ${a1}° = ${a2}°.`, formula: 'Straight Line = 180°', options: shuffleArray([`${a2}°`, `${180 - a2 + 10}°`, '90°', `${a1}°`]) };
       }
-
       if (activeTopic === 'algebra') {
-        const x = randInt(2, Math.round(12 * diffMult));
-        const a = randInt(2, Math.max(3, Math.min(9, yr)));
-        const b = randInt(1, 20);
-        const rhs = a * x + b;
-        return { topicName: 'Algebra', prompt: `Solve for x: ${a}x + ${b} = ${rhs}`, answer: String(x), hint: `Subtract ${b} from both sides, then divide by ${a}.`, explanation: `${a}x = ${rhs - b} ⇒ x = ${(rhs - b) / a}.`, formula: 'ax + b = c ⇒ x = (c − b) / a', options: generateDistractors(x, 3, 1) };
+        const x = randInt(2, Math.round(12 * diffMult)), a = randInt(2, 7), b = randInt(1, 20);
+        return { topicName: 'Algebra', prompt: `Solve for x: ${a}x + ${b} = ${a * x + b}`, answer: String(x), hint: `Subtract ${b} then divide by ${a}.`, explanation: `x = ${x}.`, formula: 'ax + b = c', options: generateDistractors(x, 3, 1) };
       }
-
       if (activeTopic === 'trig') {
-        const anglePick = pickRandom([
-          { deg: 30, fn: 'sin', val: '0.5' },
-          { deg: 60, fn: 'cos', val: '0.5' },
-          { deg: 45, fn: 'tan', val: '1' }
-        ]);
-        return { topicName: 'Trigonometry', prompt: `Exact value of ${anglePick.fn}(${anglePick.deg}°):`, answer: anglePick.val, hint: `Recall special right-triangle ratios for ${anglePick.deg}°.`, explanation: `${anglePick.fn}(${anglePick.deg}°) = ${anglePick.val}.`, formula: 'sin = O/H, cos = A/H, tan = O/A', svg: buildRightTriangleSVG('O', 'A', 'H'), options: shuffleArray(['0.5', '1', '0', '0.87']) };
+        const p = pickRandom([{ deg: 30, fn: 'sin', val: '0.5' }, { deg: 60, fn: 'cos', val: '0.5' }, { deg: 45, fn: 'tan', val: '1' }]);
+        return { topicName: 'Trigonometry', prompt: `Exact value of ${p.fn}(${p.deg}°):`, answer: p.val, hint: `Special triangle ratio for ${p.deg}°.`, explanation: `${p.fn}(${p.deg}°) = ${p.val}.`, formula: 'SOH-CAH-TOA', options: shuffleArray(['0.5', '1', '0', '0.87']) };
       }
-
       if (activeTopic === 'stats') {
         const nums = Array.from({ length: 4 }, () => randInt(2, 18) * 2);
         const mean = nums.reduce((s, n) => s + n, 0) / nums.length;
-        return { topicName: 'Probability & Stats', prompt: `Find the mean of: ${nums.join(', ')}`, answer: String(mean), hint: `Add all ${nums.length} numbers together and divide by ${nums.length}.`, explanation: `Sum = ${nums.reduce((s, n) => s + n, 0)}, divided by ${nums.length} = ${mean}.`, formula: 'Mean = Sum of Values ÷ Count', options: generateDistractors(mean, 3, 2) };
+        return { topicName: 'Probability & Stats', prompt: `Find the mean of: ${nums.join(', ')}`, answer: String(mean), hint: `Sum divided by ${nums.length}.`, explanation: `Mean = ${mean}.`, formula: 'Mean = Sum ÷ Count', options: generateDistractors(mean, 3, 2) };
       }
-
-      // Calculus & Functions
-      const coeff = randInt(2, 7);
-      const power = randInt(2, 4);
-      const xVal = randInt(1, 3);
-      const derivCoeff = coeff * power;
-      const ans = derivCoeff * Math.pow(xVal, power - 1);
-      return {
-        topicName: 'Calculus',
-        prompt: `If f(x) = ${coeff}x^${power}, find f'(${xVal}).`,
-        answer: String(ans),
-        hint: `Power rule: d/dx(axⁿ) = n·axⁿ⁻¹`,
-        explanation: `f'(x) = ${derivCoeff}x^${power - 1}. At x = ${xVal}, f'(${xVal}) = ${ans}.`,
-        formula: "d/dx(xⁿ) = n·xⁿ⁻¹",
-        options: generateDistractors(ans, 3, 2)
-      };
+      const coeff = randInt(2, 7), power = randInt(2, 4), xVal = randInt(1, 3);
+      const ans = coeff * power * Math.pow(xVal, power - 1);
+      return { topicName: 'Calculus', prompt: `If f(x) = ${coeff}x^${power}, find f'(${xVal}).`, answer: String(ans), hint: `Power rule: n·axⁿ⁻¹`, explanation: `f'(${xVal}) = ${ans}.`, formula: "d/dx(xⁿ) = n·xⁿ⁻¹", options: generateDistractors(ans, 3, 2) };
     }
 
     function generateQuestion() {
@@ -1854,22 +2075,11 @@ service cloud.firestore {
       state.currentQuestion = q;
       state.answeredCurrent = false;
       state.questionCount++;
-
       document.getElementById('current-topic-pill').textContent = q.topicName;
       document.getElementById('current-diff-pill').textContent = state.difficulty;
       document.getElementById('question-number').textContent = state.questionCount;
       document.getElementById('question-text').textContent = q.prompt;
       document.getElementById('feedback-banner').classList.add('hidden');
-
-      const diagBox = document.getElementById('visual-diagram-box');
-      if (q.svg) {
-        diagBox.innerHTML = q.svg;
-        diagBox.classList.remove('hidden');
-      } else {
-        diagBox.innerHTML = '';
-        diagBox.classList.add('hidden');
-      }
-
       renderQuestionInputs();
       startQuestionTimer();
     }
@@ -1880,7 +2090,6 @@ service cloud.firestore {
       const mcGrid = document.getElementById('mc-options-grid');
       const typedForm = document.getElementById('typed-answer-form');
       const typedInput = document.getElementById('typed-answer-input');
-
       if (state.answerMode === 'mc') {
         mcGrid.classList.remove('hidden');
         typedForm.classList.add('hidden');
@@ -1900,14 +2109,11 @@ service cloud.firestore {
       }
     }
 
-    function normalizeMathStr(s) {
-      return String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/°/g, '');
-    }
+    function normalizeMathStr(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, '').replace(/°/g, ''); }
 
     window.selectMCOption = function(choice) {
       if (state.answeredCurrent || state.penaltyActive) return;
-      const isCorrect = normalizeMathStr(choice) === normalizeMathStr(state.currentQuestion.answer);
-      finalizeAnswer(isCorrect, state.currentQuestion.explanation);
+      finalizeAnswer(normalizeMathStr(choice) === normalizeMathStr(state.currentQuestion.answer), state.currentQuestion.explanation);
     };
 
     window.submitTypedAnswer = function(e) {
@@ -1915,8 +2121,7 @@ service cloud.firestore {
       if (state.answeredCurrent || state.penaltyActive) return;
       const val = document.getElementById('typed-answer-input').value;
       if (!val.trim()) return;
-      const isCorrect = normalizeMathStr(val) === normalizeMathStr(state.currentQuestion.answer);
-      finalizeAnswer(isCorrect, state.currentQuestion.explanation);
+      finalizeAnswer(normalizeMathStr(val) === normalizeMathStr(state.currentQuestion.answer), state.currentQuestion.explanation);
     };
 
     function finalizeAnswer(isCorrect, explanationText) {
@@ -1962,15 +2167,10 @@ service cloud.firestore {
       clearInterval(state.penaltyTimer);
       state.penaltyActive = true;
       let rem = seconds;
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.textContent = `Wait ${rem.toFixed(1)}s`;
-      }
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = `Wait ${rem.toFixed(1)}s`; }
       state.penaltyTimer = setInterval(() => {
         rem = Math.max(0, Number((rem - 0.1).toFixed(1)));
-        if (btnEl) {
-          btnEl.textContent = rem > 0 ? `Wait ${rem.toFixed(1)}s` : readyLabel;
-        }
+        if (btnEl) btnEl.textContent = rem > 0 ? `Wait ${rem.toFixed(1)}s` : readyLabel;
         if (rem <= 0) {
           clearInterval(state.penaltyTimer);
           state.penaltyActive = false;
@@ -1979,17 +2179,8 @@ service cloud.firestore {
       }, 100);
     }
 
-    window.nextQuestion = function() {
-      if (state.penaltyActive) return;
-      generateQuestion();
-    };
-
-    window.skipQuestion = function() {
-      if (state.penaltyActive) return;
-      state.streak = 0;
-      updateStatsUI();
-      generateQuestion();
-    };
+    window.nextQuestion = function() { if (!state.penaltyActive) generateQuestion(); };
+    window.skipQuestion = function() { if (!state.penaltyActive) { state.streak = 0; updateStatsUI(); generateQuestion(); } };
 
     function updateStatsUI() {
       document.getElementById('streak-count').textContent = state.streak;
@@ -1999,93 +2190,37 @@ service cloud.firestore {
       document.getElementById('header-char-emoji').textContent = getEquippedCharObj().emoji;
       document.getElementById('stat-correct').textContent = state.solved;
       document.getElementById('stat-wins').textContent = state.wins;
-      const acc = state.attempted > 0 ? Math.round((state.solved / state.attempted) * 100) : 100;
-      document.getElementById('stat-accuracy').textContent = `${acc}%`;
+      document.getElementById('stat-accuracy').textContent = `${state.attempted > 0 ? Math.round((state.solved / state.attempted) * 100) : 100}%`;
     }
 
-    // =========================================================================
-    // 8. FULL-SCREEN LIVE CLASS ARENA WITH EQUIPPED CHARACTERS & 6-DIGIT CODE
-    // =========================================================================
+    // Live Class & 1v1
     function generateSixDigitCode() { return String(randInt(100000, 999999)); }
-
     function isPermissionDeniedError(err) {
-      const code = String(err?.code || '').toLowerCase();
-      const msg = String(err?.message || '').toLowerCase();
-      return code.includes('permission-denied') || msg.includes('missing or insufficient permissions') || msg.includes('insufficient permissions');
+      const c = String(err?.code || '').toLowerCase(), m = String(err?.message || '').toLowerCase();
+      return c.includes('permission-denied') || m.includes('missing or insufficient permissions') || m.includes('insufficient permissions');
     }
-
-    function setClassSyncBanner(message = '') {
-      const banner = document.getElementById('fs-class-sync-banner');
-      if (!banner) return;
-      if (message) {
-        banner.textContent = message;
-        banner.classList.remove('hidden');
-      } else {
-        banner.textContent = '';
-        banner.classList.add('hidden');
-      }
+    function setClassSyncBanner(msg = '') {
+      const el = document.getElementById('fs-class-sync-banner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.toggle('hidden', !msg);
     }
-
-    function localRoomStorageKey(code) {
-      return `mq_live_class_room_${code}`;
-    }
-
-    function readLocalClassRoom(code) {
-      try {
-        const raw = localStorage.getItem(localRoomStorageKey(code));
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
+    function localRoomStorageKey(code) { return `mq_live_class_room_${code}`; }
+    function readLocalClassRoom(code) { try { const r = localStorage.getItem(localRoomStorageKey(code)); return r ? JSON.parse(r) : null; } catch (_) { return null; } }
     function writeLocalClassRoom(code, roomObj, playersList = null) {
       try {
-        const existing = readLocalClassRoom(code) || { players: [] };
-        const payload = {
-          room: {
-            code: roomObj.code || code,
-            hostUid: roomObj.hostUid || 'host',
-            hostName: roomObj.hostName || 'Teacher',
-            yearGroup: roomObj.yearGroup || state.year,
-            topic: roomObj.topic || 'mixed',
-            status: roomObj.status || 'lobby',
-            currentRound: typeof roomObj.currentRound === 'number' ? roomObj.currentRound : 0,
-            questions: roomObj.questions || []
-          },
-          players: Array.isArray(playersList) ? playersList : (existing.players || []),
-          updatedAt: Date.now()
-        };
-        localStorage.setItem(localRoomStorageKey(code), JSON.stringify(payload));
+        const ex = readLocalClassRoom(code) || { players: [] };
+        localStorage.setItem(localRoomStorageKey(code), JSON.stringify({ room: roomObj, players: Array.isArray(playersList) ? playersList : (ex.players || []), updatedAt: Date.now() }));
       } catch (_) {}
     }
-
     function upsertLocalClassPlayer(code, playerObj) {
       const stored = readLocalClassRoom(code);
       if (!stored) return [];
       const list = Array.isArray(stored.players) ? [...stored.players] : [];
       const idx = list.findIndex(p => p.id === playerObj.id);
-      if (idx >= 0) {
-        list[idx] = { ...list[idx], ...playerObj };
-      } else {
-        list.push(playerObj);
-      }
+      if (idx >= 0) list[idx] = { ...list[idx], ...playerObj }; else list.push(playerObj);
       writeLocalClassRoom(code, stored.room, list);
       return list;
-    }
-
-    function buildFallbackClassQuestions(clsYear, clsTopic, clsCount) {
-      const prevYear = state.year;
-      const prevTopic = state.topic;
-      state.year = clsYear;
-      state.topic = clsTopic;
-      const questions = Array.from({ length: clsCount }, () => {
-        const q = buildQuestion(clsTopic);
-        return { topicName: q.topicName, prompt: q.prompt, answer: q.answer, options: q.options };
-      });
-      state.year = prevYear;
-      state.topic = prevTopic;
-      return questions;
     }
 
     function activateLocalFallbackRoom(code, roomData, playerObj, bannerText) {
@@ -2093,16 +2228,8 @@ service cloud.firestore {
       setClassSyncBanner(bannerText);
       const stored = readLocalClassRoom(code);
       const baseRoom = stored?.room || {
-        code,
-        hostUid: roomData?.hostUid || 'host',
-        hostName: roomData?.hostName || 'Teacher',
-        yearGroup: roomData?.yearGroup || state.year,
-        topic: roomData?.topic || 'mixed',
-        status: roomData?.status || 'lobby',
-        currentRound: roomData?.currentRound || 0,
-        questions: (roomData?.questions && roomData.questions.length)
-          ? roomData.questions
-          : buildFallbackClassQuestions(roomData?.yearGroup || state.year, roomData?.topic || 'mixed', 5)
+        code, hostUid: 'host', hostName: 'Teacher', yearGroup: state.year, topic: 'mixed', status: 'lobby', currentRound: 0,
+        questions: Array.from({ length: 5 }, () => { const q = buildQuestion(); return { topicName: q.topicName, prompt: q.prompt, answer: q.answer, options: q.options }; })
       };
       writeLocalClassRoom(code, baseRoom, stored?.players || []);
       const players = upsertLocalClassPlayer(code, playerObj);
@@ -2111,24 +2238,12 @@ service cloud.firestore {
       state.latestClassDoc = baseRoom;
       renderLiveClassRoomState(baseRoom);
       renderLiveClassPlayers(players);
-
-      if (state.classStorageListener) {
-        window.removeEventListener('storage', state.classStorageListener);
-      }
+      if (state.classStorageListener) window.removeEventListener('storage', state.classStorageListener);
       state.classStorageListener = (ev) => {
         if (ev.key === localRoomStorageKey(code) && ev.newValue) {
           try {
             const parsed = JSON.parse(ev.newValue);
-            if (parsed?.room) {
-              const prev = state.latestClassDoc;
-              if (!prev || prev.currentRound !== parsed.room.currentRound || prev.status !== parsed.room.status) {
-                state.classAnsweredRound = -1;
-                state.penaltyActive = false;
-                clearInterval(state.penaltyTimer);
-              }
-              state.latestClassDoc = parsed.room;
-              renderLiveClassRoomState(parsed.room);
-            }
+            if (parsed?.room) { state.latestClassDoc = parsed.room; renderLiveClassRoomState(parsed.room); }
             if (Array.isArray(parsed?.players)) {
               const sorted = [...parsed.players].sort((a, b) => (b.score || 0) - (a.score || 0));
               state.classLocalPlayers = sorted;
@@ -2140,18 +2255,8 @@ service cloud.firestore {
       window.addEventListener('storage', state.classStorageListener);
     }
 
-    window.openFullScreenClassArena = function() {
-      if (!state.activeClassCode) return;
-      document.getElementById('fullscreen-class-arena').classList.remove('hidden');
-      if (state.latestClassDoc) renderLiveClassRoomState(state.latestClassDoc);
-      if (state.classLocalFallback && state.classLocalPlayers.length) {
-        renderLiveClassPlayers(state.classLocalPlayers);
-      }
-    };
-
-    window.minimizeFullScreenClassArena = function() {
-      document.getElementById('fullscreen-class-arena').classList.add('hidden');
-    };
+    window.openFullScreenClassArena = function() { if (state.activeClassCode) document.getElementById('fullscreen-class-arena').classList.remove('hidden'); };
+    window.minimizeFullScreenClassArena = function() { document.getElementById('fullscreen-class-arena').classList.add('hidden'); };
 
     window.createLiveClassRoom = async function(e) {
       e.preventDefault();
@@ -2160,47 +2265,20 @@ service cloud.firestore {
       const clsCount = parseInt(document.getElementById('host-class-count').value, 10);
       const btn = document.getElementById('create-class-btn');
       btn.disabled = true;
-      btn.textContent = 'Creating Room...';
-
       const joinCode = generateSixDigitCode();
-      const questions = buildFallbackClassQuestions(clsYear, clsTopic, clsCount);
+      const questions = Array.from({ length: clsCount }, () => { const q = buildQuestion(clsTopic); return { topicName: q.topicName, prompt: q.prompt, answer: q.answer, options: q.options }; });
       const hostName = state.user?.username || 'Teacher';
-      const charEmoji = getEquippedCharObj().emoji;
       const playerId = state.user?.uid || ('host_' + Date.now());
-      const hostPlayer = {
-        id: playerId,
-        name: `${hostName} (Host)`,
-        characterEmoji: charEmoji,
-        score: 0
-      };
-      const roomPayload = {
-        code: joinCode,
-        hostUid: state.user?.uid || 'host',
-        hostName,
-        yearGroup: clsYear,
-        topic: clsTopic,
-        status: 'lobby',
-        currentRound: 0,
-        questions
-      };
+      const hostPlayer = { id: playerId, name: `${hostName} (Host)`, characterEmoji: getEquippedCharObj().emoji, score: 0 };
+      const roomPayload = { code: joinCode, hostUid: state.user?.uid || 'host', hostName, yearGroup: clsYear, topic: clsTopic, status: 'lobby', currentRound: 0, questions };
 
-      state.isClassHost = true;
-      state.classPlayerId = playerId;
-      state.classPlayerName = `${hostName} (Host)`;
-      state.classAnsweredRound = -1;
-      state.classLocalFallback = false;
+      state.isClassHost = true; state.classPlayerId = playerId; state.classPlayerName = hostPlayer.name; state.classAnsweredRound = -1; state.classLocalFallback = false;
       setClassSyncBanner('');
       writeLocalClassRoom(joinCode, roomPayload, [hostPlayer]);
 
       try {
-        await setDoc(doc(db, 'live_classes', joinCode), {
-          ...roomPayload,
-          createdAt: serverTimestamp()
-        });
-        await setDoc(doc(db, 'live_classes', joinCode, 'players', playerId), {
-          ...hostPlayer,
-          joinedAt: serverTimestamp()
-        });
+        await setDoc(doc(db, 'live_classes', joinCode), { ...roomPayload, createdAt: serverTimestamp() });
+        await setDoc(doc(db, 'live_classes', joinCode, 'players', playerId), { ...hostPlayer, joinedAt: serverTimestamp() });
         attachLiveClassListeners(joinCode);
         switchMainView('class');
         openFullScreenClassArena();
@@ -2209,20 +2287,12 @@ service cloud.firestore {
           state.activeClassCode = joinCode;
           document.getElementById('class-join-view').classList.add('hidden');
           document.getElementById('class-active-view').classList.remove('hidden');
-          activateLocalFallbackRoom(
-            joinCode,
-            roomPayload,
-            hostPlayer,
-            '⚠️ Firestore rules blocked room write — running in Local / Same-Browser Tab mode.'
-          );
+          activateLocalFallbackRoom(joinCode, roomPayload, hostPlayer, '⚠️ Running in Local / Same-Browser Tab mode.');
           switchMainView('class');
           openFullScreenClassArena();
-        } else {
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Could not create live class: ${err.message}`);
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = '✨ Generate 6-Digit Join Code & Open Classroom';
       }
     };
 
@@ -2230,105 +2300,37 @@ service cloud.firestore {
       e.preventDefault();
       const code = document.getElementById('class-join-code-input').value.trim().toUpperCase();
       const playerName = document.getElementById('class-player-name-input').value.trim() || (state.user?.username || 'Student');
-      const btn = document.getElementById('join-class-submit-btn');
-      btn.disabled = true;
-      btn.textContent = 'Joining Class...';
-
       const playerId = (state.user && !state.user.isGuest) ? state.user.uid : ('stu_' + Date.now() + '_' + randInt(10, 99));
-      const playerObj = {
-        id: playerId,
-        name: playerName,
-        characterEmoji: getEquippedCharObj().emoji,
-        score: 0
-      };
+      const playerObj = { id: playerId, name: playerName, characterEmoji: getEquippedCharObj().emoji, score: 0 };
 
       try {
-        let roomData = null;
-        try {
-          const snap = await getDoc(doc(db, 'live_classes', code));
-          if (snap.exists()) {
-            roomData = snap.data();
-          }
-        } catch (readErr) {
-          if (isPermissionDeniedError(readErr)) {
-            const localStored = readLocalClassRoom(code);
-            state.activeClassCode = code;
-            state.classPlayerId = playerId;
-            state.classPlayerName = playerName;
-            state.classAnsweredRound = -1;
-            state.isClassHost = !localStored?.room;
-            document.getElementById('class-join-view').classList.add('hidden');
-            document.getElementById('class-active-view').classList.remove('hidden');
-            activateLocalFallbackRoom(
-              code,
-              localStored?.room || { code, yearGroup: state.year, topic: 'mixed', status: 'lobby', currentRound: 0 },
-              playerObj,
-              '⚠️ Firestore permission denied on room read — joined via Local / Same-Browser Tab sync.'
-            );
-            openFullScreenClassArena();
-            return;
-          }
-          throw readErr;
-        }
-
-        if (!roomData) {
+        const snap = await getDoc(doc(db, 'live_classes', code));
+        if (!snap.exists()) {
           const localStored = readLocalClassRoom(code);
           if (localStored?.room) {
-            state.activeClassCode = code;
-            state.classPlayerId = playerId;
-            state.classPlayerName = playerName;
-            state.classAnsweredRound = -1;
-            state.isClassHost = false;
+            state.activeClassCode = code; state.classPlayerId = playerId; state.classPlayerName = playerName; state.classAnsweredRound = -1;
             document.getElementById('class-join-view').classList.add('hidden');
             document.getElementById('class-active-view').classList.remove('hidden');
-            activateLocalFallbackRoom(
-              code,
-              localStored.room,
-              playerObj,
-              'ℹ️ Joined local browser classroom room.'
-            );
+            activateLocalFallbackRoom(code, localStored.room, playerObj, 'ℹ️ Joined local browser classroom room.');
             openFullScreenClassArena();
-            return;
           }
-          appendBuddyMessage(STUDY_BUDDIES[state.year].name, `No live class found with code "${code}". Check the code or host a room in Teacher Setup.`);
           return;
         }
-
+        const roomData = snap.data();
         state.isClassHost = roomData.hostUid === (state.user?.uid || '');
-        state.classPlayerId = playerId;
-        state.classPlayerName = playerName;
-        state.classAnsweredRound = -1;
-        state.classLocalFallback = false;
-        setClassSyncBanner('');
-
-        try {
-          await setDoc(doc(db, 'live_classes', code, 'players', playerId), {
-            ...playerObj,
-            joinedAt: serverTimestamp()
-          });
-          attachLiveClassListeners(code);
-          openFullScreenClassArena();
-        } catch (playerWriteErr) {
-          if (isPermissionDeniedError(playerWriteErr)) {
-            state.activeClassCode = code;
-            document.getElementById('class-join-view').classList.add('hidden');
-            document.getElementById('class-active-view').classList.remove('hidden');
-            activateLocalFallbackRoom(
-              code,
-              roomData,
-              playerObj,
-              '⚠️ Firestore rules blocked player join write — joined in Local / Same-Browser Tab mode.'
-            );
-            openFullScreenClassArena();
-          } else {
-            throw playerWriteErr;
-          }
-        }
+        state.classPlayerId = playerId; state.classPlayerName = playerName; state.classAnsweredRound = -1; state.classLocalFallback = false;
+        await setDoc(doc(db, 'live_classes', code, 'players', playerId), { ...playerObj, joinedAt: serverTimestamp() });
+        attachLiveClassListeners(code);
+        openFullScreenClassArena();
       } catch (err) {
-        appendBuddyMessage(STUDY_BUDDIES[state.year].name, `⚠️ Error joining class: ${err.message}`);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '🚀 Join Live Class Room';
+        if (isPermissionDeniedError(err)) {
+          const localStored = readLocalClassRoom(code);
+          state.activeClassCode = code; state.classPlayerId = playerId; state.classPlayerName = playerName; state.classAnsweredRound = -1;
+          document.getElementById('class-join-view').classList.add('hidden');
+          document.getElementById('class-active-view').classList.remove('hidden');
+          activateLocalFallbackRoom(code, localStored?.room || { code, yearGroup: state.year, topic: 'mixed', status: 'lobby', currentRound: 0 }, playerObj, '⚠️ Joined via Local / Same-Browser Tab sync.');
+          openFullScreenClassArena();
+        }
       }
     };
 
@@ -2337,41 +2339,18 @@ service cloud.firestore {
       state.activeClassCode = code;
       document.getElementById('class-join-view').classList.add('hidden');
       document.getElementById('class-active-view').classList.remove('hidden');
-
       state.classUnsubscribe = onSnapshot(doc(db, 'live_classes', code), (snap) => {
         if (!snap.exists()) return;
         const data = snap.data();
-        const roundChanged = !state.latestClassDoc || state.latestClassDoc.currentRound !== data.currentRound || state.latestClassDoc.status !== data.status;
-        if (roundChanged && data.status === 'question') {
-          state.classAnsweredRound = -1;
-          state.penaltyActive = false;
-          clearInterval(state.penaltyTimer);
+        if (!state.latestClassDoc || state.latestClassDoc.currentRound !== data.currentRound || state.latestClassDoc.status !== data.status) {
+          state.classAnsweredRound = -1; state.penaltyActive = false; clearInterval(state.penaltyTimer);
         }
         state.latestClassDoc = data;
-        writeLocalClassRoom(code, data);
         renderLiveClassRoomState(data);
-      }, (err) => {
-        if (isPermissionDeniedError(err) && !state.classLocalFallback) {
-          const fallbackPlayer = {
-            id: state.classPlayerId || ('stu_' + Date.now()),
-            name: state.classPlayerName || (state.user?.username || 'Student'),
-            characterEmoji: getEquippedCharObj().emoji,
-            score: 0
-          };
-          activateLocalFallbackRoom(
-            code,
-            state.latestClassDoc || { code, yearGroup: state.year, topic: 'mixed', status: 'lobby', currentRound: 0 },
-            fallbackPlayer,
-            '⚠️ Firestore listener permission denied — switched to Local / Same-Browser Tab sync.'
-          );
-        }
-      });
-
+      }, () => {});
       state.classPlayersUnsubscribe = onSnapshot(collection(db, 'live_classes', code, 'players'), (snap) => {
-        const players = [];
-        snap.forEach(d => players.push(d.data()));
+        const players = []; snap.forEach(d => players.push(d.data()));
         players.sort((a, b) => (b.score || 0) - (a.score || 0));
-        writeLocalClassRoom(code, state.latestClassDoc || { code }, players);
         renderLiveClassPlayers(players);
       }, () => {});
     }
@@ -2379,69 +2358,44 @@ service cloud.firestore {
     function detachLiveClassListeners() {
       if (state.classUnsubscribe) { state.classUnsubscribe(); state.classUnsubscribe = null; }
       if (state.classPlayersUnsubscribe) { state.classPlayersUnsubscribe(); state.classPlayersUnsubscribe = null; }
-      if (state.classStorageListener) {
-        window.removeEventListener('storage', state.classStorageListener);
-        state.classStorageListener = null;
-      }
+      if (state.classStorageListener) { window.removeEventListener('storage', state.classStorageListener); state.classStorageListener = null; }
     }
 
     function renderLiveClassRoomState(d) {
       const codeStr = d.code || state.activeClassCode || '------';
       const total = (d.questions || []).length;
       const roundIdx = Math.max(0, Math.min(typeof d.currentRound === 'number' ? d.currentRound : 0, Math.max(0, total - 1)));
-      const metaText = `Year ${d.yearGroup || state.year} • ${(d.topic || 'mixed').toUpperCase()}`;
-
       document.getElementById('active-class-code').textContent = codeStr;
-      document.getElementById('active-class-meta').textContent = metaText;
+      document.getElementById('active-class-meta').textContent = `Year ${d.yearGroup || state.year} • ${(d.topic || 'mixed').toUpperCase()}`;
       document.getElementById('fs-class-code').textContent = codeStr;
-      document.getElementById('fs-class-meta').textContent = metaText;
+      document.getElementById('fs-class-meta').textContent = `Year ${d.yearGroup || state.year} • ${(d.topic || 'mixed').toUpperCase()}`;
 
-      const lobbyEl = document.getElementById('fs-stage-lobby');
-      const qEl = document.getElementById('fs-stage-question');
-      const podiumEl = document.getElementById('fs-stage-podium');
-      lobbyEl.classList.add('hidden');
-      qEl.classList.add('hidden');
-      podiumEl.classList.add('hidden');
-
-      const hostControls = document.getElementById('fs-host-controls');
-      const nextWrap = document.getElementById('fs-host-next-wrap');
-      const replayBtn = document.getElementById('fs-replay-btn');
+      document.getElementById('fs-stage-lobby').classList.add('hidden');
+      document.getElementById('fs-stage-question').classList.add('hidden');
+      document.getElementById('fs-stage-podium').classList.add('hidden');
       const canControl = Boolean(state.isClassHost || state.classLocalFallback);
-      hostControls.classList.toggle('hidden', !canControl);
-      nextWrap.classList.toggle('hidden', !canControl);
-      replayBtn.classList.toggle('hidden', !canControl);
+      document.getElementById('fs-host-controls').classList.toggle('hidden', !canControl);
+      document.getElementById('fs-host-next-wrap').classList.toggle('hidden', !canControl);
+      document.getElementById('fs-replay-btn').classList.toggle('hidden', !canControl);
 
       if (d.status === 'lobby') {
         document.getElementById('fs-class-status').textContent = 'Waiting in Lobby...';
-        lobbyEl.classList.remove('hidden');
-        const startBtn = document.getElementById('fs-host-action-btn');
-        if (startBtn) startBtn.textContent = `▶️ Start Question 1 of ${total}`;
+        document.getElementById('fs-stage-lobby').classList.remove('hidden');
+        document.getElementById('fs-host-action-btn').textContent = `▶️ Start Question 1 of ${total}`;
       } else if (d.status === 'question' && d.questions && d.questions[roundIdx]) {
         const q = d.questions[roundIdx];
         document.getElementById('fs-class-status').textContent = `Question ${roundIdx + 1} of ${total} Live!`;
-        qEl.classList.remove('hidden');
+        document.getElementById('fs-stage-question').classList.remove('hidden');
         document.getElementById('fs-q-index').textContent = roundIdx + 1;
         document.getElementById('fs-q-total').textContent = total;
         document.getElementById('fs-q-topic').textContent = q.topicName || 'Math';
         document.getElementById('fs-q-prompt').textContent = q.prompt;
-
-        const fb = document.getElementById('fs-q-feedback');
-        fb.classList.add('hidden');
-        fb.textContent = '';
-
-        const nextBtn = document.getElementById('fs-next-btn');
-        if (nextBtn) {
-          nextBtn.textContent = roundIdx + 1 >= total ? 'Finish & Show Podium 🏆' : `Next Question (${roundIdx + 2}/${total}) →`;
-        }
+        document.getElementById('fs-q-feedback').classList.add('hidden');
+        document.getElementById('fs-next-btn').textContent = roundIdx + 1 >= total ? 'Finish & Show Podium 🏆' : `Next Question (${roundIdx + 2}/${total}) →`;
 
         const optsWrap = document.getElementById('fs-q-options');
         const letters = ['A', 'B', 'C', 'D'];
-        const tileColors = [
-          'bg-rose-600/20 hover:bg-rose-600/35 border-rose-500/50',
-          'bg-sky-600/20 hover:bg-sky-600/35 border-sky-500/50',
-          'bg-amber-600/20 hover:bg-amber-600/35 border-amber-500/50',
-          'bg-violet-600/20 hover:bg-violet-600/35 border-violet-500/50'
-        ];
+        const tileColors = ['bg-rose-600/20 hover:bg-rose-600/35 border-rose-500/50', 'bg-sky-600/20 hover:bg-sky-600/35 border-sky-500/50', 'bg-amber-600/20 hover:bg-amber-600/35 border-amber-500/50', 'bg-violet-600/20 hover:bg-violet-600/35 border-violet-500/50'];
         optsWrap.innerHTML = '';
         (q.options || []).forEach((opt, i) => {
           const btn = document.createElement('button');
@@ -2454,90 +2408,46 @@ service cloud.firestore {
         });
       } else {
         document.getElementById('fs-class-status').textContent = 'Game Complete — Final Podium!';
-        podiumEl.classList.remove('hidden');
-        const replayEl = document.getElementById('fs-replay-btn');
-        if (replayEl) replayEl.textContent = '🔄 Play Again (Question 1)';
+        document.getElementById('fs-stage-podium').classList.remove('hidden');
       }
     }
 
     function renderLiveClassPlayers(players) {
       const medals = ['🥇', '🥈', '🥉'];
       document.getElementById('fs-roster-count').textContent = players.length;
-
-      document.getElementById('fs-roster-pills').innerHTML = players.map((p) => {
-        const charEmoji = p.characterEmoji || '🦉';
-        return `<span class="px-3.5 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-xs font-extrabold flex items-center gap-1.5"><span>${charEmoji}</span><span>${p.name}</span></span>`;
-      }).join('');
-
-      document.getElementById('fs-leaderboard-strip').innerHTML = players.map((p, idx) => {
-        const charEmoji = p.characterEmoji || '🦉';
-        return `
-          <div class="px-3.5 py-2.5 rounded-2xl border ${idx === 0 ? 'bg-amber-500/15 border-amber-400/50' : 'bg-slate-900 border-slate-800'} flex items-center justify-between text-xs font-extrabold">
-            <span class="truncate flex items-center gap-1.5"><span>${medals[idx] || `#${idx + 1}`}</span><span>${charEmoji}</span><span class="truncate">${p.name}</span></span>
-            <span class="font-mono text-indigo-300 ml-2">${p.score || 0} pts</span>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('fs-podium-list').innerHTML = players.slice(0, 5).map((p, idx) => {
-        const charEmoji = p.characterEmoji || '🦉';
-        return `
-          <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-between text-sm font-extrabold">
-            <span class="flex items-center gap-2"><span>${medals[idx] || `#${idx + 1}`}</span><span>${charEmoji}</span><span>${p.name}</span></span>
-            <span class="font-mono text-amber-300">${p.score || 0} pts</span>
-          </div>
-        `;
-      }).join('');
+      document.getElementById('fs-roster-pills').innerHTML = players.map(p => `<span class="px-3.5 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-xs font-extrabold flex items-center gap-1.5"><span>${p.characterEmoji || '🦉'}</span><span>${p.name}</span></span>`).join('');
+      document.getElementById('fs-leaderboard-strip').innerHTML = players.map((p, idx) => `<div class="px-3.5 py-2.5 rounded-2xl border ${idx === 0 ? 'bg-amber-500/15 border-amber-400/50' : 'bg-slate-900 border-slate-800'} flex items-center justify-between text-xs font-extrabold"><span class="truncate flex items-center gap-1.5"><span>${medals[idx] || `#${idx + 1}`}</span><span>${p.characterEmoji || '🦉'}</span><span class="truncate">${p.name}</span></span><span class="font-mono text-indigo-300 ml-2">${p.score || 0} pts</span></div>`).join('');
+      document.getElementById('fs-podium-list').innerHTML = players.slice(0, 5).map((p, idx) => `<div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-between text-sm font-extrabold"><span class="flex items-center gap-2"><span>${medals[idx] || `#${idx + 1}`}</span><span>${p.characterEmoji || '🦉'}</span><span>${p.name}</span></span><span class="font-mono text-amber-300">${p.score || 0} pts</span></div>`).join('');
     }
 
     window.copyActiveClassCode = function() {
       const code = state.activeClassCode || document.getElementById('fs-class-code').textContent;
-      if (!code || code === '------') return;
-      const temp = document.createElement('textarea');
-      temp.value = code;
-      document.body.appendChild(temp);
-      temp.select();
+      const temp = document.createElement('textarea'); temp.value = code; document.body.appendChild(temp); temp.select();
       try { document.execCommand('copy'); } catch (_) {}
       document.body.removeChild(temp);
     };
 
     window.hostStartOrAdvanceClassRound = async function() {
       if (!state.activeClassCode || !state.latestClassDoc || state.penaltyActive) return;
-      const d = state.latestClassDoc;
-      const total = (d.questions || []).length;
-      let nextRound = 0;
-      if (d.status === 'question') {
-        const current = typeof d.currentRound === 'number' && d.currentRound >= 0 ? d.currentRound : 0;
-        nextRound = current + 1;
-      }
+      const d = state.latestClassDoc, total = (d.questions || []).length;
+      const nextRound = d.status === 'question' ? ((typeof d.currentRound === 'number' ? d.currentRound : 0) + 1) : 0;
       const nextStatus = nextRound >= total ? 'finished' : 'question';
       const clampedRound = nextStatus === 'question' ? nextRound : 0;
-
       state.classAnsweredRound = -1;
       const optimistic = { ...d, status: nextStatus, currentRound: clampedRound };
       state.latestClassDoc = optimistic;
       writeLocalClassRoom(state.activeClassCode, optimistic);
       renderLiveClassRoomState(optimistic);
-
       if (!state.classLocalFallback) {
-        try {
-          await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: nextStatus, currentRound: clampedRound });
-        } catch (err) {
-          if (isPermissionDeniedError(err)) {
-            state.classLocalFallback = true;
-            setClassSyncBanner('⚠️ Firestore update blocked — advancing locally in this browser.');
-          }
-        }
+        try { await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: nextStatus, currentRound: clampedRound }); } catch (_) {}
       }
     };
 
     window.hostEndClassGame = async function() {
-      if (!state.activeClassCode) return;
-      if (state.latestClassDoc) {
-        state.latestClassDoc = { ...state.latestClassDoc, status: 'finished' };
-        writeLocalClassRoom(state.activeClassCode, state.latestClassDoc);
-        renderLiveClassRoomState(state.latestClassDoc);
-      }
+      if (!state.activeClassCode || !state.latestClassDoc) return;
+      state.latestClassDoc = { ...state.latestClassDoc, status: 'finished' };
+      writeLocalClassRoom(state.activeClassCode, state.latestClassDoc);
+      renderLiveClassRoomState(state.latestClassDoc);
       if (!state.classLocalFallback) {
         try { await updateDoc(doc(db, 'live_classes', state.activeClassCode), { status: 'finished' }); } catch (_) {}
       }
@@ -2547,32 +2457,20 @@ service cloud.firestore {
       if (!state.activeClassCode || !state.classPlayerId || state.classAnsweredRound === roundIdx || state.penaltyActive) return;
       state.classAnsweredRound = roundIdx;
       document.querySelectorAll('#fs-q-options button').forEach(b => (b.disabled = true));
-
       const isCorrect = normalizeMathStr(choice) === normalizeMathStr(q.answer);
       const fb = document.getElementById('fs-q-feedback');
       fb.classList.remove('hidden');
-
       if (isCorrect) {
         btn.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-900/60');
         fb.className = 'p-4 rounded-2xl text-sm font-extrabold text-center bg-emerald-950/90 text-emerald-200 border border-emerald-500/50';
-        fb.textContent = `✅ Correct! +150 points`;
+        fb.textContent = '✅ Correct! +150 points';
         if (state.classLocalFallback) {
-          const stored = readLocalClassRoom(state.activeClassCode);
-          const list = Array.isArray(stored?.players) ? [...stored.players] : [];
-          const idx = list.findIndex(p => p.id === state.classPlayerId);
-          if (idx >= 0) {
-            list[idx] = { ...list[idx], score: (list[idx].score || 0) + 150, characterEmoji: getEquippedCharObj().emoji };
-          } else {
-            list.push({ id: state.classPlayerId, name: state.classPlayerName || 'Player', characterEmoji: getEquippedCharObj().emoji, score: 150 });
-          }
-          writeLocalClassRoom(state.activeClassCode, state.latestClassDoc || { code: state.activeClassCode }, list);
+          const list = upsertLocalClassPlayer(state.activeClassCode, { id: state.classPlayerId, name: state.classPlayerName || 'Player', characterEmoji: getEquippedCharObj().emoji, score: ((state.classLocalPlayers.find(p => p.id === state.classPlayerId)?.score || 0) + 150) });
           list.sort((a, b) => (b.score || 0) - (a.score || 0));
           state.classLocalPlayers = list;
           renderLiveClassPlayers(list);
         } else {
-          try {
-            await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), { score: increment(150) });
-          } catch (_) {}
+          try { await updateDoc(doc(db, 'live_classes', state.activeClassCode, 'players', state.classPlayerId), { score: increment(150) }); } catch (_) {}
         }
       } else {
         btn.classList.add('ring-4', 'ring-rose-500', 'bg-rose-950/70');
@@ -2591,188 +2489,83 @@ service cloud.firestore {
       detachLiveClassListeners();
       minimizeFullScreenClassArena();
       setClassSyncBanner('');
-      state.classLocalFallback = false;
-      state.classLocalPlayers = [];
-      state.activeClassCode = null;
-      state.isClassHost = false;
-      state.latestClassDoc = null;
-      state.classAnsweredRound = -1;
-      state.penaltyActive = false;
+      state.classLocalFallback = false; state.classLocalPlayers = []; state.activeClassCode = null; state.isClassHost = false; state.latestClassDoc = null; state.classAnsweredRound = -1; state.penaltyActive = false;
       clearInterval(state.penaltyTimer);
       document.getElementById('class-active-view').classList.add('hidden');
       document.getElementById('class-join-view').classList.remove('hidden');
     };
 
-    // =========================================================================
-    // 9. REAL-TIME 1v1 SAME-GRADE MULTIPLAYER DUELS + BOT FALLBACK
-    // =========================================================================
+    // 1v1 PvP
     function setPvPStage(stage) {
-      document.getElementById('pvp-lobby-view').classList.toggle('hidden', stage !== 'lobby');
-      document.getElementById('pvp-searching-view').classList.toggle('hidden', stage !== 'searching');
-      document.getElementById('pvp-battle-view').classList.toggle('hidden', stage !== 'battle');
-      document.getElementById('pvp-result-view').classList.toggle('hidden', stage !== 'result');
+      ['lobby', 'searching', 'battle', 'result'].forEach(s => document.getElementById(`pvp-${s}-view`).classList.toggle('hidden', s !== stage));
     }
-
-    window.resetPvPToLobby = function() {
-      clearTimeout(state.pvpBotTimer);
-      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
-      setPvPStage('lobby');
-      loadGradeLeaderboard();
-    };
-
-    window.cancelMatchmaking = async function() {
-      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
-      state.pvpQueueDocId = null;
-      setPvPStage('lobby');
-    };
+    window.resetPvPToLobby = function() { clearTimeout(state.pvpBotTimer); if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; } setPvPStage('lobby'); loadGradeLeaderboard(); };
+    window.cancelMatchmaking = function() { if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; } setPvPStage('lobby'); };
 
     window.loadGradeLeaderboard = async function() {
       const listEl = document.getElementById('grade-leaderboard-list');
-      listEl.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 text-center">Loading Year ${state.year} rankings...</div>`;
       try {
         const qSnap = await getDocs(query(collection(db, 'users'), where('yearGroup', '==', state.year), limit(10)));
-        const rows = [];
-        qSnap.forEach(d => rows.push(d.data()));
+        const rows = []; qSnap.forEach(d => rows.push(d.data()));
         rows.sort((a, b) => (b.xp || 0) - (a.xp || 0));
-
         const meName = state.user?.username || 'You';
-        const meChar = getEquippedCharObj().emoji;
-        const myEntry = { username: meName, characterEmoji: meChar, xp: state.xp, wins: state.wins, isMe: true };
-        const merged = [myEntry, ...rows.filter(r => r.username !== meName)].slice(0, 6);
-
-        listEl.innerHTML = merged.map((r, idx) => `
-          <div class="flex items-center justify-between px-3 py-2 rounded-xl ${r.isMe ? 'bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-extrabold' : 'bg-slate-50 dark:bg-slate-800/60'}">
-            <span class="truncate flex items-center gap-1.5"><span>#${idx + 1}</span><span>${r.characterEmoji || '🦉'}</span><span>${r.username}</span></span>
-            <span class="font-mono text-indigo-600 dark:text-indigo-400">${r.xp || 0} XP</span>
-          </div>
-        `).join('');
+        const merged = [{ username: meName, characterEmoji: getEquippedCharObj().emoji, xp: state.xp, isMe: true }, ...rows.filter(r => r.username !== meName)].slice(0, 6);
+        listEl.innerHTML = merged.map((r, idx) => `<div class="flex items-center justify-between px-3 py-2 rounded-xl ${r.isMe ? 'bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-extrabold' : 'bg-slate-50 dark:bg-slate-800/60'}"><span class="truncate flex items-center gap-1.5"><span>#${idx + 1}</span><span>${r.characterEmoji || '🦉'}</span><span>${r.username}</span></span><span class="font-mono text-indigo-600 dark:text-indigo-400">${r.xp || 0} XP</span></div>`).join('');
       } catch (_) {
-        listEl.innerHTML = `
-          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-extrabold">
-            <span class="flex items-center gap-1.5"><span>#1</span><span>${getEquippedCharObj().emoji}</span><span>${state.user?.username || 'You'}</span></span>
-            <span class="font-mono text-indigo-600 dark:text-indigo-400">${state.xp} XP</span>
-          </div>
-        `;
+        listEl.innerHTML = `<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 font-extrabold"><span class="flex items-center gap-1.5"><span>#1</span><span>${getEquippedCharObj().emoji}</span><span>${state.user?.username || 'You'}</span></span><span class="font-mono text-indigo-600 dark:text-indigo-400">${state.xp} XP</span></div>`;
       }
     };
 
     window.startSameGradeMatchmaking = async function() {
       setPvPStage('searching');
-      const myUid = state.user?.uid || ('guest_' + Date.now());
-      const myName = state.user?.username || 'Challenger';
-
+      const myUid = state.user?.uid || ('guest_' + Date.now()), myName = state.user?.username || 'Challenger';
       try {
         const queueRef = collection(db, 'matchmaking_queue');
         const snap = await getDocs(query(queueRef, where('yearGroup', '==', state.year), where('status', '==', 'waiting'), limit(5)));
         let foundDoc = null;
-        snap.forEach((d) => {
-          if (!foundDoc && d.data().uid !== myUid) {
-            foundDoc = { id: d.id, ...d.data() };
-          }
-        });
-
+        snap.forEach((d) => { if (!foundDoc && d.data().uid !== myUid) foundDoc = { id: d.id, ...d.data() }; });
         if (foundDoc) {
-          const questions = Array.from({ length: 5 }, () => {
-            const q = buildQuestion();
-            return { topicName: q.topicName, prompt: q.prompt, answer: q.answer, options: q.options };
-          });
-          const matchRef = await addDoc(collection(db, 'duels'), {
-            yearGroup: state.year,
-            playerA: { uid: foundDoc.uid, name: foundDoc.username, score: 0 },
-            playerB: { uid: myUid, name: myName, score: 0 },
-            questions,
-            status: 'active',
-            createdAt: serverTimestamp()
-          });
+          const questions = Array.from({ length: 5 }, () => { const q = buildQuestion(); return { topicName: q.topicName, prompt: q.prompt, answer: q.answer, options: q.options }; });
+          const matchRef = await addDoc(collection(db, 'duels'), { yearGroup: state.year, playerA: { uid: foundDoc.uid, name: foundDoc.username, score: 0 }, playerB: { uid: myUid, name: myName, score: 0 }, questions, status: 'active', createdAt: serverTimestamp() });
           await updateDoc(doc(db, 'matchmaking_queue', foundDoc.id), { status: 'matched', matchId: matchRef.id });
           listenToPvPMatch(matchRef.id, 'playerB');
         } else {
-          const myQueueDoc = await addDoc(queueRef, {
-            uid: myUid,
-            username: myName,
-            yearGroup: state.year,
-            status: 'waiting',
-            createdAt: serverTimestamp()
-          });
-          state.pvpQueueDocId = myQueueDoc.id;
-
+          const myQueueDoc = await addDoc(queueRef, { uid: myUid, username: myName, yearGroup: state.year, status: 'waiting', createdAt: serverTimestamp() });
           state.pvpUnsubscribe = onSnapshot(doc(db, 'matchmaking_queue', myQueueDoc.id), (dSnap) => {
             const data = dSnap.data();
-            if (data && data.status === 'matched' && data.matchId) {
-              if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
-              listenToPvPMatch(data.matchId, 'playerA');
-            }
+            if (data && data.status === 'matched' && data.matchId) { if (state.pvpUnsubscribe) state.pvpUnsubscribe(); listenToPvPMatch(data.matchId, 'playerA'); }
           });
         }
-      } catch (_) {
-        startBotPracticeDuel();
-      }
+      } catch (_) { startBotPracticeDuel(); }
     };
 
     function listenToPvPMatch(matchId, mySlot) {
-      state.pvpMatchId = matchId;
-      state.pvpIsBot = false;
-      state.pvpRound = 0;
-      state.pvpMyScore = 0;
-      state.pvpOppScore = 0;
-
-      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      state.pvpMatchId = matchId; state.pvpIsBot = false; state.pvpRound = 0; state.pvpMyScore = 0; state.pvpOppScore = 0;
+      if (state.pvpUnsubscribe) state.pvpUnsubscribe();
       state.pvpUnsubscribe = onSnapshot(doc(db, 'duels', matchId), (snap) => {
         if (!snap.exists()) return;
-        const m = snap.data();
-        const me = mySlot === 'playerA' ? m.playerA : m.playerB;
-        const opp = mySlot === 'playerA' ? m.playerB : m.playerA;
-        state.pvpQuestions = m.questions || [];
-        state.pvpMyScore = me?.score || 0;
-        state.pvpOppScore = opp?.score || 0;
-        state.pvpOppName = opp?.name || 'Opponent';
-
+        const m = snap.data(), me = mySlot === 'playerA' ? m.playerA : m.playerB, opp = mySlot === 'playerA' ? m.playerB : m.playerA;
+        state.pvpQuestions = m.questions || []; state.pvpMyScore = me?.score || 0; state.pvpOppScore = opp?.score || 0; state.pvpOppName = opp?.name || 'Opponent';
         document.getElementById('pvp-me-name').textContent = me?.name || 'You';
         document.getElementById('pvp-opp-name').textContent = state.pvpOppName;
-        document.getElementById('pvp-me-score').textContent = state.pvpMyScore;
-        document.getElementById('pvp-opp-score').textContent = state.pvpOppScore;
-        document.getElementById('pvp-me-bar').style.width = `${Math.min(100, (state.pvpMyScore / 600) * 100)}%`;
-        document.getElementById('pvp-opp-bar').style.width = `${Math.min(100, (state.pvpOppScore / 600) * 100)}%`;
-
-        if (state.pvpRound >= state.pvpQuestions.length) {
-          finishPvPDuel();
-        } else {
-          setPvPStage('battle');
-          renderPvPRound(mySlot);
-        }
+        updatePvPBars();
+        if (state.pvpRound >= state.pvpQuestions.length) finishPvPDuel(); else { setPvPStage('battle'); renderPvPRound(mySlot); }
       });
     }
 
     window.startBotPracticeDuel = function() {
-      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
-      clearTimeout(state.pvpBotTimer);
+      if (state.pvpUnsubscribe) state.pvpUnsubscribe(); clearTimeout(state.pvpBotTimer);
       const buddy = STUDY_BUDDIES[state.year];
-      state.pvpIsBot = true;
-      state.pvpQuestions = Array.from({ length: 5 }, () => buildQuestion());
-      state.pvpRound = 0;
-      state.pvpMyScore = 0;
-      state.pvpOppScore = 0;
-      state.pvpOppName = `${buddy.name} (Yr ${state.year} Bot)`;
-
+      state.pvpIsBot = true; state.pvpQuestions = Array.from({ length: 5 }, () => buildQuestion()); state.pvpRound = 0; state.pvpMyScore = 0; state.pvpOppScore = 0; state.pvpOppName = `${buddy.name} (Yr ${state.year} Bot)`;
       document.getElementById('pvp-me-name').textContent = state.user?.username || 'You';
       document.getElementById('pvp-opp-name').textContent = state.pvpOppName;
-      setPvPStage('battle');
-      renderPvPRound('bot');
-      scheduleBotTurn();
+      setPvPStage('battle'); renderPvPRound('bot'); scheduleBotTurn();
     };
 
     function scheduleBotTurn() {
       clearTimeout(state.pvpBotTimer);
       if (!state.pvpIsBot || state.pvpRound >= state.pvpQuestions.length) return;
-      const delay = randInt(2400, 4400);
-      state.pvpBotTimer = setTimeout(() => {
-        const botHitChance = state.difficulty === 'easy' ? 0.65 : state.difficulty === 'medium' ? 0.78 : 0.88;
-        if (Math.random() < botHitChance) {
-          state.pvpOppScore += 100;
-        }
-        updatePvPBars();
-        scheduleBotTurn();
-      }, delay);
+      state.pvpBotTimer = setTimeout(() => { if (Math.random() < 0.78) state.pvpOppScore += 100; updatePvPBars(); scheduleBotTurn(); }, randInt(2400, 4400));
     }
 
     function updatePvPBars() {
@@ -2788,7 +2581,6 @@ service cloud.firestore {
       document.getElementById('pvp-round-num').textContent = state.pvpRound + 1;
       document.getElementById('pvp-q-topic').textContent = q.topicName;
       document.getElementById('pvp-question-text').textContent = q.prompt;
-
       const grid = document.getElementById('pvp-options-grid');
       grid.innerHTML = '';
       q.options.forEach((opt) => {
@@ -2802,195 +2594,83 @@ service cloud.firestore {
     }
 
     async function handlePvPAnswer(choice, correctAns, mySlot) {
-      const isRight = normalizeMathStr(choice) === normalizeMathStr(correctAns);
-      if (isRight) {
-        state.pvpMyScore += 120;
-        state.xp += 8;
-        state.coins += 2;
-        state.level = Math.floor(state.xp / 100) + 1;
-        checkQuestMilestones();
-        updateStatsUI();
+      if (normalizeMathStr(choice) === normalizeMathStr(correctAns)) {
+        state.pvpMyScore += 120; state.xp += 8; state.coins += 2; state.level = Math.floor(state.xp / 100) + 1;
+        checkQuestMilestones(); updateStatsUI();
       }
       updatePvPBars();
-
       if (!state.pvpIsBot && state.pvpMatchId) {
-        try {
-          const fieldPath = mySlot === 'playerA' ? 'playerA.score' : 'playerB.score';
-          await updateDoc(doc(db, 'duels', state.pvpMatchId), { [fieldPath]: state.pvpMyScore });
-        } catch (_) {}
+        try { await updateDoc(doc(db, 'duels', state.pvpMatchId), { [mySlot === 'playerA' ? 'playerA.score' : 'playerB.score']: state.pvpMyScore }); } catch (_) {}
       }
-
       state.pvpRound++;
-      if (state.pvpRound >= state.pvpQuestions.length) {
-        finishPvPDuel();
-      } else {
-        renderPvPRound(mySlot);
-      }
+      if (state.pvpRound >= state.pvpQuestions.length) finishPvPDuel(); else renderPvPRound(mySlot);
     }
 
     function finishPvPDuel() {
       clearTimeout(state.pvpBotTimer);
-      if (state.pvpUnsubscribe) { state.pvpUnsubscribe(); state.pvpUnsubscribe = null; }
+      if (state.pvpUnsubscribe) state.pvpUnsubscribe();
       setPvPStage('result');
-
       const won = state.pvpMyScore >= state.pvpOppScore;
-      if (won) {
-        state.wins++;
-        state.xp += 25;
-        state.coins += 12;
-        state.level = Math.floor(state.xp / 100) + 1;
-        checkQuestMilestones();
-        updateStatsUI();
-        syncProgressToFirestore();
-      }
-
+      if (won) { state.wins++; state.xp += 25; state.coins += 12; state.level = Math.floor(state.xp / 100) + 1; checkQuestMilestones(); updateStatsUI(); syncProgressToFirestore(); }
       document.getElementById('pvp-result-emoji').textContent = won ? '🏆' : '💪';
       document.getElementById('pvp-result-title').textContent = won ? 'Duel Victory!' : 'Good Match!';
-      document.getElementById('pvp-result-subtitle').textContent =
-        `Final Score — You: ${state.pvpMyScore} pts vs ${state.pvpOppName}: ${state.pvpOppScore} pts`;
+      document.getElementById('pvp-result-subtitle').textContent = `Final Score — You: ${state.pvpMyScore} pts vs ${state.pvpOppName}: ${state.pvpOppScore} pts`;
     }
 
-    // =========================================================================
-    // 10. STUDY BUDDY CHAT + LUKE'S "24 x 54" TRIGGER + GROQ / GEMINI / OPENROUTER
-    // =========================================================================
-    function appendBuddyMessage(sender, markdownLikeText) {
+    // Buddy Chat & AI
+    function appendBuddyMessage(sender, text) {
       const log = document.getElementById('buddy-chat-log');
       const isUser = sender === 'You';
-      const formatted = String(markdownLikeText)
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-xs">$1</code>')
-        .replace(/\n/g, '<br>');
-
+      const formatted = String(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono text-xs">$1</code>').replace(/\n/g, '<br>');
       const bubble = document.createElement('div');
-      bubble.className = `p-2.5 rounded-xl max-w-[92%] leading-relaxed ${
-        isUser
-          ? 'ml-auto bg-indigo-600 text-white font-medium'
-          : 'bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200'
-      }`;
+      bubble.className = `p-2.5 rounded-xl max-w-[92%] leading-relaxed ${isUser ? 'ml-auto bg-indigo-600 text-white font-medium' : 'bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200'}`;
       bubble.innerHTML = `<div class="text-[10px] font-extrabold opacity-70 mb-0.5">${sender}</div><div>${formatted}</div>`;
       log.appendChild(bubble);
       log.scrollTop = log.scrollHeight;
     }
 
-    window.clearBuddyChat = function() {
-      document.getElementById('buddy-chat-log').innerHTML = '';
-      const buddy = STUDY_BUDDIES[state.year];
-      appendBuddyMessage(buddy.name, buddy.tagline);
-    };
-
-    window.askBuddyForHint = function() {
-      const buddy = STUDY_BUDDIES[state.year];
-      const q = state.currentQuestion;
-      if (!q) return;
-      appendBuddyMessage(buddy.name, `💡 **Hint:** ${q.hint}`);
-    };
-
-    window.askBuddyForFormula = function() {
-      const buddy = STUDY_BUDDIES[state.year];
-      const q = state.currentQuestion;
-      if (!q) return;
-      appendBuddyMessage(buddy.name, `📐 **Key Formula:** \`${q.formula}\``);
-    };
+    window.clearBuddyChat = function() { document.getElementById('buddy-chat-log').innerHTML = ''; appendBuddyMessage(STUDY_BUDDIES[state.year].name, STUDY_BUDDIES[state.year].tagline); };
+    window.askBuddyForHint = function() { if (state.currentQuestion) appendBuddyMessage(STUDY_BUDDIES[state.year].name, `💡 **Hint:** ${state.currentQuestion.hint}`); };
+    window.askBuddyForFormula = function() { if (state.currentQuestion) appendBuddyMessage(STUDY_BUDDIES[state.year].name, `📐 **Formula:** \`${state.currentQuestion.formula}\``); };
 
     window.explainCurrentWithAI = async function() {
-      const q = state.currentQuestion;
-      if (!q) return;
+      const q = state.currentQuestion; if (!q) return;
       const buddy = STUDY_BUDDIES[state.year];
       appendBuddyMessage('You', `Explain how to solve: ${q.prompt}`);
-      await replyWithTutor(buddy, `Explain step-by-step for a Year ${state.year} student how to solve "${q.prompt}" (answer is ${q.answer}). Keep it concise and encouraging.`, `✨ ${q.explanation}`);
+      await replyWithTutor(buddy, `Explain step-by-step for a Year ${state.year} student how to solve "${q.prompt}" (answer ${q.answer}).`, `✨ ${q.explanation}`);
     };
 
     window.handleBuddyAsk = async function(e) {
       e.preventDefault();
       const input = document.getElementById('buddy-input');
-      const text = input.value.trim();
-      if (!text) return;
+      const text = input.value.trim(); if (!text) return;
       input.value = '';
-
       const buddy = STUDY_BUDDIES[state.year];
       appendBuddyMessage('You', text);
-
-      if (isLukeSecretTrigger(buddy, text)) {
-        executeSecretFunction({ buddy: buddy.name, year: state.year, prompt: text });
-        return;
-      }
-
-      const arithMatch = text.match(/(-?\d+(?:\.\d+)?)\s*([\+\-\*×x\/÷])\s*(-?\d+(?:\.\d+)?)/i);
-      if (arithMatch && !state.aiKey) {
-        const a = parseFloat(arithMatch[1]);
-        const op = arithMatch[2];
-        const b = parseFloat(arithMatch[3]);
-        let res = null;
-        if (op === '+') res = a + b;
-        else if (op === '-') res = a - b;
-        else if (op === '*' || op.toLowerCase() === 'x' || op === '×') res = a * b;
-        else if ((op === '/' || op === '÷') && b !== 0) res = Number((a / b).toFixed(4));
-        if (res !== null) {
-          appendBuddyMessage(buddy.name, `${a} ${op} ${b} = **${res}**. Want another practice question like that?`);
-          return;
-        }
-      }
-
-      await replyWithTutor(
-        buddy,
-        `You are ${buddy.name}, a friendly Year ${state.year} math study buddy (${buddy.specialty}). Answer concisely in 2-4 sentences: ${text}`,
-        `I'm ${buddy.name} (${buddy.specialty})! For "${text}", break it into small steps and check your units. Tap **💡 Hint** or **✨ Step-by-Step Help** for the active quiz question!`
-      );
+      if (isLukeSecretTrigger(buddy, text)) { executeSecretFunction({ buddy: buddy.name, year: state.year, prompt: text }); return; }
+      await replyWithTutor(buddy, `You are ${buddy.name}, a Year ${state.year} math study buddy (${buddy.specialty}). Answer concisely: ${text}`, `I'm ${buddy.name} (${buddy.specialty})! Break "${text}" into clear steps and double-check your work.`);
     };
 
     async function replyWithTutor(buddy, prompt, fallbackText) {
-      if (!state.aiKey) {
-        appendBuddyMessage(buddy.name, fallbackText);
-        return;
-      }
-
+      if (!state.aiKey) { appendBuddyMessage(buddy.name, fallbackText); return; }
       const thinkingEl = document.createElement('div');
       thinkingEl.className = 'p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 text-xs text-slate-400 italic';
       thinkingEl.textContent = `${buddy.name} is thinking...`;
       const log = document.getElementById('buddy-chat-log');
-      log.appendChild(thinkingEl);
-      log.scrollTop = log.scrollHeight;
-
+      log.appendChild(thinkingEl); log.scrollTop = log.scrollHeight;
       try {
         let reply = '';
         if (state.aiProvider === 'gemini') {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.aiKey)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-          });
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.aiKey)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
           const data = await res.json();
           reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
         } else {
-          const endpoint = state.aiProvider === 'openrouter'
-            ? 'https://openrouter.ai/api/v1/chat/completions'
-            : 'https://api.groq.com/openai/v1/chat/completions';
-          const model = state.aiProvider === 'openrouter'
-            ? 'meta-llama/llama-3.3-70b-instruct:free'
-            : 'openai/gpt-oss-120b';
-          const headers = {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${state.aiKey}`
-          };
-          if (state.aiProvider === 'openrouter') {
-            headers['HTTP-Referer'] = window.location.origin || 'https://mathquest.academy';
-            headers['X-Title'] = 'MathQuest Academy';
-          }
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify({
-              model,
-              messages: [{ role: 'user', content: prompt }],
-              temperature: 0.5,
-              max_tokens: 300
-            })
-          });
+          const endpoint = state.aiProvider === 'openrouter' ? 'https://openrouter.ai/api/v1/chat/completions' : 'https://api.groq.com/openai/v1/chat/completions';
+          const model = state.aiProvider === 'openrouter' ? 'meta-llama/llama-3.3-70b-instruct:free' : 'openai/gpt-oss-120b';
+          const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${state.aiKey}` }, body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }], temperature: 0.5, max_tokens: 300 }) });
           const data = await res.json();
           reply = data?.choices?.[0]?.message?.content || '';
         }
-
         thinkingEl.remove();
         appendBuddyMessage(buddy.name, reply.trim() || fallbackText);
       } catch (_) {
@@ -3001,47 +2681,27 @@ service cloud.firestore {
 
     window.updateAIProviderHint = function() {
       const p = document.getElementById('ai-provider-select').value;
-      const guide = document.getElementById('ai-provider-guide');
-      if (p === 'groq') {
-        guide.innerHTML = 'Groq Cloud (`openai/gpt-oss-120b`) — automatically reads from Firestore collection <code>api_key</code> (field <code>api_key_id</code>) or uses your override key below.';
-      } else if (p === 'gemini') {
-        guide.innerHTML = 'Google AI Studio (`gemini-2.5-flash`) — paste a free `AIzaSy...` key from Google AI Studio.';
-      } else {
-        guide.innerHTML = 'OpenRouter (`:free` models) — paste a free `sk-or-...` key from OpenRouter.';
-      }
+      document.getElementById('ai-provider-guide').innerHTML = p === 'groq'
+        ? 'Groq Cloud (`openai/gpt-oss-120b`) — reads from Firestore <code>api_key</code> (<code>api_key_id</code>) or override below.'
+        : p === 'gemini' ? 'Google AI Studio (`gemini-2.5-flash`) — paste an `AIzaSy...` key.' : 'OpenRouter (`:free`) — paste a `sk-or-...` key.';
     };
 
     window.saveAISettings = function() {
-      const provider = document.getElementById('ai-provider-select').value;
-      const key = document.getElementById('ai-api-key-input').value.trim();
-      state.aiProvider = provider;
-      state.aiKey = key;
-      localStorage.setItem('mq_ai_provider', provider);
-      localStorage.setItem('mq_ai_key', key);
+      state.aiProvider = document.getElementById('ai-provider-select').value;
+      state.aiKey = document.getElementById('ai-api-key-input').value.trim();
+      localStorage.setItem('mq_ai_provider', state.aiProvider);
+      localStorage.setItem('mq_ai_key', state.aiKey);
       closeSecretConfigModal();
-      appendBuddyMessage(STUDY_BUDDIES[state.year].name, key ? `✅ AI tutor connected (${provider}).` : 'ℹ️ Saved without an API key — using built-in study buddy tutor.');
     };
 
     window.clearAIKey = function() {
-      state.aiKey = '';
-      localStorage.removeItem('mq_ai_key');
+      state.aiKey = ''; localStorage.removeItem('mq_ai_key');
       document.getElementById('ai-api-key-input').value = '';
-      appendBuddyMessage(STUDY_BUDDIES[state.year].name, 'Cleared saved API key.');
     };
 
-    // =========================================================================
-    // 11. INITIALIZATION
-    // =========================================================================
     function initApp() {
-      initTheme();
-      renderYearSelector();
-      renderTopicsSidebar();
-      setDifficulty('easy');
-      updateBuddyUI(false);
-      clearBuddyChat();
-      updateStatsUI();
-      generateQuestion();
-      fetchGroqKeyFromFirestore(false);
+      initTheme(); renderYearSelector(); renderTopicsSidebar(); setDifficulty('easy');
+      updateBuddyUI(false); clearBuddyChat(); updateStatsUI(); generateQuestion(); fetchGroqKeyFromFirestore(false);
     }
 
     initApp();
