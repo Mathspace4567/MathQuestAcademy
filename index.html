@@ -53,213 +53,182 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
 
   <!-- ======================================================================= -->
-  <!-- FIREBASE AUTHENTICATION & SIGN-UP GATEWAY                               -->
-  <!-- ======================================================================= -->
-  <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden grid grid-cols-1 md:grid-cols-12 animate-pop my-auto">
-
-      <!-- Left Brand & Pi Mascot Showcase -->
-      <div class="md:col-span-5 bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 p-6 sm:p-8 text-white flex flex-col justify-between relative overflow-hidden">
-        <div class="relative z-10">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-bold tracking-wide mb-5">
-            <span>🦉</span>
-            <span>MATHQUEST ACADEMY</span>
-          </div>
-
-          <div class="w-28 h-28 mx-auto my-2 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 p-2 shadow-xl flex items-center justify-center animate-bounce-slow">
-            <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Pi the Math Owl Mascot">
-              <polygon points="60,8 106,26 60,42 14,26" fill="#1e1b4b" />
-              <rect x="42" y="32" width="36" height="9" rx="4" fill="#312e81" />
-              <line x1="96" y1="29" x2="102" y2="47" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
-              <circle cx="102" cy="49" r="3.5" fill="#fbbf24" />
-              <ellipse cx="60" cy="72" rx="36" ry="38" fill="#a5b4fc" />
-              <ellipse cx="60" cy="79" rx="23" ry="25" fill="#eef2ff" />
-              <text x="60" y="92" text-anchor="middle" fill="#4338ca" font-size="21" font-weight="900" font-family="Georgia, serif">π</text>
-              <circle cx="44" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
-              <circle cx="76" cy="58" r="14" fill="#ffffff" stroke="#1e1b4b" stroke-width="3.5" />
-              <line x1="58" y1="58" x2="62" y2="58" stroke="#1e1b4b" stroke-width="3.5" />
-              <circle cx="46" cy="58" r="6.5" fill="#0f172a" />
-              <circle cx="74" cy="58" r="6.5" fill="#0f172a" />
-              <circle cx="48" cy="55" r="2.2" fill="#ffffff" />
-              <circle cx="76" cy="55" r="2.2" fill="#ffffff" />
-              <polygon points="55,66 65,66 60,75" fill="#f59e0b" />
-            </svg>
-          </div>
-
-          <h1 class="text-2xl font-black tracking-tight text-center mt-3">Meet Pi the Math Owl</h1>
-          <p class="text-indigo-100 text-xs sm:text-sm text-center mt-2 leading-relaxed">
-            Study with dedicated buddies from <strong>Year 1 to Year 12</strong>, earn <strong>Quest Coins</strong>, unlock <strong>Live Class characters</strong>, and battle classmates in 1v1 duels or live classrooms.
-          </p>
-        </div>
-
-        <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-indigo-100 font-medium">
-          <span>✓ Years 1–12 Buddies</span>
-          <span>✓ 1v1 & Live Class</span>
-          <span>✓ Quest Coins</span>
-        </div>
-      </div>
-
-      <!-- Right Auth Forms -->
-      <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-        <div class="flex items-center justify-between mb-5">
-          <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl w-full max-w-xs">
-            <button id="tab-signup" type="button" onclick="switchAuthTab('signup')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition">
-              Sign Up
-            </button>
-            <button id="tab-signin" type="button" onclick="switchAuthTab('signin')" class="flex-1 py-2 rounded-lg text-xs sm:text-sm font-extrabold text-slate-500 dark:text-slate-400 transition">
-              Sign In
-            </button>
-          </div>
-        </div>
-
-        <div id="auth-error-box" class="hidden mb-4 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold"></div>
-
-        <!-- Sign Up Form -->
-        <form id="signup-form" onsubmit="handleFirebaseSignUp(event)" class="space-y-3.5">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div>
-              <label for="signup-username" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Username</label>
-              <input id="signup-username" type="text" required minlength="2" maxlength="24" placeholder="e.g. MathWizard99" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-medium" />
-            </div>
-            <div>
-              <label for="signup-year" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Age / Year Group</label>
-              <select id="signup-year" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold">
-                <option value="1">Year 1 (Age ~6)</option>
-                <option value="2">Year 2 (Age ~7)</option>
-                <option value="3">Year 3 (Age ~8)</option>
-                <option value="4" selected>Year 4 (Age ~9)</option>
-                <option value="5">Year 5 (Age ~10)</option>
-                <option value="6">Year 6 (Age ~11)</option>
-                <option value="7">Year 7 (Age ~12)</option>
-                <option value="8">Year 8 (Age ~13)</option>
-                <option value="9">Year 9 (Age ~14)</option>
-                <option value="10">Year 10 (Age ~15)</option>
-                <option value="11">Year 11 (Age ~16)</option>
-                <option value="12">Year 12 (Age ~17)</option>
-              </select>
-            </div>
-            <div>
-              <label for="signup-role" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Account Role</label>
-              <select id="signup-role" onchange="handleSignupRoleChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold">
-                <option value="student" selected>Student</option>
-                <option value="teacher">Teacher</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="signup-email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
-            <input id="signup-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
-          </div>
-
-          <div>
-            <label for="signup-password" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Password</label>
-            <input id="signup-password" type="password" required minlength="6" placeholder="At least 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
-          </div>
-
-          <button id="signup-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
-            Create Student Profile & Start →
-          </button>
-        </form>
-
-        <!-- Sign In Form -->
-        <form id="signin-form" onsubmit="handleFirebaseSignIn(event)" class="hidden space-y-4">
-          <div>
-            <label for="signin-email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
-            <input id="signin-email" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
-          </div>
-
-          <div>
-            <label for="signin-password" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Password</label>
-            <input id="signin-password" type="password" required placeholder="Your password" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" />
-          </div>
-
-          <button id="signin-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition">
-            Sign In to Academy →
-          </button>
-        </form>
-
-        <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-          <span>Want to jump straight in?</span>
-          <button type="button" onclick="continueAsGuest()" class="font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">
-            Continue as Guest →
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================================================================= -->
-  <!-- ADMIN LOGIN GATE & HIGH-RANKING OFFICIALS PORTAL (VIA LUKE "24 x 54")   -->
+  <!-- LUKE 24:54 PORTAL GATE (USER VS ADMIN CHOOSER, USER FLOW & ADMIN PANEL) -->
   <!-- ======================================================================= -->
   <div id="secret-config-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-indigo-500/40 rounded-3xl max-w-4xl w-full shadow-2xl animate-pop text-xs overflow-hidden my-auto">
 
       <div class="px-6 py-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex items-center justify-between border-b border-slate-800">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-xl">🛡️</div>
+          <div class="w-10 h-10 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center text-xl">✨</div>
           <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-300 border border-amber-400/30">Restricted Access</span>
-              <span id="admin-session-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Verified Official</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-indigo-400/20 text-indigo-200 border border-indigo-400/30">Luke 24:54 Gate</span>
+              <span id="admin-session-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Admin Active</span>
             </div>
-            <h3 id="admin-modal-heading" class="font-black text-base sm:text-lg tracking-tight mt-0.5">High-Ranking Officials Login</h3>
+            <h3 id="admin-modal-heading" class="font-black text-base sm:text-lg tracking-tight mt-0.5">Choose Portal Mode: User or Admin</h3>
           </div>
         </div>
         <div class="flex items-center gap-2">
+          <button type="button" id="portal-back-chooser-btn" onclick="openPortalChooser()" class="hidden px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-extrabold transition">
+            ← Chooser
+          </button>
           <button type="button" id="admin-logout-btn" onclick="logoutAdminPortal()" class="hidden px-3 py-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white text-[11px] font-extrabold transition">
-            Lock Portal
+            Lock Admin
           </button>
           <button type="button" onclick="closeSecretConfigModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white text-lg font-bold flex items-center justify-center transition">&times;</button>
         </div>
       </div>
 
-      <!-- Admin Login Form -->
-      <div id="admin-login-gate" class="p-6 sm:p-8 max-w-md mx-auto space-y-4">
+      <!-- STEP 1: CLEAN USER VS ADMIN CHOOSER -->
+      <div id="portal-chooser-screen" class="p-6 sm:p-8">
+        <p class="text-center text-slate-600 dark:text-slate-300 max-w-xl mx-auto mb-6 leading-relaxed">
+          MathQuest Academy remains active in the background. Select <strong>User</strong> to enter the student web &amp; proxy portal, or <strong>Admin</strong> to manage targets, users, bans, and global portal rules.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+          <button type="button" onclick="enterPortalUserFlow()" class="p-6 rounded-2xl bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-950/60 dark:to-violet-950/50 hover:from-indigo-100 hover:to-violet-100 dark:hover:from-indigo-900/60 dark:hover:to-violet-900/60 border-2 border-indigo-300/80 dark:border-indigo-700/70 text-left transition shadow-sm group">
+            <div class="text-3xl mb-2 group-hover:scale-105 transition-transform">🧭</div>
+            <div class="font-black text-base text-slate-900 dark:text-white">User Portal</div>
+            <div class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+              Launch approved `/go/&lt;target&gt;/...` sites, complete entry checks if required, or request a new website.
+            </div>
+          </button>
+
+          <button type="button" onclick="openAdminPasscodeScreen()" class="p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 hover:from-slate-800 hover:to-indigo-900 border-2 border-amber-400/50 text-left text-white transition shadow-sm group">
+            <div class="text-3xl mb-2 group-hover:scale-105 transition-transform">🛡️</div>
+            <div class="font-black text-base text-amber-300">Admin Panel</div>
+            <div class="text-xs text-slate-300 mt-1 leading-relaxed">
+              Sign in with Admin Passcode/PIN (or optional Firestore `hro` record) to control all websites, users, and portal settings.
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2A: USER FLOW (NAME / TERMS / BAN CHECK + LAUNCHER & FRAME) -->
+      <div id="portal-user-screen" class="hidden p-6 max-h-[78vh] overflow-y-auto space-y-4">
+        <div id="user-ban-notice" class="hidden p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-200 font-bold">
+          ⛔ Portal Access Blocked: Your user profile, ID, or IP/session has been restricted by an administrator.
+        </div>
+
+        <div id="user-onboarding-card" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-sm text-slate-900 dark:text-white">User Portal Entry Checks</span>
+            <span id="user-gate-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Ready</span>
+          </div>
+          <div id="user-name-field-wrap" class="hidden">
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Portal Display Name <span class="text-rose-500">*</span></label>
+            <input id="portal-user-name-input" type="text" placeholder="Enter your name to continue" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold" />
+          </div>
+          <label id="user-terms-field-wrap" class="hidden flex items-start gap-2.5 cursor-pointer select-none text-slate-700 dark:text-slate-300">
+            <input id="portal-user-terms-checkbox" type="checkbox" class="mt-0.5 rounded border-slate-400 text-indigo-600 focus:ring-indigo-500" />
+            <span>I agree to follow classroom and portal guidelines while using proxied links.</span>
+          </label>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-[11px] font-mono text-slate-400">Session ID / IP Tag: <span id="portal-session-tag">---</span></span>
+            <button type="button" onclick="confirmUserOnboarding()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold transition">
+              Continue to Portal →
+            </button>
+          </div>
+        </div>
+
+        <div id="user-portal-launcher" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="md:col-span-5">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Select Website</label>
+              <select id="user-proxy-target-select" onchange="updateUserProxyPreview()" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold"></select>
+            </div>
+            <div class="md:col-span-3">
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Sub-path</label>
+              <input id="user-proxy-subpath-input" type="text" value="/" oninput="updateUserProxyPreview()" placeholder="/" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono text-[11px]" />
+            </div>
+            <div class="md:col-span-4 flex flex-col justify-end">
+              <div class="flex gap-2">
+                <button type="button" onclick="userLaunchProxiedTarget(false)" class="flex-1 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold transition">▶ Frame</button>
+                <button type="button" onclick="userLaunchProxiedTarget(true)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-extrabold hover:bg-slate-100 dark:hover:bg-slate-800 transition">↗ Tab</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="user-target-warning-box" class="hidden p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-amber-800 dark:text-amber-200 font-semibold"></div>
+          <div id="user-proxy-route-readout" class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Route: /go/kickmx/</div>
+
+          <div id="user-quick-launch-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2"></div>
+
+          <div class="rounded-2xl border border-slate-300 dark:border-slate-700 overflow-hidden bg-slate-950">
+            <div class="px-4 py-2 bg-slate-900 text-slate-300 flex items-center justify-between border-b border-slate-800">
+              <span id="user-proxy-frame-bar" class="font-mono text-[11px] truncate">Portal Frame Idle</span>
+              <button type="button" onclick="closeUserProxyFrame()" class="text-[11px] font-bold text-rose-400 hover:underline">Close Frame</button>
+            </div>
+            <iframe id="user-proxy-iframe" title="User Proxy Frame" class="w-full h-72 sm:h-80 bg-white hidden" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+            <div id="user-proxy-placeholder" class="h-36 flex items-center justify-center text-slate-400 p-4 text-center">
+              Pick a website above and click <strong>Frame</strong> or <strong>Tab</strong>.
+            </div>
+          </div>
+
+          <form onsubmit="submitUserWebsiteRequest(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <div class="font-extrabold text-slate-900 dark:text-white">Request a Website for Admin Review</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="req-site-name-input" type="text" required placeholder="Site Name (e.g. Photopea)" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              <input id="req-site-url-input" type="url" required placeholder="https://example.com" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition">Send Request</button>
+            </div>
+            <div id="req-site-status" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold hidden"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- STEP 2B: ADMIN PASSCODE / OPTIONAL HRO LOGIN -->
+      <div id="admin-login-gate" class="hidden p-6 sm:p-8 max-w-md mx-auto space-y-4">
         <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-slate-700 dark:text-slate-300 leading-relaxed">
-          Enter authorized official credentials verified against Firestore collection <code class="font-mono font-bold text-indigo-600 dark:text-indigo-400">hro</code> (<code class="font-mono">email</code>, <code class="font-mono">password</code>, <code class="font-mono">username</code>).
+          Enter the <strong>Admin Passcode / PIN</strong> (configured via <code class="font-mono font-bold text-indigo-600 dark:text-indigo-400">ADMIN_PASSCODE</code> at the top of the script), or enter optional <code class="font-mono">hro</code> credentials (<code class="font-mono">username</code>, <code class="font-mono">email</code>, <code class="font-mono">password</code>).
         </div>
 
         <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold"></div>
 
         <form onsubmit="verifyAdminOfficialLogin(event)" class="space-y-3.5">
           <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Official Username</label>
-            <input id="admin-login-username" type="text" required autocomplete="off" placeholder="Official username" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-semibold" />
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Admin Passcode / PIN <span class="text-rose-500">*</span></label>
+            <input id="admin-login-passcode" type="password" required autocomplete="off" placeholder="Enter Admin Passcode / PIN" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono font-bold" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Optional HRO Username</label>
+              <input id="admin-login-username" type="text" autocomplete="off" placeholder="Optional" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Optional HRO Email</label>
+              <input id="admin-login-email" type="email" autocomplete="off" placeholder="Optional" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+            </div>
           </div>
           <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Official Email</label>
-            <input id="admin-login-email" type="email" required autocomplete="off" placeholder="official@mathsquestacademy.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-semibold" />
-          </div>
-          <div>
-            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Official Password</label>
-            <input id="admin-login-password" type="password" required autocomplete="off" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 font-mono" />
+            <label class="block font-bold text-slate-700 dark:text-slate-300 mb-1">Optional HRO Password</label>
+            <input id="admin-login-password" type="password" autocomplete="off" placeholder="Optional" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-mono" />
           </div>
           <button type="submit" id="admin-login-submit-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-indigo-500/25 transition">
-            🔓 Authenticate & Unlock Control Center
+            🔓 Unlock Admin Control Center
           </button>
         </form>
       </div>
 
-      <!-- Authenticated Control Center -->
+      <!-- STEP 2C: AUTHENTICATED ADMIN CONTROL CENTER -->
       <div id="admin-control-center" class="hidden flex-col">
         <div class="px-6 pt-3 pb-2 bg-slate-100 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">
           <button type="button" onclick="switchAdminTab('proxy')" data-admin-tab="proxy" class="admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-indigo-600 text-white transition">
-            🌐 Reverse Proxy Portal
+            🌐 Proxy Launcher
           </button>
           <button type="button" onclick="switchAdminTab('sites')" data-admin-tab="sites" class="admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">
             🗂️ Proxied Websites
           </button>
           <button type="button" onclick="switchAdminTab('users')" data-admin-tab="users" class="admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">
-            👥 Manage People & Access
+            👥 People, Bans & Requests
           </button>
           <button type="button" onclick="switchAdminTab('system')" data-admin-tab="system" class="admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition">
-            ⚙️ System & AI Config
+            ⚙️ Global Controls & AI
           </button>
         </div>
 
         <div class="p-6 max-h-[76vh] overflow-y-auto space-y-5">
-          <!-- TAB 1: REVERSE PROXY PORTAL -->
+          <!-- TAB 1: ADMIN PROXY LAUNCHER -->
           <div id="admin-panel-proxy" class="space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <div class="md:col-span-5">
@@ -284,7 +253,7 @@
             <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Resolved Route</div>
-                <div id="proxy-resolved-url" class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 truncate mt-0.5">/go/coolmath/</div>
+                <div id="proxy-resolved-url" class="font-mono text-xs font-bold text-slate-800 dark:text-slate-200 truncate mt-0.5">/go/kickmx/</div>
                 <div id="proxy-access-status" class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">✓ Access Permitted</div>
               </div>
               <div class="flex flex-wrap gap-2 shrink-0">
@@ -297,7 +266,7 @@
               </div>
             </div>
 
-            <div id="proxy-quick-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+            <div id="proxy-quick-cards" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
 
             <div class="rounded-2xl border border-slate-300 dark:border-slate-700 overflow-hidden bg-slate-950">
               <div class="px-4 py-2 bg-slate-900 text-slate-300 flex items-center justify-between border-b border-slate-800">
@@ -312,39 +281,47 @@
             </div>
           </div>
 
-          <!-- TAB 2: MANAGE PROXIED WEBSITES -->
+          <!-- TAB 2: MANAGE PROXIED WEBSITES (ADD / EDIT / REMOVE + WARNING NOTE) -->
           <div id="admin-panel-sites" class="hidden space-y-4">
-            <form onsubmit="addProxiedWebsite(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
-              <div class="font-extrabold text-sm text-slate-900 dark:text-white">Add Proxied Target Website</div>
-              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <form onsubmit="saveProxiedWebsiteForm(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between">
+                <div id="site-form-title" class="font-extrabold text-sm text-slate-900 dark:text-white">Add or Edit Proxied Target Website</div>
+                <button type="button" id="site-cancel-edit-btn" onclick="resetProxiedWebsiteForm()" class="hidden text-[11px] font-bold text-slate-500 hover:underline">Cancel Edit</button>
+              </div>
+              <input id="site-editing-original-key" type="hidden" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5">
                 <div>
                   <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Target Key</label>
-                  <input id="site-key-input" type="text" required pattern="[a-zA-Z0-9_-]{2,24}" placeholder="desmos" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+                  <input id="site-key-input" type="text" required pattern="[a-zA-Z0-9_-]{2,32}" placeholder="vc_fiveplay" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Display Name</label>
-                  <input id="site-name-input" type="text" required placeholder="Desmos" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold" />
+                  <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Label / Name</label>
+                  <input id="site-name-input" type="text" required placeholder="VC FivePlay" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold" />
                 </div>
                 <div>
                   <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Origin URL</label>
-                  <input id="site-origin-input" type="url" required placeholder="https://www.desmos.com" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+                  <input id="site-origin-input" type="url" required placeholder="https://vc.fiveplay.lol/" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
                 </div>
                 <div>
                   <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Allowed Hosts</label>
-                  <input id="site-hosts-input" type="text" required placeholder="desmos.com, www.desmos.com" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+                  <input id="site-hosts-input" type="text" required placeholder="vc.fiveplay.lol" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
                 </div>
               </div>
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm transition">
-                + Add Target Website
+              <div>
+                <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Optional Warning Note</label>
+                <input id="site-warning-input" type="text" placeholder="Optional warning shown before/when launching..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <button type="submit" id="site-submit-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm transition">
+                + Save Target Website
               </button>
             </form>
             <div id="proxied-sites-list" class="space-y-2"></div>
           </div>
 
-          <!-- TAB 3: MANAGE PEOPLE & ACCESS -->
+          <!-- TAB 3: MANAGE PEOPLE / USERS, BANS, REQUESTS & SAVED PROGRESS -->
           <div id="admin-panel-users" class="hidden space-y-4">
             <form onsubmit="addManagedPerson(event)" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
-              <div class="font-extrabold text-sm text-slate-900 dark:text-white">Add Person / Access Rule</div>
+              <div class="font-extrabold text-sm text-slate-900 dark:text-white">Add User / Ban Rule</div>
               <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                 <div>
                   <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Name</label>
@@ -356,27 +333,57 @@
                 </div>
                 <div>
                   <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">ID / IP / Email</label>
-                  <input id="person-id-input" type="text" required placeholder="STU-1042" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
+                  <input id="person-id-input" type="text" required placeholder="STU-1042 or 192.168.1.10" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-mono" />
                 </div>
                 <div>
                   <label class="block font-bold text-slate-600 dark:text-slate-300 mb-1">Access Status</label>
                   <select id="person-status-input" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold">
                     <option value="allowed" selected>✅ Allowed</option>
-                    <option value="blocked">⛔ Blocked</option>
+                    <option value="blocked">⛔ Banned / Blocked</option>
                   </select>
                 </div>
               </div>
               <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-sm transition">
-                + Add Person
+                + Add User
               </button>
             </form>
 
-            <input id="person-search-input" type="text" oninput="renderManagedPeopleList()" placeholder="Filter people..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs" />
+            <input id="person-search-input" type="text" oninput="renderManagedPeopleList()" placeholder="Filter users by name, username, ID, or IP..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs" />
             <div id="managed-people-list" class="space-y-2"></div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-sm text-slate-900 dark:text-white">Active Session & Saved Progress</div>
+              <div id="admin-saved-progress-summary" class="font-mono text-[11px] text-slate-600 dark:text-slate-300"></div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+              <div class="font-extrabold text-sm text-slate-900 dark:text-white">Submitted Website Requests</div>
+              <div id="admin-site-requests-list" class="space-y-2"></div>
+            </div>
           </div>
 
-          <!-- TAB 4: SYSTEM & AI CONFIG -->
+          <!-- TAB 4: GLOBAL PORTAL CONTROLS & AI CONFIG -->
           <div id="admin-panel-system" class="hidden space-y-4">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="font-extrabold text-sm text-slate-900 dark:text-white">Global Portal Controls</div>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span class="font-semibold text-slate-700 dark:text-slate-300">Require Name Entry in User Portal</span>
+                <input id="ctrl-require-name" type="checkbox" onchange="saveGlobalPortalControls()" class="rounded border-slate-400 text-indigo-600" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span class="font-semibold text-slate-700 dark:text-slate-300">Require Terms Acceptance in User Portal</span>
+                <input id="ctrl-require-terms" type="checkbox" onchange="saveGlobalPortalControls()" class="rounded border-slate-400 text-indigo-600" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span class="font-semibold text-slate-700 dark:text-slate-300">Restrict User Portal to Selected Targets Only</span>
+                <input id="ctrl-restrict-targets" type="checkbox" onchange="saveGlobalPortalControls()" class="rounded border-slate-400 text-indigo-600" />
+              </label>
+              <div id="ctrl-allowed-targets-box" class="hidden pt-2 border-t border-slate-200 dark:border-slate-700">
+                <div class="font-bold text-slate-600 dark:text-slate-300 mb-1.5">Permitted Targets When Restricted:</div>
+                <div id="ctrl-allowed-targets-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+              </div>
+            </div>
+
             <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
               <div>
                 <div class="font-bold text-slate-800 dark:text-slate-200">Firestore <code>api_key</code> Collection</div>
@@ -1120,6 +1127,38 @@
       { xp: 2200, reward: 500, label: 'Legend (2,200 XP)' }
     ];
 
+    // =======================================================================
+    // ADMIN PASSCODE / PIN CONFIGURATION (EDIT THIS CONSTANT AS NEEDED)
+    // =======================================================================
+    const ADMIN_PASSCODE = "2454";
+
+    const DEFAULT_PROXY_TARGETS = [
+      { key: 'kickmx', name: 'KickMX', origin: 'https://www.kickmx.com', allowedHosts: ['kickmx.com', 'www.kickmx.com'], warningNote: '' },
+      { key: 'larpgpt', name: 'LarpGPT', origin: 'https://larpgpt.com', allowedHosts: ['larpgpt.com', 'www.larpgpt.com'], warningNote: '' },
+      { key: 'cork7', name: 'Cork7', origin: 'https://cork7.com', allowedHosts: ['cork7.com', 'www.cork7.com'], warningNote: '' },
+      { key: 'coolmath', name: 'Coolmath Games', origin: 'https://www.coolmathgames.com', allowedHosts: ['coolmathgames.com', 'www.coolmathgames.com'], warningNote: '' },
+      { key: 'jacksonhagen', name: 'Jackson Hagen', origin: 'https://jacksonhagen.vercel.app', allowedHosts: ['jacksonhagen.vercel.app'], warningNote: '' },
+      { key: 'classroomgames', name: 'Classroom Games', origin: 'https://classroomgame.github.io', allowedHosts: ['classroomgame.github.io'], warningNote: '' },
+      { key: 'bfcmskate', name: 'BFCM Skate', origin: 'https://bfcm.shopify.com/skate', allowedHosts: ['bfcm.shopify.com'], warningNote: '' },
+      { key: 'ragdolldrop', name: 'Ragdoll Drop', origin: 'https://ragdolldrop.io/', allowedHosts: ['ragdolldrop.io', 'www.ragdolldrop.io'], warningNote: '' },
+      { key: 'freewebgames', name: 'Free Web Games', origin: 'https://freewebgames.io/', allowedHosts: ['freewebgames.io', 'www.freewebgames.io'], warningNote: '' },
+      { key: 'funnyschool', name: 'Funny School', origin: 'https://funny-school.github.io/', allowedHosts: ['funny-school.github.io'], warningNote: '' },
+      {
+        key: 'vcfiveplay',
+        name: 'VC FivePlay',
+        origin: 'https://vc.fiveplay.lol/',
+        allowedHosts: ['vc.fiveplay.lol'],
+        warningNote: '⚠️ Notice: GTA V or GTA IV will most likely not load in this web/proxy environment.'
+      }
+    ];
+
+    const DEFAULT_PORTAL_CONTROLS = {
+      requireName: false,
+      requireTerms: false,
+      restrictTargets: false,
+      allowedTargetKeys: DEFAULT_PROXY_TARGETS.map(t => t.key)
+    };
+
     const MATH_TOPICS = [
       { id: 'mixed',      name: 'Mixed Challenge',    icon: '🎲' },
       { id: 'addsub',     name: 'Addition & Sub.',    icon: '➕' },
@@ -1160,97 +1199,278 @@
       aiKey: localStorage.getItem('mq_ai_key') || '',
       adminAuthenticated: false,
       adminOfficialUser: null,
+      portalSessionTag: localStorage.getItem('mq_portal_session_tag') || ('SES-' + Math.random().toString(36).slice(2, 8).toUpperCase()),
+      portalUserName: localStorage.getItem('mq_portal_user_name') || '',
+      portalTermsAccepted: localStorage.getItem('mq_portal_terms_accepted') === 'true',
+      portalOnboardingDone: false,
+      portalControls: {
+        ...DEFAULT_PORTAL_CONTROLS,
+        ...(JSON.parse(localStorage.getItem('mq_portal_controls') || 'null') || {})
+      },
+      websiteRequests: JSON.parse(localStorage.getItem('mq_website_requests') || '[]') || [],
       proxyWorkerBase: localStorage.getItem('mq_proxy_worker_base') || (window.location.hostname.endsWith('workers.dev') ? window.location.origin : ''),
-      proxyTargets: JSON.parse(localStorage.getItem('mq_proxy_targets') || 'null') || [
-        { key: 'coolmath', name: 'Coolmath Games', origin: 'https://www.coolmathgames.com', allowedHosts: ['coolmathgames.com', 'www.coolmathgames.com'] },
-        { key: 'desmos', name: 'Desmos Calculator', origin: 'https://www.desmos.com', allowedHosts: ['desmos.com', 'www.desmos.com'] },
-        { key: 'geogebra', name: 'GeoGebra Math', origin: 'https://www.geogebra.org', allowedHosts: ['geogebra.org', 'www.geogebra.org'] }
-      ],
+      proxyTargets: JSON.parse(localStorage.getItem('mq_proxy_targets') || 'null') || DEFAULT_PROXY_TARGETS.map(t => ({ ...t })),
       managedPeople: JSON.parse(localStorage.getItem('mq_managed_people') || 'null') || [
         { id: 'STU-001', name: 'Sample Student', username: 'student_demo', status: 'allowed' }
       ],
       penaltyActive: false,
-      penaltyTimer: null,
-      activeClassCode: null,
-      isClassHost: false,
-      classPlayerId: null,
-      classPlayerName: '',
-      classUnsubscribe: null,
-      classPlayersUnsubscribe: null,
-      classStorageListener: null,
-      classLocalFallback: false,
-      classLocalPlayers: [],
-      latestClassDoc: null,
-      classAnsweredRound: -1,
-      pvpUnsubscribe: null,
-      pvpQueueDocId: null,
-      pvpMatchId: null,
-      pvpIsBot: false,
-      pvpQuestions: [],
-      pvpRound: 0,
-      pvpMyScore: 0,
-      pvpOppScore: 0,
-      pvpOppName: 'Opponent',
-      pvpBotTimer: null
-    };
+    localStorage.setItem('mq_portal_session_tag', state.portalSessionTag);
 
     function getEquippedCharObj() {
       return CLASS_CHARACTERS.find(c => c.id === state.equippedCharacter) || CLASS_CHARACTERS[0];
     }
 
-    // Secret trigger on Year 4 Luke ("24 x 54")
+    // Secret trigger: Year 4 Luke asking "24 x 54" OR typing "luke 24:54" / "luke2454"
     function isLukeSecretTrigger(buddy, text) {
-      if (!buddy || buddy.year !== 4 || buddy.name.toLowerCase() !== 'luke') return false;
-      const compact = text.toLowerCase().replace(/\s+/g, '');
-      return compact.includes('24x54') || compact.includes('54x24') || compact.includes('24*54') || compact.includes('54*24');
+      const lower = String(text || '').toLowerCase();
+      const compact = lower.replace(/\s+/g, '');
+      if (compact.includes('luke24:54') || compact.includes('luke2454') || lower.includes('luke 24:54')) {
+        return true;
+      }
+      if (buddy && buddy.year === 4 && buddy.name.toLowerCase() === 'luke') {
+        return compact.includes('24x54') || compact.includes('54x24') || compact.includes('24*54') || compact.includes('54*24');
+      }
+      return false;
     }
 
     function executeSecretFunction(payload = {}) {
-      openSecretConfigModal();
+      openPortalChooser();
       if (typeof window.onCustomModuleTriggered === 'function') {
         try { window.onCustomModuleTriggered(payload); } catch (_) {}
       }
     }
 
+    function hideAllPortalScreens() {
+      ['portal-chooser-screen', 'portal-user-screen', 'admin-login-gate', 'admin-control-center'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    window.openPortalChooser = function() {
+      hideAllPortalScreens();
+      document.getElementById('portal-chooser-screen').classList.remove('hidden');
+      document.getElementById('portal-back-chooser-btn').classList.add('hidden');
+      document.getElementById('admin-session-badge').classList.toggle('hidden', !state.adminAuthenticated);
+      document.getElementById('admin-logout-btn').classList.toggle('hidden', !state.adminAuthenticated);
+      document.getElementById('admin-modal-heading').textContent = 'Choose Portal Mode: User or Admin';
+      document.getElementById('secret-config-modal').classList.remove('hidden');
+    };
+
     window.openSecretConfigModal = function() {
-      document.getElementById('admin-login-error').classList.add('hidden');
       if (state.adminAuthenticated) {
         showAuthenticatedAdminPortal();
+        document.getElementById('secret-config-modal').classList.remove('hidden');
       } else {
-        document.getElementById('admin-login-gate').classList.remove('hidden');
-        document.getElementById('admin-control-center').classList.add('hidden');
-        document.getElementById('admin-session-badge').classList.add('hidden');
-        document.getElementById('admin-logout-btn').classList.add('hidden');
-        document.getElementById('admin-modal-heading').textContent = 'High-Ranking Officials Login';
+        openPortalChooser();
       }
-      document.getElementById('secret-config-modal').classList.remove('hidden');
     };
 
     window.closeSecretConfigModal = function() {
       document.getElementById('secret-config-modal').classList.add('hidden');
     };
 
+    function isUserBannedByAdmin() {
+      const uName = (state.portalUserName || state.user?.username || '').trim().toLowerCase();
+      const uEmail = (state.user?.email || '').trim().toLowerCase();
+      const uId = (state.user?.uid || '').trim().toLowerCase();
+      const sTag = (state.portalSessionTag || '').trim().toLowerCase();
+      return state.managedPeople.some((p) => {
+        if (p.status !== 'blocked') return false;
+        const pUser = String(p.username || '').trim().toLowerCase();
+        const pId = String(p.id || '').trim().toLowerCase();
+        const pName = String(p.name || '').trim().toLowerCase();
+        return (
+          (uName && (pUser === uName || pName === uName)) ||
+          (uEmail && pId === uEmail) ||
+          (uId && pId === uId) ||
+          (sTag && pId === sTag)
+        );
+      });
+    }
+
+    function getUserVisibleTargets() {
+      const c = state.portalControls;
+      if (c && c.restrictTargets) {
+        const allowedSet = new Set(Array.isArray(c.allowedTargetKeys) ? c.allowedTargetKeys : []);
+        return state.proxyTargets.filter(t => allowedSet.has(t.key));
+      }
+      return state.proxyTargets;
+    }
+
+    window.enterPortalUserFlow = function() {
+      hideAllPortalScreens();
+      document.getElementById('portal-user-screen').classList.remove('hidden');
+      document.getElementById('portal-back-chooser-btn').classList.remove('hidden');
+      document.getElementById('admin-session-badge').classList.add('hidden');
+      document.getElementById('admin-logout-btn').classList.add('hidden');
+      document.getElementById('admin-modal-heading').textContent = 'User Proxy & Web Portal';
+      document.getElementById('portal-session-tag').textContent = state.portalSessionTag;
+
+      const banned = isUserBannedByAdmin();
+      document.getElementById('user-ban-notice').classList.toggle('hidden', !banned);
+      if (banned) {
+        document.getElementById('user-onboarding-card').classList.add('hidden');
+        document.getElementById('user-portal-launcher').classList.add('hidden');
+        document.getElementById('secret-config-modal').classList.remove('hidden');
+        return;
+      }
+
+      const needsName = Boolean(state.portalControls.requireName && !state.portalUserName.trim());
+      const needsTerms = Boolean(state.portalControls.requireTerms && !state.portalTermsAccepted);
+      document.getElementById('user-name-field-wrap').classList.toggle('hidden', !state.portalControls.requireName);
+      document.getElementById('user-terms-field-wrap').classList.toggle('hidden', !state.portalControls.requireTerms);
+      document.getElementById('portal-user-name-input').value = state.portalUserName || state.user?.username || '';
+      document.getElementById('portal-user-terms-checkbox').checked = state.portalTermsAccepted;
+
+      const gateComplete = !needsName && !needsTerms;
+      document.getElementById('user-onboarding-card').classList.toggle('hidden', gateComplete && !state.portalControls.requireName && !state.portalControls.requireTerms);
+      document.getElementById('user-portal-launcher').classList.toggle('hidden', !gateComplete);
+      document.getElementById('user-gate-badge').textContent = gateComplete ? 'Verified ✓' : 'Action Required';
+
+      renderUserPortalTargets();
+      updateUserProxyPreview();
+      document.getElementById('secret-config-modal').classList.remove('hidden');
+    };
+
+    window.confirmUserOnboarding = function() {
+      const nameInput = document.getElementById('portal-user-name-input').value.trim();
+      const termsChecked = document.getElementById('portal-user-terms-checkbox').checked;
+      if (state.portalControls.requireName && !nameInput) return;
+      if (state.portalControls.requireTerms && !termsChecked) return;
+      if (nameInput) {
+        state.portalUserName = nameInput;
+        localStorage.setItem('mq_portal_user_name', nameInput);
+      }
+      state.portalTermsAccepted = termsChecked;
+      localStorage.setItem('mq_portal_terms_accepted', String(termsChecked));
+      state.portalOnboardingDone = true;
+      enterPortalUserFlow();
+    };
+
+    function renderUserPortalTargets() {
+      const targets = getUserVisibleTargets();
+      const sel = document.getElementById('user-proxy-target-select');
+      const prev = sel.value;
+      sel.innerHTML = targets.length
+        ? targets.map(t => `<option value="${t.key}">${t.name} (/go/${t.key}/)</option>`).join('')
+        : `<option value="">No targets currently permitted</option>`;
+      if (prev && targets.some(t => t.key === prev)) sel.value = prev;
+
+      document.getElementById('user-quick-launch-grid').innerHTML = targets.map(t => `
+        <button type="button" onclick="userQuickSelectTarget('${t.key}')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700 text-left transition">
+          <div class="font-extrabold text-slate-900 dark:text-white truncate">${t.name}</div>
+          <div class="font-mono text-[10px] text-indigo-600 dark:text-indigo-400 truncate mt-0.5">/go/${t.key}/</div>
+          ${t.warningNote ? `<div class="text-[10px] text-amber-600 dark:text-amber-300 font-semibold mt-1 line-clamp-2">${t.warningNote}</div>` : ''}
+        </button>
+      `).join('');
+    }
+
+    window.userQuickSelectTarget = function(key) {
+      document.getElementById('user-proxy-target-select').value = key;
+      updateUserProxyPreview();
+      userLaunchProxiedTarget(false);
+    };
+
+    window.updateUserProxyPreview = function() {
+      const key = document.getElementById('user-proxy-target-select').value;
+      const subPath = document.getElementById('user-proxy-subpath-input').value.trim() || '/';
+      const target = getUserVisibleTargets().find(t => t.key === key);
+      document.getElementById('user-proxy-route-readout').textContent = key
+        ? `Route: ${buildResolvedProxyUrl(key, subPath)}`
+        : 'Route: Unavailable (restricted by admin)';
+      const warnBox = document.getElementById('user-target-warning-box');
+      if (target && target.warningNote) {
+        warnBox.textContent = target.warningNote;
+        warnBox.classList.remove('hidden');
+      } else {
+        warnBox.classList.add('hidden');
+      }
+    };
+
+    window.userLaunchProxiedTarget = function(inNewTab = false) {
+      if (isUserBannedByAdmin()) { enterPortalUserFlow(); return; }
+      const key = document.getElementById('user-proxy-target-select').value;
+      if (!key) return;
+      const subPath = document.getElementById('user-proxy-subpath-input').value.trim() || '/';
+      const url = buildResolvedProxyUrl(key, subPath);
+      if (inNewTab) {
+        window.open(url, '_blank', 'noopener');
+        return;
+      }
+      document.getElementById('user-proxy-frame-bar').textContent = `PROXIED → ${url}`;
+      document.getElementById('user-proxy-placeholder').classList.add('hidden');
+      const frame = document.getElementById('user-proxy-iframe');
+      frame.classList.remove('hidden');
+      frame.src = url;
+    };
+
+    window.closeUserProxyFrame = function() {
+      const frame = document.getElementById('user-proxy-iframe');
+      if (frame) { frame.src = 'about:blank'; frame.classList.add('hidden'); }
+      const ph = document.getElementById('user-proxy-placeholder');
+      if (ph) ph.classList.remove('hidden');
+      document.getElementById('user-proxy-frame-bar').textContent = 'Portal Frame Idle';
+    };
+
+    window.submitUserWebsiteRequest = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('req-site-name-input').value.trim();
+      const url = document.getElementById('req-site-url-input').value.trim();
+      if (!name || !url) return;
+      state.websiteRequests.unshift({
+        id: 'REQ-' + Date.now(),
+        name,
+        url,
+        requestedBy: state.portalUserName || state.user?.username || 'User',
+        sessionTag: state.portalSessionTag,
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem('mq_website_requests', JSON.stringify(state.websiteRequests));
+      e.target.reset();
+      const statusEl = document.getElementById('req-site-status');
+      statusEl.textContent = `✓ Submitted "${name}" to Admin queue.`;
+      statusEl.classList.remove('hidden');
+      persistAdminPortalState();
+    };
+
+    window.openAdminPasscodeScreen = function() {
+      if (state.adminAuthenticated) {
+        showAuthenticatedAdminPortal();
+        document.getElementById('secret-config-modal').classList.remove('hidden');
+        return;
+      }
+      hideAllPortalScreens();
+      document.getElementById('admin-login-gate').classList.remove('hidden');
+      document.getElementById('portal-back-chooser-btn').classList.remove('hidden');
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-modal-heading').textContent = 'Admin Passcode & Officials Sign-In';
+      document.getElementById('secret-config-modal').classList.remove('hidden');
+    };
+
     window.logoutAdminPortal = function() {
       state.adminAuthenticated = false;
       state.adminOfficialUser = null;
       clearProxyFrame();
-      openSecretConfigModal();
+      openPortalChooser();
     };
 
     function showAuthenticatedAdminPortal() {
-      document.getElementById('admin-login-gate').classList.add('hidden');
+      hideAllPortalScreens();
       document.getElementById('admin-control-center').classList.remove('hidden');
+      document.getElementById('portal-back-chooser-btn').classList.remove('hidden');
       document.getElementById('admin-session-badge').classList.remove('hidden');
-      document.getElementById('admin-session-badge').textContent = `Official: ${state.adminOfficialUser?.username || 'Admin'}`;
+      document.getElementById('admin-session-badge').textContent = `Admin: ${state.adminOfficialUser?.username || 'Official'}`;
       document.getElementById('admin-logout-btn').classList.remove('hidden');
-      document.getElementById('admin-modal-heading').textContent = 'High-Ranking Officials Control Center';
+      document.getElementById('admin-modal-heading').textContent = 'Admin Control Center';
 
       document.getElementById('ai-provider-select').value = state.aiProvider;
       document.getElementById('ai-api-key-input').value = state.aiKey;
       document.getElementById('proxy-worker-base-input').value = state.proxyWorkerBase;
       updateAIProviderHint();
+      renderGlobalControlsUI();
       renderProxiedSitesUI();
       renderManagedPeopleList();
+      renderAdminRequestsAndProgress();
       updateProxyRoutePreview();
     }
 
@@ -1260,6 +1480,7 @@
       const btn = document.getElementById('admin-login-submit-btn');
       errBox.classList.add('hidden');
 
+      const inputPasscode = document.getElementById('admin-login-passcode').value;
       const inputUser = document.getElementById('admin-login-username').value.trim();
       const inputEmail = document.getElementById('admin-login-email').value.trim().toLowerCase();
       const inputPass = document.getElementById('admin-login-password').value;
@@ -1268,33 +1489,38 @@
       btn.textContent = 'Verifying...';
 
       try {
-        const candidates = [];
-        try {
-          const hroSnap = await getDocs(collection(db, 'hro'));
-          hroSnap.forEach((docSnap) => {
-            const d = docSnap.data();
-            if (Array.isArray(d.officials)) candidates.push(...d.officials);
-            candidates.push(d);
-          });
-        } catch (_) {}
+        const passcodeMatches = inputPasscode === ADMIN_PASSCODE;
+        let hroMatches = false;
+        let matchedLabel = inputUser || 'Admin';
 
-        const matched = candidates.find((rec) => {
-          if (!rec || typeof rec !== 'object') return false;
-          return (
-            String(rec.email || '').trim().toLowerCase() === inputEmail &&
-            String(rec.username || '').trim().toLowerCase() === inputUser.toLowerCase() &&
-            String(rec.password || '') === inputPass
-          );
-        });
+        if (inputUser || inputEmail || inputPass) {
+          try {
+            const hroSnap = await getDocs(collection(db, 'hro'));
+            hroSnap.forEach((docSnap) => {
+              const d = docSnap.data();
+              const list = Array.isArray(d.officials) ? [...d.officials, d] : [d];
+              list.forEach((rec) => {
+                if (!rec || typeof rec !== 'object') return;
+                const uOk = !inputUser || String(rec.username || '').trim().toLowerCase() === inputUser.toLowerCase();
+                const eOk = !inputEmail || String(rec.email || '').trim().toLowerCase() === inputEmail;
+                const pOk = !inputPass || String(rec.password || '') === inputPass;
+                if (uOk && eOk && pOk && (rec.username || rec.email)) {
+                  hroMatches = true;
+                  matchedLabel = rec.username || rec.email || matchedLabel;
+                }
+              });
+            });
+          } catch (_) {}
+        }
 
-        if (!matched) {
-          errBox.textContent = 'Access Denied: Credentials did not match Firestore `hro` collection (email, username, password).';
+        if (!passcodeMatches && !hroMatches) {
+          errBox.textContent = 'Access Denied: Invalid Admin Passcode / PIN or HRO credentials.';
           errBox.classList.remove('hidden');
           return;
         }
 
         state.adminAuthenticated = true;
-        state.adminOfficialUser = { username: matched.username || inputUser, email: matched.email || inputEmail };
+        state.adminOfficialUser = { username: matchedLabel, email: inputEmail || '' };
         await loadAdminPortalFromFirestore();
         showAuthenticatedAdminPortal();
       } catch (err) {
@@ -1302,7 +1528,7 @@
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = '🔓 Authenticate & Unlock Control Center';
+        btn.textContent = '🔓 Unlock Admin Control Center';
       }
     };
 
@@ -1316,12 +1542,16 @@
           ? 'admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-indigo-600 text-white transition'
           : 'admin-tab-btn px-3.5 py-2 rounded-xl font-extrabold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition';
       });
+      if (tab === 'users') renderAdminRequestsAndProgress();
+      if (tab === 'system') renderGlobalControlsUI();
     };
 
     function persistAdminPortalState() {
       localStorage.setItem('mq_proxy_worker_base', state.proxyWorkerBase);
       localStorage.setItem('mq_proxy_targets', JSON.stringify(state.proxyTargets));
       localStorage.setItem('mq_managed_people', JSON.stringify(state.managedPeople));
+      localStorage.setItem('mq_portal_controls', JSON.stringify(state.portalControls));
+      localStorage.setItem('mq_website_requests', JSON.stringify(state.websiteRequests));
       const statusEl = document.getElementById('admin-persist-status');
       if (statusEl) statusEl.textContent = `Saved locally at ${new Date().toLocaleTimeString()}`;
       syncAdminPortalToFirestore(false);
@@ -1334,6 +1564,8 @@
           proxyWorkerBase: state.proxyWorkerBase,
           proxyTargets: state.proxyTargets,
           managedPeople: state.managedPeople,
+          portalControls: state.portalControls,
+          websiteRequests: state.websiteRequests,
           updatedBy: state.adminOfficialUser?.username || 'admin',
           updatedAt: serverTimestamp()
         }, { merge: true });
@@ -1355,9 +1587,41 @@
           if (typeof data.proxyWorkerBase === 'string' && data.proxyWorkerBase) state.proxyWorkerBase = data.proxyWorkerBase;
           if (Array.isArray(data.proxyTargets) && data.proxyTargets.length) state.proxyTargets = data.proxyTargets;
           if (Array.isArray(data.managedPeople)) state.managedPeople = data.managedPeople;
+          if (data.portalControls && typeof data.portalControls === 'object') {
+            state.portalControls = { ...DEFAULT_PORTAL_CONTROLS, ...data.portalControls };
+          }
+          if (Array.isArray(data.websiteRequests)) state.websiteRequests = data.websiteRequests;
         }
       } catch (_) {}
     }
+
+    function renderGlobalControlsUI() {
+      document.getElementById('ctrl-require-name').checked = Boolean(state.portalControls.requireName);
+      document.getElementById('ctrl-require-terms').checked = Boolean(state.portalControls.requireTerms);
+      document.getElementById('ctrl-restrict-targets').checked = Boolean(state.portalControls.restrictTargets);
+      document.getElementById('ctrl-allowed-targets-box').classList.toggle('hidden', !state.portalControls.restrictTargets);
+
+      const allowedSet = new Set(Array.isArray(state.portalControls.allowedTargetKeys) ? state.portalControls.allowedTargetKeys : []);
+      document.getElementById('ctrl-allowed-targets-list').innerHTML = state.proxyTargets.map(t => `
+        <label class="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
+          <input type="checkbox" class="ctrl-target-chk rounded border-slate-400 text-indigo-600" value="${t.key}" ${allowedSet.has(t.key) ? 'checked' : ''} onchange="saveGlobalPortalControls()" />
+          <span class="truncate font-semibold">${t.name} <span class="font-mono text-[10px] text-slate-400">(/go/${t.key}/)</span></span>
+        </label>
+      `).join('');
+    }
+
+    window.saveGlobalPortalControls = function() {
+      const restrictTargets = document.getElementById('ctrl-restrict-targets').checked;
+      const checkedKeys = Array.from(document.querySelectorAll('.ctrl-target-chk:checked')).map(el => el.value);
+      state.portalControls = {
+        requireName: document.getElementById('ctrl-require-name').checked,
+        requireTerms: document.getElementById('ctrl-require-terms').checked,
+        restrictTargets,
+        allowedTargetKeys: checkedKeys.length ? checkedKeys : state.proxyTargets.map(t => t.key)
+      };
+      document.getElementById('ctrl-allowed-targets-box').classList.toggle('hidden', !restrictTargets);
+      persistAdminPortalState();
+    };
 
     window.saveProxyWorkerBase = function() {
       state.proxyWorkerBase = document.getElementById('proxy-worker-base-input').value.trim().replace(/\/+$/, '');
@@ -1380,7 +1644,7 @@
     window.updateProxyRoutePreview = function() {
       const select = document.getElementById('proxy-target-select');
       const subPath = document.getElementById('proxy-subpath-input').value.trim() || '/';
-      const key = select.value || (state.proxyTargets[0]?.key || 'coolmath');
+      const key = select.value || (state.proxyTargets[0]?.key || 'kickmx');
       document.getElementById('proxy-resolved-url').textContent = buildResolvedProxyUrl(key, subPath);
       const statusEl = document.getElementById('proxy-access-status');
       if (isCurrentOperatorBlocked()) {
@@ -1431,6 +1695,7 @@
         <button type="button" onclick="launchProxiedTargetInFrame('${t.key}')" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 border border-slate-200 dark:border-slate-700 text-left transition">
           <div class="font-extrabold text-slate-900 dark:text-white truncate">${t.name}</div>
           <div class="font-mono text-[10px] text-indigo-600 dark:text-indigo-400 truncate mt-0.5">/go/${t.key}/</div>
+          ${t.warningNote ? `<div class="text-[10px] text-amber-600 dark:text-amber-300 font-semibold mt-1 line-clamp-1">${t.warningNote}</div>` : ''}
         </button>
       `).join('');
 
@@ -1439,30 +1704,69 @@
           <div class="min-w-0">
             <div class="font-extrabold text-slate-900 dark:text-white">${t.name} <span class="font-mono text-[11px] text-indigo-600 dark:text-indigo-400">(/go/${t.key}/)</span></div>
             <div class="font-mono text-[11px] text-slate-500 truncate">${t.origin} • ${(t.allowedHosts || []).join(', ')}</div>
+            ${t.warningNote ? `<div class="text-[11px] text-amber-600 dark:text-amber-300 font-semibold mt-0.5">${t.warningNote}</div>` : ''}
           </div>
-          <button type="button" onclick="removeProxiedWebsite('${t.key}')" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 font-extrabold hover:bg-rose-100 transition">Remove</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="editProxiedWebsite('${t.key}')" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 font-extrabold hover:bg-indigo-100 transition">Edit</button>
+            <button type="button" onclick="removeProxiedWebsite('${t.key}')" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 font-extrabold hover:bg-rose-100 transition">Remove</button>
+          </div>
         </div>
       `).join('');
     }
 
-    window.addProxiedWebsite = function(e) {
+    window.editProxiedWebsite = function(key) {
+      const target = state.proxyTargets.find(t => t.key === key);
+      if (!target) return;
+      document.getElementById('site-editing-original-key').value = target.key;
+      document.getElementById('site-key-input').value = target.key;
+      document.getElementById('site-name-input').value = target.name;
+      document.getElementById('site-origin-input').value = target.origin;
+      document.getElementById('site-hosts-input').value = (target.allowedHosts || []).join(', ');
+      document.getElementById('site-warning-input').value = target.warningNote || '';
+      document.getElementById('site-form-title').textContent = `Editing Target: ${target.name}`;
+      document.getElementById('site-submit-btn').textContent = '💾 Update Target Website';
+      document.getElementById('site-cancel-edit-btn').classList.remove('hidden');
+    };
+
+    window.resetProxiedWebsiteForm = function() {
+      document.getElementById('site-editing-original-key').value = '';
+      document.getElementById('site-key-input').value = '';
+      document.getElementById('site-name-input').value = '';
+      document.getElementById('site-origin-input').value = '';
+      document.getElementById('site-hosts-input').value = '';
+      document.getElementById('site-warning-input').value = '';
+      document.getElementById('site-form-title').textContent = 'Add or Edit Proxied Target Website';
+      document.getElementById('site-submit-btn').textContent = '+ Save Target Website';
+      document.getElementById('site-cancel-edit-btn').classList.add('hidden');
+    };
+
+    window.saveProxiedWebsiteForm = function(e) {
       e.preventDefault();
+      const origKey = document.getElementById('site-editing-original-key').value.trim().toLowerCase();
       const key = document.getElementById('site-key-input').value.trim().toLowerCase();
       const name = document.getElementById('site-name-input').value.trim();
       const origin = document.getElementById('site-origin-input').value.trim().replace(/\/+$/, '');
       const allowedHosts = document.getElementById('site-hosts-input').value.split(',').map(h => h.trim().toLowerCase()).filter(Boolean);
-      state.proxyTargets = state.proxyTargets.filter(t => t.key !== key);
-      state.proxyTargets.push({ key, name, origin, allowedHosts });
-      e.target.reset();
+      const warningNote = document.getElementById('site-warning-input').value.trim();
+
+      state.proxyTargets = state.proxyTargets.filter(t => t.key !== key && (!origKey || t.key !== origKey));
+      state.proxyTargets.push({ key, name, origin, allowedHosts, warningNote });
+      if (!state.portalControls.allowedTargetKeys.includes(key)) {
+        state.portalControls.allowedTargetKeys.push(key);
+      }
+      resetProxiedWebsiteForm();
       persistAdminPortalState();
       renderProxiedSitesUI();
+      renderGlobalControlsUI();
       updateProxyRoutePreview();
     };
 
     window.removeProxiedWebsite = function(key) {
       state.proxyTargets = state.proxyTargets.filter(t => t.key !== key);
+      state.portalControls.allowedTargetKeys = (state.portalControls.allowedTargetKeys || []).filter(k => k !== key);
       persistAdminPortalState();
       renderProxiedSitesUI();
+      renderGlobalControlsUI();
       updateProxyRoutePreview();
     };
 
@@ -1505,17 +1809,62 @@
               <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <span>${p.name}</span>
                 <span class="font-mono text-[11px] text-slate-400">@${p.username}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${isAllowed ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'}">${isAllowed ? 'Allowed' : 'Blocked'}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${isAllowed ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'}">${isAllowed ? 'Allowed' : 'Banned'}</span>
               </div>
               <div class="font-mono text-[11px] text-slate-500 mt-0.5">ID / IP: ${p.id}</div>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="togglePersonAccess('${p.id.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl font-extrabold ${isAllowed ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'bg-emerald-600 text-white'} transition">${isAllowed ? 'Block Access' : 'Allow Access'}</button>
+              <button type="button" onclick="togglePersonAccess('${p.id.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl font-extrabold ${isAllowed ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'bg-emerald-600 text-white'} transition">${isAllowed ? 'Ban User' : 'Unban User'}</button>
               <button type="button" onclick="removeManagedPerson('${p.id.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 font-extrabold transition">Remove</button>
             </div>
           </div>
         `;
-      }).join('') : `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 text-center text-slate-400">No people match your filter.</div>`;
+      }).join('') : `<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 text-center text-slate-400">No users match your filter.</div>`;
+    };
+
+    function renderAdminRequestsAndProgress() {
+      const progEl = document.getElementById('admin-saved-progress-summary');
+      if (progEl) {
+        progEl.textContent = `User: ${state.user?.username || 'Guest'} (Yr ${state.year}, ${state.role}) • Level ${state.level} • ${state.xp} XP • ${state.coins} Coins • Solved ${state.solved}/${state.attempted} • 1v1 Wins ${state.wins} • Portal Name: ${state.portalUserName || '—'} • Session: ${state.portalSessionTag}`;
+      }
+      const reqEl = document.getElementById('admin-site-requests-list');
+      if (!reqEl) return;
+      reqEl.innerHTML = state.websiteRequests.length ? state.websiteRequests.map(r => `
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-slate-900 dark:text-white">${r.name} <span class="font-mono text-[11px] text-indigo-500">${r.url}</span></div>
+            <div class="text-[11px] text-slate-500">By ${r.requestedBy} (${r.sessionTag})</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="approveWebsiteRequest('${r.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold">Approve Target</button>
+            <button type="button" onclick="dismissWebsiteRequest('${r.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 font-extrabold">Dismiss</button>
+          </div>
+        </div>
+      `).join('') : `<div class="text-slate-400">No pending website requests.</div>`;
+    }
+
+    window.approveWebsiteRequest = function(reqId) {
+      const item = state.websiteRequests.find(r => r.id === reqId);
+      if (!item) return;
+      try {
+        const parsed = new URL(item.url);
+        const key = item.name.toLowerCase().replace(/[^a-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'custom_site';
+        state.proxyTargets = state.proxyTargets.filter(t => t.key !== key);
+        state.proxyTargets.push({ key, name: item.name, origin: parsed.origin, allowedHosts: [parsed.hostname.toLowerCase()], warningNote: '' });
+        if (!state.portalControls.allowedTargetKeys.includes(key)) state.portalControls.allowedTargetKeys.push(key);
+      } catch (_) {}
+      state.websiteRequests = state.websiteRequests.filter(r => r.id !== reqId);
+      persistAdminPortalState();
+      renderProxiedSitesUI();
+      renderGlobalControlsUI();
+      renderAdminRequestsAndProgress();
+      updateProxyRoutePreview();
+    };
+
+    window.dismissWebsiteRequest = function(reqId) {
+      state.websiteRequests = state.websiteRequests.filter(r => r.id !== reqId);
+      persistAdminPortalState();
+      renderAdminRequestsAndProgress();
     };
 
     window.exportAdminPortalJSON = function() {
@@ -1523,7 +1872,9 @@
         exportedAt: new Date().toISOString(),
         proxyWorkerBase: state.proxyWorkerBase,
         proxyTargets: state.proxyTargets,
-        managedPeople: state.managedPeople
+        managedPeople: state.managedPeople,
+        portalControls: state.portalControls,
+        websiteRequests: state.websiteRequests
       }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1546,9 +1897,15 @@
           }
           if (Array.isArray(parsed.proxyTargets)) state.proxyTargets = parsed.proxyTargets;
           if (Array.isArray(parsed.managedPeople)) state.managedPeople = parsed.managedPeople;
+          if (parsed.portalControls && typeof parsed.portalControls === 'object') {
+            state.portalControls = { ...DEFAULT_PORTAL_CONTROLS, ...parsed.portalControls };
+          }
+          if (Array.isArray(parsed.websiteRequests)) state.websiteRequests = parsed.websiteRequests;
           persistAdminPortalState();
           renderProxiedSitesUI();
           renderManagedPeopleList();
+          renderGlobalControlsUI();
+          renderAdminRequestsAndProgress();
           updateProxyRoutePreview();
         } catch (_) {}
       };
