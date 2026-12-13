@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="light">
 <head>
@@ -1213,7 +1214,8 @@
       managedPeople: JSON.parse(localStorage.getItem('mq_managed_people') || 'null') || [
         { id: 'STU-001', name: 'Sample Student', username: 'student_demo', status: 'allowed' }
       ],
-      penaltyActive: false,
+      penaltyActive: false
+    };
     localStorage.setItem('mq_portal_session_tag', state.portalSessionTag);
 
     function getEquippedCharObj() {
