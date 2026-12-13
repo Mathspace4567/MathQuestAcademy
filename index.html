@@ -217,7 +217,7 @@
       <!-- Admin Login Form -->
       <div id="admin-login-gate" class="p-6 sm:p-8 max-w-md mx-auto space-y-4">
         <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-slate-700 dark:text-slate-300 leading-relaxed">
-          Enter authorized official credentials verified against Firestore collection <code class="font-mono font-bold text-indigo-600 dark:text-indigo-400">admin / high_ranking_officials</code> (<code class="font-mono">email</code>, <code class="font-mono">password</code>, <code class="font-mono">username</code>).
+          Enter authorized official credentials verified against Firestore collection <code class="font-mono font-bold text-indigo-600 dark:text-indigo-400">hro</code> (<code class="font-mono">email</code>, <code class="font-mono">password</code>, <code class="font-mono">username</code>).
         </div>
 
         <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 font-bold"></div>
@@ -1270,26 +1270,12 @@
       try {
         const candidates = [];
         try {
-          const directSnap = await getDoc(doc(db, 'admin', 'high_ranking_officials'));
-          if (directSnap.exists()) {
-            const d = directSnap.data();
-            if (Array.isArray(d.officials)) candidates.push(...d.officials);
-            candidates.push(d);
-          }
-        } catch (_) {}
-
-        try {
-          const adminColSnap = await getDocs(collection(db, 'admin'));
-          adminColSnap.forEach((docSnap) => {
+          const hroSnap = await getDocs(collection(db, 'hro'));
+          hroSnap.forEach((docSnap) => {
             const d = docSnap.data();
             if (Array.isArray(d.officials)) candidates.push(...d.officials);
             candidates.push(d);
           });
-        } catch (_) {}
-
-        try {
-          const hroSnap = await getDocs(collection(db, 'high_ranking_officials'));
-          hroSnap.forEach((docSnap) => candidates.push(docSnap.data()));
         } catch (_) {}
 
         const matched = candidates.find((rec) => {
@@ -1302,7 +1288,7 @@
         });
 
         if (!matched) {
-          errBox.textContent = 'Access Denied: Credentials did not match Firestore `admin / high_ranking_officials` (email, username, password).';
+          errBox.textContent = 'Access Denied: Credentials did not match Firestore `hro` collection (email, username, password).';
           errBox.classList.remove('hidden');
           return;
         }
